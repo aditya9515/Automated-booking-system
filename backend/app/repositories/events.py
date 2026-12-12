@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Event
@@ -47,3 +47,15 @@ def search_events(
     if max_price is not None:
         statement = statement.where(Event.ticket_price <= max_price)
     return list(session.scalars(statement.order_by(Event.starts_at, Event.id)))
+
+
+def update_event(
+    session: Session, event_id: int, *, event_code: str, name: str, venue: str,
+    category: str, starts_at: datetime, ticket_price: Decimal,
+) -> Event | None:
+    return session.scalar(
+        update(Event).where(Event.id == event_id).values(
+            event_code=event_code, name=name, venue=venue, category=category,
+            starts_at=starts_at, ticket_price=ticket_price,
+        ).returning(Event)
+    )
