@@ -351,6 +351,13 @@ application import, health and OpenAPI. Integration tests require
 to the development URL. Initial engine verification makes read-only queries;
 business models, migrations and startup wiring remain outside this step.
 
+Checkpoint 5.2 uses an engine-bound SQLAlchemy `sessionmaker` returned by
+`create_session_factory(engine)`. Each call creates an independent session.
+Native session context managers close sessions and release checked-out
+connections on normal exit and exceptions, with errors propagated to the caller.
+There is no shared global session or custom transaction wrapper. Explicit
+service-owned commit/rollback verification remains in Checkpoint 5.3.
+
 Production deployment is optional.
 
 ## 13. Open Architectural Questions

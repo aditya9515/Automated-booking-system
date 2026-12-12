@@ -30,8 +30,8 @@ Dependencies: Stage 1.
 - [x] Initialize Python 3.12 environment using uv (Checkpoint 1)
 - [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN approved)
 - [x] Configure PostgreSQL Docker container (Checkpoint 4: static and live verification complete)
-- [x] Configure SQLAlchemy engine (Checkpoint 5.1: isolated PostgreSQL connectivity; GREEN verified, awaiting review)
-- [ ] Verify independent sessions and connection cleanup (Checkpoint 5.2)
+- [x] Configure SQLAlchemy engine (Checkpoint 5.1: isolated PostgreSQL connectivity; GREEN approved)
+- [ ] Verify independent sessions and connection cleanup (Checkpoint 5.2: RED awaiting review)
 - [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN approved)
 - [ ] Configure Pytest
 - [x] Configure isolated test database (Checkpoint 4: separate role and database verified)

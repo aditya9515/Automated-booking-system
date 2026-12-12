@@ -51,6 +51,9 @@ Verify functional correctness, business rules, authorization, database consisten
 | EVT-11 | NFR-03 | Ordinary event updates cannot overwrite seat availability |
 | DB-01 | FR-01, FR-03, FR-09, FR-11 | Database rejects invalid required values, references, roles, statuses and numeric invariants |
 | DB-02 | Stage 2, NFR-09, NFR-11 | Configured SQLAlchemy engine connects as booking_test_user to booking_test using Read Committed; test URL is explicitly required and guarded |
+| DB-03 | Stage 2, NFR-11 | Session factory creates distinct sessions bound to the supplied engine and simultaneous sessions use different PostgreSQL connections |
+| DB-04 | Stage 2, NFR-09 | Normal session-scope exit closes its connection, ends session transaction state and returns checked-out connections to the pool |
+| DB-05 | Stage 2, NFR-09 | Application and database exceptions propagate while session resources are released; subsequent sessions can query successfully |
 | TX-01 | NFR-04 | Authentication lookup does not interfere with service transaction ownership |
 | BOOK-01 | FR-09 | Successful booking |
 | BOOK-02 | FR-09 | Invalid quantity rejected |
