@@ -12,7 +12,8 @@ Checkpoint 1 is complete: the backend uses Python 3.12, a uv-managed virtual
 environment and locked foundational dependencies. Interpreter compatibility,
 dependency consistency, lockfile integrity and package imports have been verified.
 
-Application functionality has not yet been implemented.
+Checkpoint 2 GREEN is verified: the application exposes a public `/health`
+endpoint and its OpenAPI document. Business features have not yet been implemented.
 
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
@@ -86,9 +87,10 @@ Planned prerequisites:
 
 ## Running Tests
 
-Test execution commands will be added after the testing infrastructure is configured.
+From `backend/`, run `uv run --locked pytest -v`.
 
-No test results are available at the planning stage.
+The complete current backend suite passed: 2 tests, with 1 dependency deprecation
+warning from Starlette's HTTPX test-client integration.
 
 ## Screenshots
 
@@ -99,7 +101,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions and backend environment setup; application implementation assistance is planned.
+- Codex — Architecture review, documentation revisions, backend environment setup, and application bootstrap tests and implementation.
 
 ### Usage Approach
 
