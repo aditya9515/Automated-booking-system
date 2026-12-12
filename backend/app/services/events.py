@@ -8,6 +8,7 @@ from app.repositories.events import create_event as persist_event
 from app.repositories.events import get_upcoming_events as find_upcoming_events
 from app.repositories.events import search_events as find_events
 from app.repositories.events import update_event as replace_event
+from app.repositories.events import delete_event as remove_event
 
 
 class EventCreationError(Exception):
@@ -100,3 +101,16 @@ def update_event(session_factory: sessionmaker[Session], event_id: int, **metada
     except SQLAlchemyError:
         raise EventUpdateError from None
     return result
+
+
+class EventDeletionError(Exception):
+    pass
+
+
+def delete_event(session_factory: sessionmaker[Session], event_id: int) -> None:
+    try:
+        with session_factory.begin() as session:
+            if remove_event(session, event_id) is None:
+                raise EventNotFoundError
+    except SQLAlchemyError:
+        raise EventDeletionError from None
