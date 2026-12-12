@@ -4,6 +4,7 @@ from threading import Lock
 from fastapi import FastAPI
 
 from app.api.auth import router as auth_router
+from app.api.events import router as events_router
 
 
 @asynccontextmanager
@@ -23,6 +24,7 @@ async def lifespan(application: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(auth_router)
+app.include_router(events_router)
 
 
 @app.get("/health")

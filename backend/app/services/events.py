@@ -1,0 +1,45 @@
+from datetime import datetime
+from decimal import Decimal
+
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.orm import Session, sessionmaker
+
+from app.repositories.events import create_event as persist_event
+
+
+class EventCreationError(Exception):
+    pass
+
+
+class DuplicateEventCodeError(EventCreationError):
+    pass
+
+
+def create_event(
+    session_factory: sessionmaker[Session], *, event_code: str, name: str,
+    venue: str, category: str, starts_at: datetime, ticket_price: Decimal,
+    seats_available: int,
+) -> dict:
+    try:
+        with session_factory.begin() as session:
+            event = persist_event(
+                session, event_code=event_code, name=name, venue=venue,
+                category=category, starts_at=starts_at, ticket_price=ticket_price,
+                seats_available=seats_available,
+            )
+            result = {
+                "id": event.id, "event_code": event.event_code, "name": event.name,
+                "venue": event.venue, "category": event.category,
+                "starts_at": event.starts_at, "ticket_price": event.ticket_price,
+                "seats_available": event.seats_available,
+            }
+    except IntegrityError as error:
+        if (
+            error.orig.sqlstate == "23505"
+            and error.orig.diag.constraint_name == "uq_events_event_code"
+        ):
+            raise DuplicateEventCodeError from None
+        raise EventCreationError from None
+    except SQLAlchemyError:
+        raise EventCreationError from None
+    return result
