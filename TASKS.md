@@ -86,25 +86,30 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.6 RED — Define and execute 18 decoder cases and 17 PostgreSQL-backed identity cases (35 expected missing-function failures; all 119 existing cases pass; no setup errors)
 - [x] 3.6 — Review RED and approve GREEN before implementing the decoder, current-user dependency and primary-key repository lookup
 - [x] 3.6 — Review GREEN and obtain commit approval before proceeding to 3.7 (approved; user commit b70e3d1 is present)
-- [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
+- [x] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [x] 3.7 RED — Define and execute nine administrator-authorization cases (nine expected missing-require_admin failures; all 154 existing cases pass; no setup errors)
-- [ ] 3.7 — Review RED and approve GREEN before implementing require_admin in the existing dependency module
+- [x] 3.7 — Review RED and approve GREEN before implementing require_admin in the existing dependency module
+- [ ] 3.7 — Review GREEN and obtain commit approval before proceeding to 3.8
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.7 RED is ready for review. The former separate 3.5 login
+Current checkpoint: 3.7 GREEN is ready for review. The former separate 3.5 login
 scope was included in 3.4; later checkpoint identifiers remain unchanged.
 Checkpoint 3.6 GREEN is approved and committed by the user. Its 154 passing cases
 are retained, including authentication session cleanup and transaction independence.
 Checkpoint 3.7 adds nine test-only administrator-route cases: admin/customer access,
 preserved 401/Bearer errors, rejected client role claims, committed role changes,
 deleted administrators and reuse of get_current_user without extra database work.
-Focused execution records nine expected failures in 3.08s; the full suite reports
-nine failures, 154 passes and the known warning in 12.53s. All failures are test-body
-ImportErrors for require_admin; no collection/setup errors occur. Existing runtime,
-tests, dependencies, models and migrations are unchanged. Docker Desktop and the
-existing PostgreSQL service were started for verification. Test cleanup restores
-the original database state; development is unchanged. Administrator provisioning
-remains 3.8. Hosted CI has not been verified for this checkpoint.
+RED recorded nine expected failures and 154 passes. Approved GREEN appends only
+require_admin to the existing dependency module, with no existing code moved or
+refactored. All nine unchanged focused tests pass in 2.02s; the complete suite
+reports 163 passes and the known warning in 12.07s. Dependency reuse, customer 403,
+preserved authentication 401/Bearer responses, blocked handlers and connection
+cleanup are verified, including committed role changes and rejected role claims.
+Existing authentication, transaction and lifecycle regressions pass. Approved tests,
+dependencies, models and migrations are unchanged. Test cleanup restores the
+original database state; development is unchanged. Administrator provisioning
+remains 3.8 and requires separate approval. Hosted CI has not been verified for
+this checkpoint.
 The database-timeout follow-up above remains open.
 
 Exit criteria:

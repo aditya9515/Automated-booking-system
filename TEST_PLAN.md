@@ -335,17 +335,30 @@ privilege escalation through JWT/query/header fields, and role changes using the
 same token. Connection counts must be zero before an allowed handler and after
 denial. A native get_current_user override proves authorization reuses the verified
 identity without needing JWT/database configuration or opening another engine.
-These new behavioral assertions await GREEN; the existing transaction-independence
-and cleanup regressions remain passing.
+The existing transaction-independence and cleanup cases remain regression checks.
 
-Focused result: nine expected failures, one known warning in 3.08s. Complete suite:
+RED focused result: nine expected failures, one known warning in 3.08s. Complete suite:
 nine failed, 154 passed, one known warning in 12.53s. All new failures are test-body
 ImportErrors for require_admin, with no fixture/collection errors or skips. Docker
 Desktop and the existing PostgreSQL container were started before execution.
-Existing tests and application/dependency files are unchanged. Database fixtures
+During RED, existing tests and application/dependency files were unchanged. Database fixtures
 remove synthetic users and restore the starting migration state; development is
 unchanged. Hosted CI is unverified for this checkpoint; the timeout follow-up remains
 open. Stage 4 still must verify authorization on each real event mutation endpoint.
+
+Approved GREEN appends require_admin to dependencies.py without changing approved
+tests, existing functions or dependencies. Focused execution: nine passed, one
+known warning in 2.02s. Complete suite: 163 passed, one known warning in 12.07s.
+All nine role/access assertions now execute successfully: the authentication
+override is called once without an engine, customer and unauthenticated requests
+never reach the handler, 403 has no challenge while 401 retains Bearer, and role
+changes/deletion take effect with the same token. Checked-out authentication
+connections are zero before authorized handlers and after forbidden responses.
+The 17 current-user, 18 decoder, 22 registration, 22 login and existing lifecycle/
+transaction cases also pass. Cleanup restores the original database state with
+no test users or probe tables; development is unchanged. No new production route
+or administrator provisioning is implemented. Results are local; hosted CI remains
+unverified and database timeout handling stays open in TASKS.md.
 
 ## 7. Completion Criteria
 

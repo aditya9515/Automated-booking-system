@@ -6,11 +6,10 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.7 RED, awaiting review on
-feat/authentication. Public customer registration, login, JWT issuance and a reusable
-current-user authentication dependency are implemented and verified locally.
-Administrator authorization/provisioning and production protected routes remain
-unimplemented.
+Currently in Stage 3 — Authentication, Checkpoint 3.7 GREEN, awaiting review on
+feat/authentication. Public customer registration, login, JWT issuance and reusable
+current-user/administrator dependencies are implemented and verified locally.
+Administrator provisioning and production protected routes remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -333,7 +332,7 @@ sessions and shutdown disposal. The lifecycle test and a concurrent-initializati
 probe pass, including fresh resources on a subsequent lifespan. Health/OpenAPI
 remain independent of database/JWT configuration. Test cleanup restores the original
 migration state; development is unchanged. Token validation is covered in
-Checkpoint 3.6; authorization and administrator provisioning remain later work. Hosted CI has
+Checkpoint 3.6 and administrator authorization in 3.7; provisioning remains later work. Hosted CI has
 not been verified for Checkpoint 3.4; the database-timeout follow-up remains open.
 
 Run the focused tests from backend/ with PostgreSQL:
@@ -384,13 +383,23 @@ administrator provisioning remains Checkpoint 3.8.
 
 Focused RED execution reports **9 expected failures, 1 known warning in 3.08s**;
 the complete suite reports **9 failed, 154 passed, 1 known warning in 12.53s**.
-Every new failure is a test-body ImportError for missing require_admin, with no
+Every new failure was a test-body ImportError for missing require_admin, with no
 collection/setup errors. Docker Desktop and the existing database container were
-started before verification. Application code, existing tests, dependencies,
-models and migrations remain unchanged. Test cleanup restores the original state;
-development is unchanged. GREEN awaits review; hosted CI remains unverified.
+started before RED verification.
 
-Run the focused RED tests from backend/ with PostgreSQL:
+Approved GREEN appends require_admin to the existing dependency module without
+moving or refactoring existing code. Focused execution reports **9 passed, 1 known
+warning in 2.02s**; the complete suite reports **163 passed, 1 known warning in
+12.07s**. Tests verify database-derived roles, blocked handlers, preserved 401/Bearer
+responses, customer 403 responses, role changes and authentication dependency reuse.
+Connections are released before authorized handlers and after denied requests.
+All existing authentication, transaction and lifecycle regressions remain passing.
+Approved tests, dependencies, models and migrations are unchanged. No production
+endpoint or provisioning functionality was added. Test cleanup restores the original
+database state; development is unchanged. GREEN awaits review; hosted CI remains
+unverified, and database timeout handling remains tracked in TASKS.md.
+
+Run the focused tests from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_admin_authorization.py -v
@@ -422,7 +431,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 154-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 163-case suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -441,7 +450,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED tests, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

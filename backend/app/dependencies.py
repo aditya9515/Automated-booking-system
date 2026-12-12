@@ -61,3 +61,11 @@ def get_current_user(
     except SQLAlchemyError:
         raise HTTPException(status_code=500, detail="Unable to authenticate user.") from None
     return identity
+
+
+def require_admin(
+    identity: Annotated[dict[str, int | str], Depends(get_current_user)],
+) -> dict[str, int | str]:
+    if identity["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Administrator access required.")
+    return identity
