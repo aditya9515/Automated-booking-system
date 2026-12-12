@@ -409,15 +409,22 @@ tracked in TASKS.md.
 Stage 3 close-out RED appends one regression to test_login.py, reusing the existing
 client, synthetic persisted-user and migration fixtures. A sufficiently long but
 unsupported PEM-shaped signing key reaches PyJWT issuance after valid credentials;
-the response must retain generic JSON 500 handling. Status 500, no Bearer challenge,
-password/hash/key redaction and connection release already pass. The new test fails
+the response must retain generic JSON 500 handling. In RED, status 500, no Bearer
+challenge, password/hash/key redaction and connection release passed. The test failed
 at text/plain versus application/json, before the expected JSON body assertion.
 Focused result: one expected failure, one known warning in 1.24s. Full suite:
 one failed, 181 passed, one known warning in 13.68s, without skips or setup errors.
-No application code or existing test functions were changed. Proposed GREEN catches
-only InvalidKeyError at the login API's existing server-error boundary; it must not
-convert configuration failures into 401 authentication failures. Database cleanup
-restores the starting state; the timeout follow-up remains open. Stop for RED review.
+No application code or existing test functions were changed during RED.
+
+Approved GREEN imports InvalidKeyError and adds it to the existing login server-error
+handler, without broad exception handling or changes to the approved test. Focused
+result: one passed, one known warning in 0.96s. Complete suite: 182 passed, one known
+warning in 13.61s. The regression now verifies the full JSON body as well as status,
+redaction and cleanup; configuration failures remain 500 rather than 401. All existing
+authentication, authorization, registration, provisioning and transaction cases pass.
+Database cleanup restores the starting state; development is unchanged. Dependencies
+and migrations are unchanged, hosted CI remains unverified, and the timeout follow-up
+stays open. Stop for GREEN review before staging or committing.
 
 ## 7. Completion Criteria
 

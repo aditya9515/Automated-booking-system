@@ -9,9 +9,9 @@ The project emphasizes test-driven development, clean architecture, security and
 Stage 3 authentication and authorization features, including Checkpoint 3.8, are
 complete and approved on feat/authentication. Registration, login, JWT handling,
 current-user/administrator dependencies and the local provisioning CLI are verified.
-Stage 3 close-out currently awaits RED review for the unsupported JWT signing-key
-error-response regression. GREEN correction, hosted CI verification and merge
-approval remain pending. Stage 4 has not begun; event/booking routes remain unimplemented.
+The Stage 3 close-out signing-key response correction is implemented and verified
+locally. GREEN review, hosted CI verification and merge approval remain pending.
+Stage 4 has not begun; event/booking routes remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -454,16 +454,19 @@ source trees and RED/GREEN history are preserved. TASKS.md uses the rewritten ha
 Stage 3 close-out adds one RED regression for unsupported signing-key material.
 With valid credentials, login must return JSON {"detail": "Unable to log in."}
 with status 500, without exposing credentials or returning a Bearer challenge.
-Focused execution: **1 expected failure, 1 known warning in 1.24s**. Complete suite:
-**1 failed, 181 passed, 1 known warning in 13.68s**. The failure is the current
-text/plain response instead of application/json. Earlier status, redaction and
-session-cleanup assertions pass. The minimal proposed GREEN change catches PyJWT's
-InvalidKeyError in the existing login server-error handler. Application code and
-existing test functions remain unchanged during RED; implementation awaits review.
+RED recorded **1 expected failure, 1 known warning in 1.24s** focused and
+**1 failed, 181 passed, 1 known warning in 13.68s** for the complete suite. The failure
+was text/plain instead of application/json. Approved GREEN adds one InvalidKeyError
+import and extends the existing login server-error exception tuple. Focused result:
+**1 passed, 1 known warning in 0.96s**. Complete suite: **182 passed, 1 known warning
+in 13.61s**, including all 23 login cases. The unchanged regression verifies JSON 500,
+no Bearer challenge, password/hash/key redaction and connection cleanup. No broad
+exception handling, refactoring or new dependencies were introduced. Cleanup restores
+the original database state; development is unchanged. GREEN awaits review.
 Hosted CI and complete AI-history coverage remain pending, and the database-timeout
 follow-up stays open.
 
-Run the close-out RED regression from backend/ with PostgreSQL:
+Run the close-out regression from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_login.py::test_login_returns_documented_json_error_for_unsupported_signing_key -v
@@ -520,7 +523,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED/GREEN implementation and terminal checks, approved attribution correction, unsupported signing-key RED regression, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED/GREEN implementation and terminal checks, approved attribution correction, unsupported signing-key RED/GREEN correction, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

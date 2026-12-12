@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
+from jwt import InvalidKeyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.dependencies import get_session_factory
@@ -81,6 +82,6 @@ def login(
             detail="Invalid email or password.",
             headers={"WWW-Authenticate": "Bearer"},
         ) from None
-    except (AuthenticationError, ValueError):
+    except (AuthenticationError, ValueError, InvalidKeyError):
         raise HTTPException(status_code=500, detail="Unable to log in.") from None
     return {"access_token": token, "token_type": "bearer"}

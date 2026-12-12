@@ -97,24 +97,25 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.8 — Review GREEN and approve Checkpoint 3.8 completion (approved; rewritten commit d2de6bf is present)
 - [x] Stage 3 close-out — Verify all 14 corrected attribution trailers, two preceding empty lines, preserved trees and seven RED/GREEN pairs
 - [x] Stage 3 close-out RED — Add unsupported signing-key response regression (one expected failure; all 181 earlier tests pass)
-- [ ] Stage 3 close-out — Review RED and approve the minimal GREEN InvalidKeyError mapping in the login API
-- [ ] Stage 3 close-out — Obtain separate approval for commits, push, merge and proceeding to Stage 4
+- [x] Stage 3 close-out — Review RED and approve the minimal GREEN InvalidKeyError mapping in the login API
+- [x] Stage 3 close-out GREEN — Preserve JSON 500, credential redaction and cleanup for unsupported signing keys (regression and all 182 cases pass)
+- [ ] Stage 3 close-out — Review GREEN and obtain separate approval for commits, push, merge and proceeding to Stage 4
 
 Checkpoint 3.8 is complete and approved. The former separate 3.5 login scope was
 included in 3.4; later checkpoint identifiers remain unchanged. Commit references
 above follow the corrected history. Attribution correction is approved and complete;
 all 14 commit trees, subjects/descriptions and seven RED/GREEN pairs were preserved.
 
-Current work: Stage 3 close-out, unsupported JWT signing-key regression RED, ready
-for review. A valid account with unsupported key material must receive the existing
-JSON 500 response, not a plaintext server error. The focused test fails as expected
-in 1.24s; the full suite reports one failure, 181 passes and the known warning in
-13.68s. The failure is text/plain versus application/json; status 500, no Bearer
-challenge, redaction and read-session cleanup already pass. Proposed GREEN only
-adds InvalidKeyError to the login API's existing server-error handling. No runtime,
-dependency, migration or approved test behavior has changed during RED. Cleanup
-restores the original database state; development is unchanged. Hosted CI for the
-final HEAD and complete AI-history coverage remain pending. Stage 4 has not begun.
+Current work: Stage 3 close-out GREEN, ready for review. RED recorded one expected
+text/plain-versus-JSON failure and 181 existing passes. Approved GREEN changes only
+the login API: import InvalidKeyError and include it in the existing server-error
+exception tuple. The regression passes in 0.96s; all 182 backend cases pass with
+the known warning in 13.61s. JSON 500, no Bearer challenge, credential redaction and
+released read connections are verified. Existing authentication behavior passes,
+and no broad handler, refactoring, dependency, migration or test change was needed.
+Cleanup restores the original database state; development is unchanged. Hosted CI
+for the final HEAD and complete AI-history coverage remain pending. Stage 4 has
+not begun.
 The database-timeout follow-up above remains open.
 
 Exit criteria:
