@@ -10,6 +10,7 @@ from pydantic import (
     ValidationInfo,
     field_serializer,
     field_validator,
+    model_validator,
 )
 
 
@@ -59,3 +60,34 @@ class EventResponse(BaseModel):
     @field_serializer("ticket_price")
     def serialize_price(self, value: Decimal) -> str:
         return format(value, ".2f")
+
+
+class EventSearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = None
+    venue: str | None = None
+    category: str | None = None
+    date_from: AwareDatetime | None = None
+    date_to: AwareDatetime | None = None
+    min_price: Decimal | None = Field(
+        default=None, ge=Decimal("0"), le=Decimal("9999999999.99"),
+        max_digits=12, decimal_places=2, allow_inf_nan=False,
+    )
+    max_price: Decimal | None = Field(
+        default=None, ge=Decimal("0"), le=Decimal("9999999999.99"),
+        max_digits=12, decimal_places=2, allow_inf_nan=False,
+    )
+
+    @field_validator("date_from", "date_to", mode="before")
+    @classmethod
+    def validate_timestamp(cls, value: Any) -> datetime | None:
+        return None if value is None else EventCreationRequest.validate_timestamp(value)
+
+    @model_validator(mode="after")
+    def validate_ranges(self):
+        if self.date_from is not None and self.date_to is not None and self.date_from > self.date_to:
+            raise ValueError("date_from must not be after date_to.")
+        if self.min_price is not None and self.max_price is not None and self.min_price > self.max_price:
+            raise ValueError("min_price must not exceed max_price.")
+        return self
