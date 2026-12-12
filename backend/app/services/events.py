@@ -5,6 +5,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.repositories.events import create_event as persist_event
+from app.repositories.events import get_upcoming_events as find_upcoming_events
 
 
 class EventCreationError(Exception):
@@ -43,3 +44,22 @@ def create_event(
     except SQLAlchemyError:
         raise EventCreationError from None
     return result
+
+
+class EventReadError(Exception):
+    pass
+
+
+def _event_data(event) -> dict:
+    return {field: getattr(event, field) for field in (
+        "id", "event_code", "name", "venue", "category", "starts_at",
+        "ticket_price", "seats_available",
+    )}
+
+
+def get_upcoming_events(session_factory: sessionmaker[Session]) -> list[dict]:
+    try:
+        with session_factory() as session:
+            return [_event_data(event) for event in find_upcoming_events(session)]
+    except SQLAlchemyError:
+        raise EventReadError from None

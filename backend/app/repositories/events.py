@@ -1,6 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Event
@@ -17,3 +18,9 @@ def create_event(
     session.add(event)
     session.flush()
     return event
+
+
+def get_upcoming_events(session: Session) -> list[Event]:
+    return list(session.scalars(
+        select(Event).where(Event.starts_at > func.now()).order_by(Event.starts_at, Event.id)
+    ))
