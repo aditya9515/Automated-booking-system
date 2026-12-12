@@ -328,6 +328,13 @@ Local development:
 - Environment variables provide configuration.
 - Alembic manages database migrations.
 
+Checkpoint 4 uses one `db` service pinned to `postgres:18.7-bookworm`, with a named
+volume and a port bound to `127.0.0.1:5432`. Initialization creates `booking` and
+`booking_test`, owned by separate non-superuser roles. Public database privileges
+are revoked so neither application role can connect to the other's database.
+The bootstrap administrator is reserved for provisioning. Passwords stay in the
+ignored local `.env`; no application connectivity is introduced by this checkpoint.
+
 Checkpoint 3 configuration reads a required `DATABASE_URL` from the environment.
 It must be a valid PostgreSQL URL compatible with the approved Psycopg driver.
 Missing, empty or invalid values raise `ValueError` identifying `DATABASE_URL`
