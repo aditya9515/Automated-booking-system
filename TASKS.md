@@ -31,7 +31,7 @@ Dependencies: Stage 1.
 - [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN verified, awaiting review)
 - [ ] Configure PostgreSQL Docker container
 - [ ] Configure SQLAlchemy
-- [ ] Configure environment variables (Checkpoint 3: DATABASE_URL contract; RED awaiting review)
+- [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN verified, awaiting review)
 - [ ] Configure Pytest
 - [ ] Configure isolated test database
 - [ ] Initialize Alembic
