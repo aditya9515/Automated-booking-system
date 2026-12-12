@@ -190,6 +190,11 @@ Additional indexes require evidence from query behavior.
 
 ## 7. API Contracts
 
+Bootstrap endpoints are public: `GET /health` returns `200` with
+`{"status": "ok"}` as a liveness check without database connectivity;
+`GET /openapi.json` returns `200` with the OpenAPI document, including `GET /health`.
+The application entry point is `app.main:app`.
+
 | Method | Endpoint | Access | Success |
 |---|---|---|---|
 | POST | /api/auth/register | Public | 201 |
