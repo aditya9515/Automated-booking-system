@@ -292,16 +292,33 @@ deleted-user rejection, database-backed roles despite token claims, primary-key
 lookup, and cleanup after a native PostgreSQL lookup error. The transaction case
 holds an uncommitted role change, requires authentication to read the old committed
 role on a different PostgreSQL backend, confirms no commit/retained read connection,
-then rolls back and checks persisted state. These behavioral assertions await GREEN.
+then rolls back and checks persisted state.
 
-Focused result: 35 expected failures and one known warning in 2.94s. Complete
+RED focused result: 35 expected failures and one known warning in 2.94s. Complete
 suite: 35 failed, 119 passed and one known warning in 11.28s, including all 22
 registration and 22 login cases passing. Every new failure is a test-body
 ImportError for decode_access_token, get_current_user or get_user_by_id; none are
-collection, configuration or fixture errors. Existing application code, tests,
-models, migrations and dependency files are unchanged. Test fixtures restore the
+collection, configuration or fixture errors. During RED, application code, existing
+tests, models, migrations and dependency files were unchanged. Test fixtures restore the
 original migration state and remove synthetic users. Hosted CI has not been
 verified for this checkpoint. The database-timeout follow-up remains open.
+
+Approved GREEN implements the decoder, primary-key lookup and current-user
+dependency without modifying tests or dependencies. Focused execution reports
+35 passed, one known warning in 2.22s. The complete suite reports 154 passed,
+one known warning in 11.59s, including 22 registration, 22 login and the existing
+engine-lifecycle cases. All token rejection and disclosure assertions pass.
+The database tests verify role changes with the same token, deleted-user rejection,
+zero retained authentication connections, independent PostgreSQL backends while a
+write remains open, no authentication commits, and persisted rollback outcomes.
+An injected native lookup error returns 500, cleans up and permits a later request.
+
+Additional local probes confirm missing/short/unsupported signing keys and malformed
+database configuration return 500 without a Bearer challenge or secret disclosure;
+invalid tokens are rejected before database initialization. The positive BIGINT
+maximum is accepted, and string/boolean expiration claims are rejected. Test
+database cleanup restores the original revision with no synthetic users/probe
+tables; development is unchanged. These are local results, not hosted CI evidence.
 
 ## 7. Completion Criteria
 

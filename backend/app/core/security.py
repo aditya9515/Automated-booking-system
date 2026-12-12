@@ -30,3 +30,26 @@ def create_access_token(user_id: int, *, signing_secret: str) -> str:
     return jwt.encode(
         {"sub": str(user_id), "exp": expires_at}, signing_secret, algorithm="HS256"
     )
+
+
+def decode_access_token(token: str, *, signing_secret: str) -> int:
+    try:
+        claims = jwt.decode(
+            token,
+            signing_secret,
+            algorithms=["HS256"],
+            options={"require": ["sub", "exp"]},
+        )
+        subject = claims["sub"]
+        if (
+            not subject.isascii()
+            or not subject.isdecimal()
+            or type(claims["exp"]) not in (int, float)
+        ):
+            raise ValueError
+        user_id = int(subject)
+        if not 0 < user_id <= 2**63 - 1:
+            raise ValueError
+    except (jwt.InvalidTokenError, ValueError):
+        raise ValueError("Invalid authentication credentials.") from None
+    return user_id

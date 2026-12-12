@@ -115,7 +115,7 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - JWT_SIGNING_SECRET is required for issuance, held as a masked secret and never defaulted or exposed. Reject missing, blank or fewer than 32 UTF-8 bytes; operators must generate it from at least 32 cryptographically random bytes (256 bits). Length validation cannot prove randomness.
 - Invalid signing configuration fails closed with a generic 500 detail: Unable to log in. Registration, migrations, app import, health and OpenAPI do not require JWT configuration.
 - Login reads use a short independent session, do not commit writes and release resources before returning verified identity. No password, stored hash, signing secret or issued token is written to application logs.
-- Protected-endpoint token validation and authorization remain separate, later checkpoints.
+- Token validation and administrator authorization are separate checkpoints (3.6 and 3.7 respectively).
 
 ### Protected-Request Identity — Checkpoint 3.6
 

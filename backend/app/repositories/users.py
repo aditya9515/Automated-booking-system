@@ -15,3 +15,7 @@ def create_user(
 
 def get_user_by_email(session: Session, *, email: str) -> User | None:
     return session.scalar(select(User).where(User.email == email))
+
+
+def get_user_by_id(session: Session, *, user_id: int) -> User | None:
+    return session.get(User, user_id)
