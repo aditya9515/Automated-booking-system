@@ -289,6 +289,23 @@ for deletion and compatible event-row coordination for rescheduling, following
 the existing lock order. Implement and test booking/edit/delete interleavings
 then; Stage 4 does not query nonexistent booking tables.
 
+Stage 4 implementation is complete. app/api/events.py defines the six required
+routes; app/schemas/events.py owns boundary validation/public serialization;
+app/services/events.py owns native transactions/short read scopes; and
+app/repositories/events.py owns parameterized database queries. Existing
+authentication, pool/session lifecycle and migrations are reused.
+
+POST requires event_code, name, venue, category, starts_at, ticket_price and
+seats_available. PUT requires the same metadata except seats_available. Unknown
+fields are forbidden. Prices serialize to two decimal places in INR. Timestamps
+require ISO 8601 strings with explicit offsets; epoch coercion is rejected.
+
+Metadata UPDATE explicitly names its six editable columns. Seat addition uses
+one conditional UPDATE with seats_available + seats and an upper-bound predicate;
+RETURNING supplies the public result. A failed condition becomes 404 for a missing
+event or 409 for capacity overflow. PostgreSQL coordinates row/index contention;
+no process locks, frameworks, dependencies or booking placeholders were added.
+
 ### Registration Contract — Checkpoint 3.3
 
 POST /api/auth/register is public and accepts only email/password JSON fields.
