@@ -6,7 +6,7 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.6 GREEN, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.7 RED, awaiting review on
 feat/authentication. Public customer registration, login, JWT issuance and a reusable
 current-user authentication dependency are implemented and verified locally.
 Administrator authorization/provisioning and production protected routes remain
@@ -374,6 +374,28 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/unit/test_jwt_validation.py tests/integration/test_current_user.py -v
 ```
 
+Checkpoint 3.7 defines a reusable administrator authorization dependency on top of
+get_current_user. Its nine new integration cases require admin success, customer
+403 responses, preserved 401/Bearer authentication failures, resistance to supplied
+role/identity claims, current database roles after changes, and released read
+sessions. A dependency override also checks separation from authentication work.
+All routes and administrator users added here belong to test fixtures only;
+administrator provisioning remains Checkpoint 3.8.
+
+Focused RED execution reports **9 expected failures, 1 known warning in 3.08s**;
+the complete suite reports **9 failed, 154 passed, 1 known warning in 12.53s**.
+Every new failure is a test-body ImportError for missing require_admin, with no
+collection/setup errors. Docker Desktop and the existing database container were
+started before verification. Application code, existing tests, dependencies,
+models and migrations remain unchanged. Test cleanup restores the original state;
+development is unchanged. GREEN awaits review; hosted CI remains unverified.
+
+Run the focused RED tests from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/integration/test_admin_authorization.py -v
+```
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -419,7 +441,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED tests, approved lifecycle correction and local verification.
 
 ### Usage Approach
 
