@@ -6,10 +6,11 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.8 RED, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.8 GREEN, awaiting review on
 feat/authentication. Public customer registration, login, JWT issuance and reusable
 current-user/administrator dependencies are implemented and verified locally.
-Administrator provisioning and production protected routes remain unimplemented.
+The local administrator-provisioning CLI is implemented and verified. Production
+event/booking routes remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -405,8 +406,8 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_admin_authorization.py -v
 ```
 
-Checkpoint 3.8 defines local administrator provisioning. The proposed command below
-is **not implemented yet**. From backend/, it will use the ignored root .env's
+Checkpoint 3.8 implements local administrator provisioning. From backend/, use the
+ignored root .env's
 DATABASE_URL against an already migrated database, with no JWT secret required:
 
 ```powershell
@@ -414,28 +415,38 @@ uv run --locked --env-file ../.env python -m app.create_admin --email admin@exam
 ```
 
 Only a trusted local operator with the intended database credentials should run it.
-The password will be requested once through hidden getpass input, never a command
+The password is requested once through hidden getpass input, never a command
 argument. Unavailable hidden input must stop the command rather than fall back to
 echo. Shared registration validation preserves email/password rules; a dedicated
 fixed-admin service owns one transaction and rejects duplicate accounts without
 changing or promoting them. Public registration stays customer-only; no HTTP
-provisioning endpoint is planned. Native CLI exits are 0 for creation/help, 2 for
+provisioning endpoint is exposed. Native CLI exits are 0 for creation/help, 2 for
 invalid arguments/input, and 1 for duplicate accounts or operational/input failures.
-The CLI will print only safe messages and dispose its engine after use.
+The CLI prints only safe messages and disposes its engine after use.
 
-RED adds seven CLI unit and eleven PostgreSQL integration cases, including hashing,
+RED added seven CLI unit and eleven PostgreSQL integration cases, including hashing,
 canonical storage, input rejection, duplicate preservation, rollback, safe errors
 and subsequent login. Focused execution reports **18 expected failures, 1 known
 warning in 1.60s**; the complete suite reports **18 failed, 163 passed, 1 known
-warning in 11.36s**. Seventeen failures are missing-module imports and one is the
-absent Python module --help entrypoint. There are no collection/setup errors.
-Existing application code, tests, dependencies, models and migrations are unchanged.
-Test cleanup restores the original database state; development is unchanged.
-Provisioning and its new behavioral assertions await GREEN. Hidden-input tests mock
-getpass; real terminal behavior is not verified yet. Hosted CI remains unverified,
-and database timeout handling remains open in TASKS.md.
+warning in 11.36s**. Seventeen failures were missing-module imports and one was the
+absent Python module --help entrypoint. There were no collection/setup errors.
+Those RED failures preceded implementation. Approved GREEN adds app/create_admin.py
+and appends provision_admin to the existing auth service, without moving or
+refactoring existing code. Focused execution reports **18 passed, 1 known warning
+in 3.02s**; the complete suite reports **181 passed, 1 known warning in 14.37s**.
+Tests verify hashing/validation, unchanged duplicate accounts, native transaction
+rollback, engine disposal, safe errors and subsequent administrator login.
 
-Run the focused RED tests from backend/ with PostgreSQL:
+Actual module help exits 0 without settings. Password/role arguments and malformed
+help values exit 2 without disclosing supplied values; native getpass fallback is
+refused with exit 1. A Windows terminal/PTY check hides a synthetic password and
+returns invalid-email exit 2 before database work, creating no development account.
+Approved tests, dependencies, models and migrations remain unchanged. Database
+cleanup restores the original state; development is unchanged. These are local
+results for the observed Windows environment; hosted CI remains unverified and
+database timeout handling remains open in TASKS.md. Stage 4 has not begun.
+
+Run the focused tests from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/unit/test_create_admin_cli.py tests/integration/test_admin_provisioning.py -v
@@ -467,7 +478,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 163-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 181-case suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -486,7 +497,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED tests, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED/GREEN implementation and terminal checks, approved lifecycle correction and local verification.
 
 ### Usage Approach
 
