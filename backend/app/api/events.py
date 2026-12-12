@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.dependencies import get_current_user, get_session_factory, require_admin
@@ -10,6 +10,7 @@ from app.services.events import EventReadError, get_upcoming_events
 from app.services.events import search_events
 from app.schemas.events import EventUpdateRequest
 from app.services.events import EventNotFoundError, EventUpdateError, update_event
+from app.services.events import EventDeletionError, delete_event
 
 
 router = APIRouter(prefix="/api/events")
@@ -71,3 +72,18 @@ def update(
         ) from None
     except EventUpdateError:
         raise HTTPException(status_code=500, detail="Unable to update event.") from None
+
+
+@router.delete("/{event_id}", status_code=204)
+def delete(
+    event_id: Annotated[int, Path(gt=0, le=9223372036854775807)],
+    identity: Annotated[dict, Depends(require_admin)],
+    session_factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+) -> Response:
+    try:
+        delete_event(session_factory, event_id)
+    except EventNotFoundError:
+        raise HTTPException(status_code=404, detail="Event not found.") from None
+    except EventDeletionError:
+        raise HTTPException(status_code=500, detail="Unable to delete event.") from None
+    return Response(status_code=204)

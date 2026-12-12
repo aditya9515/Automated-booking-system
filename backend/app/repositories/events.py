@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Event
@@ -59,3 +59,7 @@ def update_event(
             starts_at=starts_at, ticket_price=ticket_price,
         ).returning(Event)
     )
+
+
+def delete_event(session: Session, event_id: int) -> int | None:
+    return session.scalar(delete(Event).where(Event.id == event_id).returning(Event.id))
