@@ -342,6 +342,15 @@ without exposing credentials. Configuration is loaded explicitly; application
 import, `/health` and `/openapi.json` do not require valid database configuration.
 This checkpoint does not establish a database connection or add dependencies.
 
+Checkpoint 5 proceeds through engine connectivity, session lifecycle and then
+transaction-boundary verification. The engine builder accepts an explicit
+connection URL and uses synchronous SQLAlchemy/Psycopg with Read Committed.
+Engine/session creation is explicit, preserving configuration-independent
+application import, health and OpenAPI. Integration tests require
+`TEST_DATABASE_URL` for `booking_test_user` on `booking_test`, with no fallback
+to the development URL. Initial engine verification makes read-only queries;
+business models, migrations and startup wiring remain outside this step.
+
 Production deployment is optional.
 
 ## 13. Open Architectural Questions

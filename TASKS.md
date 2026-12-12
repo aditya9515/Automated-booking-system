@@ -30,7 +30,8 @@ Dependencies: Stage 1.
 - [x] Initialize Python 3.12 environment using uv (Checkpoint 1)
 - [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN approved)
 - [x] Configure PostgreSQL Docker container (Checkpoint 4: static and live verification complete)
-- [ ] Configure SQLAlchemy
+- [ ] Configure SQLAlchemy engine (Checkpoint 5.1: isolated PostgreSQL connectivity; RED awaiting review)
+- [ ] Verify independent sessions and connection cleanup (Checkpoint 5.2)
 - [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN approved)
 - [ ] Configure Pytest
 - [x] Configure isolated test database (Checkpoint 4: separate role and database verified)
@@ -38,7 +39,7 @@ Dependencies: Stage 1.
 - [x] Verify named-volume persistence using a disposable test record
 - [ ] Initialize Alembic
 - [ ] Establish migration infrastructure; add feature models and migrations in their owning stages
-- [ ] Establish session lifecycle, service transaction ownership and rollback/cleanup verification
+- [ ] Establish service transaction ownership and commit/rollback verification using separate connections (Checkpoint 5.3)
 - [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
 - [x] Configure secret exclusions and environment examples (local PostgreSQL credentials verified ignored)
 - [ ] Define database connection, lock and statement timeout handling
