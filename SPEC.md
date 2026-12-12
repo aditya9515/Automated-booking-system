@@ -93,6 +93,17 @@ The system prioritizes correctness, security, data consistency, maintainability 
 
 ## 6. Acceptance Criteria
 
+### FR-01 — Register a Customer
+
+- Public POST /api/auth/register accepts only JSON email and password fields.
+- Valid inputs create one persisted customer and return 201 with id, canonical email and role only.
+- Reuse email validation/normalization and the unchanged-password creation policy; store an Argon2id hash rather than plaintext.
+- Invalid, missing, wrongly typed or extra fields return 422 with meaningful field errors and no echoed input or exception context.
+- Client-provided identity, role and password_hash fields are rejected, including a supplied customer role.
+- Duplicate canonical emails return 409 without changing the existing account; concurrent attempts commit exactly one account.
+- Registration owns its write transaction. Persistence failures roll back and return a generic 500; unrelated database errors must not become duplicate-email conflicts.
+- Responses and application logs contain no passwords or password hashes.
+
 ### FR-09 — Book Tickets
 
 Given an upcoming event with five available seats:

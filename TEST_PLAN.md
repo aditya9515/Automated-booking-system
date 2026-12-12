@@ -52,6 +52,13 @@ Verify functional correctness, business rules, authorization, database consisten
 | AUTH-09 | FR-04, FR-05, FR-09–11 | Unauthenticated access to protected operations is rejected |
 | AUTH-10 | NFR-02, NFR-05 | Current database role and verified identity govern access; client identity/role fields cannot override them |
 | AUTH-11 | NFR-07 | Concurrent duplicate registration creates only one account |
+| REG-01 | FR-01, NFR-01 | Public registration accepts boundary-length and unchanged Unicode/whitespace passwords, normalizes email, commits a customer and returns only id/email/role |
+| REG-02 | FR-01, NFR-09 | Missing, invalid, null or wrongly typed email/password and invalid password lengths return redacted field-level 422 errors without inserts |
+| REG-03 | FR-01, NFR-02 | Reject supplied admin/customer roles, identity and password_hash fields |
+| REG-04 | FR-01, NFR-07 | Exact and case/whitespace-equivalent duplicate email returns 409 and preserves the original account/hash |
+| REG-05 | FR-01, NFR-09 | Inject a non-unique constraint failure after insert; registration rolls back, returns generic 500 and exposes no password/hash |
+| REG-06 | FR-01, NFR-10 | Repository writes remain uncommitted/invisible to an independent connection until the caller commits; caller rollback removes them |
+| REG-07 | FR-01, NFR-07 | Independent service transactions contend on the email uniqueness lock; one succeeds, one raises DuplicateEmailError and only one customer persists |
 | EVT-01 | FR-03 | Admin creates event |
 | EVT-02 | NFR-07 | Duplicate event code rejected |
 | EVT-03 | FR-04 | Upcoming events returned |
@@ -204,6 +211,21 @@ passes in 2.12s; the complete suite reports 67 passes and the existing warning i
 5.07s. Lockfile and dependency checks pass. Tests use synthetic passwords, compare
 behavior rather than exact hashes/salts/timing, verify redaction and preserve the
 separation between creation policy and raw verification.
+
+Checkpoint 3.3 RED adds 22 PostgreSQL-backed cases. API tests set DATABASE_URL
+explicitly to the guarded test URL before TestClient startup; no development
+fallback is permitted. The shared migration fixture is opt-in for user and
+registration modules and restores the starting revision. Registration tests run
+serially and clean up newly created users while retaining preexisting rows.
+The duplicate race uses independent connections, coordinated inserts and a held
+first insert, requiring pg_blocking_pids to confirm an actual uniqueness wait
+before release. Synchronization is bounded and worker transactions use a test-only
+local lock timeout; application timeout configuration remains an open follow-up.
+The fault test uses a native before_commit event to flush the insert and then
+violate the role check, proving unrelated failures cannot be labeled duplicates.
+RED results are 22 expected failures and 67 existing passes, with the known
+warning and no setup errors. The fault/race assertions remain unexercised until
+the missing registration components are implemented. No dependencies were added.
 
 ## 7. Completion Criteria
 

@@ -6,9 +6,9 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.2 GREEN, awaiting review on
-feat/authentication. Checkpoint 3.1 GREEN was approved and committed by the user;
-the User model and users-only migration remain verified locally.
+Currently in Stage 3 — Authentication, Checkpoint 3.3 RED, awaiting review on
+feat/authentication. User persistence and password utilities are complete and
+committed by the user; registration remains unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -273,6 +273,24 @@ login, JWT and administrator provisioning remain unimplemented. Hashing uses the
 library's supported Argon2id defaults and automatic random salts. Verification
 maps documented mismatch/invalid-hash failures to False without logging secrets.
 
+Checkpoint 3.3 RED adds 22 PostgreSQL-backed registration cases. The focused run
+reports **22 expected failures**; the full suite reports **22 failed, 67 passed,
+1 known warning**, without collection/setup errors. API requests return 404
+because the registration route is absent; repository/service tests fail on their
+missing modules. Shared migration setup is reused without changing existing test
+assertions. Application code, database models/migrations and dependencies are
+unchanged. Hosted CI has not been verified for this checkpoint.
+
+The proposed public contract is 201 with id/email/customer role, redacted 422
+validation errors, 409 for duplicate canonical email and a generic 500 for other
+persistence failures. The new tests specify transaction rollback and an observed
+PostgreSQL uniqueness lock wait; those assertions cannot execute until GREEN
+adds the missing components. Run the focused tests from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/integration/test_registration.py -v
+```
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -318,7 +336,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED tests, and local verification.
 
 ### Usage Approach
 
