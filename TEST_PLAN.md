@@ -54,6 +54,9 @@ Verify functional correctness, business rules, authorization, database consisten
 | DB-03 | Stage 2, NFR-11 | Session factory creates distinct sessions bound to the supplied engine and simultaneous sessions use different PostgreSQL connections |
 | DB-04 | Stage 2, NFR-09 | Normal session-scope exit closes its connection, ends session transaction state and returns checked-out connections to the pool |
 | DB-05 | Stage 2, NFR-09 | Application and database exceptions propagate while session resources are released; subsequent sessions can query successfully |
+| DB-06 | Stage 2, NFR-04, NFR-11 | Uncommitted rows are invisible to an independent connection; successful native write-scope exit makes committed rows visible |
+| DB-07 | Stage 2, NFR-04 | Normal exit from a plain session scope does not commit uncommitted changes |
+| DB-08 | Stage 2, NFR-04 | Application and database errors roll back multiple prior writes, leaving no partial changes visible to another connection |
 | TX-01 | NFR-04 | Authentication lookup does not interfere with service transaction ownership |
 | BOOK-01 | FR-09 | Successful booking |
 | BOOK-02 | FR-09 | Invalid quantity rejected |

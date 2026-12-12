@@ -31,7 +31,7 @@ Dependencies: Stage 1.
 - [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN approved)
 - [x] Configure PostgreSQL Docker container (Checkpoint 4: static and live verification complete)
 - [x] Configure SQLAlchemy engine (Checkpoint 5.1: isolated PostgreSQL connectivity; GREEN approved)
-- [x] Verify independent sessions and connection cleanup (Checkpoint 5.2: GREEN verified, awaiting review)
+- [x] Verify independent sessions and connection cleanup (Checkpoint 5.2: GREEN approved)
 - [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN approved)
 - [ ] Configure Pytest
 - [x] Configure isolated test database (Checkpoint 4: separate role and database verified)
@@ -39,7 +39,7 @@ Dependencies: Stage 1.
 - [x] Verify named-volume persistence using a disposable test record
 - [ ] Initialize Alembic
 - [ ] Establish migration infrastructure; add feature models and migrations in their owning stages
-- [ ] Establish service transaction ownership and commit/rollback verification using separate connections (Checkpoint 5.3)
+- [x] Establish service transaction ownership and commit/rollback verification using separate connections (Checkpoint 5.3: native behavior verified without application changes; awaiting review)
 - [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
 - [x] Configure secret exclusions and environment examples (local PostgreSQL credentials verified ignored)
 - [ ] Define database connection, lock and statement timeout handling

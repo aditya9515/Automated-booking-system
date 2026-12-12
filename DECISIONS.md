@@ -146,6 +146,12 @@ creation and seat deduction are atomic. Failures trigger rollback and session cl
 Database constraints remain the final protection for local data invariants.
 No generic transaction-management abstraction is introduced.
 
+Services select native `session_factory.begin()` scopes for writes, preserving
+caller ownership of commit/rollback. Handle operation failures outside the scope
+so its exception path performs rollback. Plain session scopes manage resources
+without committing. PostgreSQL integration tests verify visibility and atomicity
+through independent connections; no custom transaction wrapper is required.
+
 ## ADR-008 — Local Infrastructure
 
 Alternatives:

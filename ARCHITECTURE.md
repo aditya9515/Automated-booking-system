@@ -356,7 +356,15 @@ Checkpoint 5.2 uses an engine-bound SQLAlchemy `sessionmaker` returned by
 Native session context managers close sessions and release checked-out
 connections on normal exit and exceptions, with errors propagated to the caller.
 There is no shared global session or custom transaction wrapper. Explicit
-service-owned commit/rollback verification remains in Checkpoint 5.3.
+service-owned commit/rollback verification is covered by Checkpoint 5.3.
+
+Checkpoint 5.3 verifies caller-owned write scopes using the existing
+`session_factory.begin()` API: successful scope exit commits, while an exception
+escaping the scope rolls back all its changes. Plain `session_factory()` scopes
+do not commit on exit. Visibility is checked through simultaneous sessions on
+distinct PostgreSQL connections. Uniquely named, disposable Core test tables
+are created only after checking the test database identity and dropped during
+fixture teardown; no business models or migrations are introduced.
 
 Production deployment is optional.
 

@@ -27,8 +27,10 @@ backend suite still passes.
 Checkpoint 5.1 engine integration is GREEN verified against the isolated
 PostgreSQL test database using Read Committed. Checkpoint 5.2 session-management
 GREEN verifies independent sessions and cleanup after normal and exceptional
-exits using native SQLAlchemy session contexts. Explicit commit/rollback verification remains in
-Checkpoint 5.3.
+exits using native SQLAlchemy session contexts. Checkpoint 5.3 verifies committed
+visibility, uncommitted isolation and atomic rollback through native transaction
+scopes. These transaction tests passed with the existing implementation; no
+application changes were required.
 
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
@@ -157,10 +159,12 @@ application/configuration checks without Docker:
 uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
 ```
 
-Checkpoint 5.2 GREEN result: all 18 tests passed against the isolated PostgreSQL
-test database, with the existing Starlette/HTTPX deprecation warning. Session
-tests verify independent connections, cleanup on normal exit, cleanup after
-application/database exceptions and successful subsequent queries.
+Checkpoint 5.3 verification result: all 22 tests passed, with the existing
+Starlette/HTTPX deprecation warning. The four new transaction cases passed on
+their first run using the existing engine/session factory. They verify commit
+visibility, absence of dirty reads, no implicit commit from plain session exit,
+and complete rollback after application/database errors. Disposable probe-table
+cleanup was verified. No artificial RED failure or application change was introduced.
 
 ## Screenshots
 
