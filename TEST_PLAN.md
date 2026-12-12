@@ -92,6 +92,10 @@ Verify functional correctness, business rules, authorization, database consisten
 | EVT-09 | NFR-07 | Concurrent duplicate event creation/update preserves uniqueness |
 | EVT-10 | NFR-03 | Concurrent seat additions preserve every increment |
 | EVT-11 | NFR-03 | Ordinary event updates cannot overwrite seat availability |
+| EVT-12 | FR-03, FR-06, FR-08 | HTTP validation rejects invalid/missing/extra fields, price precision errors, unzoned timestamps and non-integer quantities |
+| EVT-13 | NFR-09 | Inject failure after insert/update/delete/increment; verify persisted rollback, safe JSON errors and released connections |
+| EVT-14 | FR-04, FR-05, NFR-08 | Stable upcoming results, literal wildcards, AND predicates, half-open dates and inclusive prices execute in PostgreSQL |
+| EVT-15 | NFR-03 | Observed PostgreSQL contention between additions and metadata updates preserves both operations |
 | EVS-01 | FR-03, DB-01 | PostgreSQL generates distinct BIGINT identity event keys |
 | EVS-02 | FR-03, NFR-11 | A committed Event persists across independent sessions/PostgreSQL backends |
 | EVS-03 | NFR-07 | Named database uniqueness rejects duplicate event codes; differently cased codes remain distinct |
@@ -190,19 +194,20 @@ Assert:
 ## 5. TDD Workflow
 
 RED:
-- Write one failing test.
+- Write meaningful focused tests before implementation.
 - Verify the expected failure.
-- Stop for review; commit the failing test only with user approval.
+- Commit verified RED under the user's standing authorization for the approved stage.
 
 GREEN:
 - Implement the minimum behavior.
 - Verify the test passes.
-- Stop for review; commit the passing implementation only with user approval.
+- Commit verified GREEN and continue to the next approved checkpoint without pausing.
 
 REFACTOR:
 - Improve code where justified.
-- Run regression tests.
-- Review meaningful refactoring and commit only with user approval.
+- Run affected focused tests; avoid nonessential refactoring.
+- Run the complete suite once and update documentation at stage completion.
+- Stop for significant ambiguity, unexpected failures, destructive operations or stage completion; new stages, pushes and merges require approval.
 
 ## 6. Test Environment
 
@@ -487,8 +492,42 @@ cases, compared with RED's 26 failures/182 passes. Final database inspection
 matches the original base revision, table list and user fingerprint; no test
 users/events remain. No database timeout failures occurred, although the local
 full suite takes about seven minutes. Timeout configuration remains open in
-TASKS.md. These are local results, not hosted CI evidence for GREEN. Stop for
-GREEN review before staging, committing or proceeding to 4.2.
+TASKS.md. These are local results. GREEN was approved/committed; later Stage 4
+checkpoints followed the user's authorized autonomous RED/GREEN workflow.
+
+### Stage 4 Completion Verification
+
+| Checkpoint | Focused RED failures | Focused GREEN passes | GREEN seconds |
+|---|---|---|---|
+| 4.2 Creation | 59 | 59 | 253.50 |
+| 4.3 Listing | 5 | 5 | 26.17 |
+| 4.4 Search | 17 | 17 | 76.56 |
+| 4.5 Modification | 13 | 13 | 61.67 |
+| 4.6 Deletion | 4 | 4 | 21.84 |
+| 4.7 Seat addition | 17 | 17 | 80.51 |
+
+Each RED failed for absent endpoint/repository/service functionality, without
+collection/setup errors, and was committed before implementation. Each GREEN
+ran unchanged tests. Complete regression was run once at stage completion:
+**323 passed, 1 existing Starlette/HTTPX warning in 939.96s**, with no failures
+or skips. The original 208 tests remain unchanged and successful, alongside
+115 new endpoint cases. No intermediate complete-suite runs were performed.
+
+Concurrency uses independent connections, pg_blocking_pids and committed outcomes.
+Create/update races retain unique codes; additions preserve their sum and cannot
+be overwritten by metadata updates. Synchronization and local lock timeouts are
+test-only; the application timeout policy remains open.
+
+Post-suite test-target Alembic upgrade/check/current passes at 8603ba82aac8 with
+no new upgrade operations. Restore returns to base, empty Alembic bookkeeping
+and identical user/event fingerprints, with no data retained. The prior tests,
+models, migrations, security and dependencies are unchanged. All six event routes
+and bearer requirements appear in OpenAPI without database configuration.
+Hosted Stage 4 CI is not claimed; no push was performed.
+
+Observed costs: event migration round-trip 12.55s; module/database fixture setup
+about 6.2–6.3s. No database timeout failures occurred. Existing test infrastructure
+was not optimized or refactored. Database-timeout handling remains open.
 
 ## 7. Completion Criteria
 

@@ -129,25 +129,39 @@ Dependencies: Authentication and authorization; event model and migration are in
 - [x] Repair only the approved malformed Codex reference: preserve original bytes outside refs, quarantine that file, verify traversal/fetch and unchanged project branch heads/other Codex references
 - [x] 4.1 RED — Execute 26 schema/model/migration cases: focused 26 expected failures; complete suite 26 failed, 182 passed and one known warning, with no collection/setup errors
 - [x] 4.1 — Review RED and commit it before Event implementation (user confirmed; commit 1adad9b)
-- [ ] 4.1 — Review GREEN and obtain separate commit approval before proceeding to 4.2
+- [x] 4.1 — Review GREEN and commit it (approved; spacing-only GREEN repair 2375d6e → e4026bc preserves the tree, identities and dates)
 - [x] 4.1 GREEN — Add Event and revision 8603ba82aac8 with identity, unique-code, finite-price and availability constraints; all 26 unchanged event cases and 208 regression cases pass, with users preserved and metadata/cleanup verified
-- [ ] 4.2 — Administrator creation: validate inputs, enforce database code uniqueness, verify rollback and coordinated duplicate races
-- [ ] 4.3 — Authenticated upcoming listing: database-time boundary, sold-out events, stable ordering and cleanup
-- [ ] 4.4 — Authenticated database-side search: all approved filters, literal wildcard handling, combined/boundary/invalid-range tests
-- [ ] 4.5 — Administrator metadata replacement: reject seat/identity fields, preserve availability, verify duplicate update conflicts and rollback
-- [ ] 4.6 — Administrator deletion: eligible 204, missing 404, denied permissions and rollback; booking-history enforcement belongs to Stage 5
-- [ ] 4.7 — Administrator atomic seat addition: positive integers, overflow protection, concurrent increments and metadata-update interleavings
-- [ ] Verify each real event endpoint's authentication/admin requirements, session cleanup and service-owned transactions
+- [x] 4.2 — Administrator creation: validate inputs, enforce database code uniqueness, verify rollback and coordinated duplicate races
+- [x] 4.3 — Authenticated upcoming listing: database-time boundary, sold-out events, stable ordering and cleanup
+- [x] 4.4 — Authenticated database-side search: all approved filters, literal wildcard handling, combined/boundary/invalid-range tests
+- [x] 4.5 — Administrator metadata replacement: reject seat/identity fields, preserve availability, verify duplicate update conflicts and rollback
+- [x] 4.6 — Administrator deletion: eligible 204, missing 404, denied permissions and rollback; booking-history enforcement belongs to Stage 5
+- [x] 4.7 — Administrator atomic seat addition: positive integers, overflow protection, concurrent increments and metadata-update interleavings
+- [x] Verify each real event endpoint's authentication/admin requirements, session cleanup and service-owned transactions
 
-Current checkpoint: 4.1 GREEN on feat/event-management. Event and events-only
-revision 8603ba82aac8 are implemented. All 26 unchanged focused cases pass in
-76.20s; the complete suite passes all 208 cases with the known warning in 426.13s.
-Independent Alembic checks and migration round-trip pass; final inspection restores
-the original base revision, table list and user fingerprint with no test data.
-No event endpoint or booking placeholder is implemented. Stop for GREEN review
-before staging, committing or proceeding to 4.2. Existing tests, users revision
-and dependencies remain unchanged. No database timeout failures occurred; the
-local full suite takes about seven minutes. The timeout follow-up remains open.
+Stage 4 is complete under the user's authorized autonomous RED/GREEN workflow.
+All six event endpoints are implemented. One stage-end suite reports 323 passed,
+one known warning in 939.96s. The original 208 tests and the 4.1 model/migration,
+security and dependency baseline remain unchanged through 4.2–4.7. Alembic upgrade/check/current/
+restore passes at 8603ba82aac8. Final database state matches the original base
+revision, table list and user/event fingerprints; no test data remains.
+The database-timeout follow-up remains open. No push, merge or Stage 5 work was performed.
+
+| Checkpoint | RED commit / expected failures | GREEN commit / focused passes |
+|---|---|---|
+| 4.2 Creation | 54cf8d7 / 59 | 18957bb / 59 |
+| 4.3 Listing | e942abf / 5 | dde1cb9 / 5 |
+| 4.4 Search | 6f01e25 / 17 | 5729203 / 17 |
+| 4.5 Modification | 4c1000e / 13 | 0db694b / 13 |
+| 4.6 Deletion | 0ef406d / 4 | a52447e / 4 |
+| 4.7 Seat addition | 176573f / 17 | 8763d15 / 17 |
+
+All new raw messages have the canonical Codex trailer with exactly two preceding
+empty lines. Existing RED commit 1adad9b has only one; the user explicitly directed
+that it and its descendants remain unchanged. The earlier authorized GREEN-only
+repair has backup codex/backup-events-4-1-attribution-2375d6e. No further history
+rewrite was performed. Hosted Stage 4 CI awaits an authorized push. The current
+Codex share record is refreshed; complete cross-session coverage remains open.
 
 Verified RED results: focused 26 expected failures in 58.92s; full suite 26 failed,
 182 passed, one known warning in 409.14s. Failures are confined to the missing
@@ -164,6 +178,7 @@ Dependencies: Authentication and event management; booking model and migration a
 
 - [ ] Create booking model/migration with required foreign keys, quantity and status constraints
 - [ ] Before enabling bookings, enforce 409 deletion/rescheduling conflicts for any booking history (including cancellations), restrictive event foreign keys and event-row coordination; verify booking/edit/delete races
+- [ ] Verify numeric capacity across additions and outstanding bookings so eligible cancellation restoration remains representable within INTEGER bounds
 - [ ] Finalize booking contract, strict quantity validation and numeric bounds before RED tests
 
 - [ ] Successful booking
@@ -252,11 +267,14 @@ The project is reproducible, tested and ready for assessment.
 
 Every business feature follows:
 
-Approved behavior → RED → Review and approved commit → GREEN →
-Review and approved commit → Justified REFACTOR → Review and approved commit
+Approved behavior → focused RED and verified failing commit → minimum GREEN and
+verified passing commit → next approved checkpoint; refactor only where necessary.
 
 Finalize feature-specific contracts and acceptance criteria before RED.
-No stage or commit proceeds without the required user approval.
+The user authorized autonomous checkpoint/completion-documentation commits within
+an approved stage. Run the full suite and update documentation once at completion.
+New stages, pushes, merges and history rewrites need separate authorization.
+Report significant ambiguity, unexpected failures or destructive operations.
 
 Do not mark tasks complete without verification.
 

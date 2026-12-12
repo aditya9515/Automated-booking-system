@@ -167,6 +167,17 @@ Related requirements: FR-03, FR-06–08, NFR-02.
 - Print generic success/failure messages without passwords, hashes, connection credentials or validation input. Return 0 on creation, 2 for invalid arguments/input, and 1 for duplicate accounts, configuration/persistence errors, interrupted input or unavailable hidden input. Native --help exits successfully without database/JWT configuration.
 - A provisioned administrator must authenticate through the existing login flow.
 
+### FR-03–FR-08 — Event Management
+
+- Administrator POST requires all seven event attributes and returns 201 with exactly id, event_code, name, venue, category, starts_at, ticket_price and seats_available.
+- Price input accepts validated decimal strings or JSON numbers in INR; responses use two-decimal strings. Availability must be a JSON integer from 0 through 2147483647. Unknown/generated fields return 422.
+- Timestamp inputs are ISO 8601 strings with an explicit offset. Past administrator-created events are valid but excluded from upcoming discovery.
+- Authenticated listing/search returns arrays in the approved database-filtered order; an empty result is an empty array. Customers and administrators may discover events.
+- PUT requires complete editable metadata, applies the same text/price/time validation and rejects identity/availability fields. DELETE returns 204 without a body.
+- Add-seats accepts only a positive integer seats field; capacity overflow returns 409 without changing availability. Missing mutation targets return 404.
+- Only the named event-code uniqueness violation maps to duplicate-code 409. Other persistence failures return safe JSON 500 after rollback and cleanup. Repositories never independently commit.
+- Booking-history deletion/rescheduling restrictions remain Stage 5 prerequisites before booking is enabled.
+
 ### FR-09 — Book Tickets
 
 Given an upcoming event with five available seats:

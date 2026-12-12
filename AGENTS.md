@@ -48,16 +48,20 @@ Wait for approval before implementing a new stage or changing architecture.
 ## 4. TDD Protocol
 
 RED:
-Write and execute a failing test. Stop for review.
+Write meaningful tests first, run focused tests and verify intended failures.
+Under the user's deadline-mode authorization, commit RED without pausing.
 
 GREEN:
-Implement the minimum functionality needed to pass the approved test. Stop for review.
+Implement the minimum functionality, run focused tests and commit GREEN after they pass.
 
 REFACTOR:
-Improve the implementation where justified and verify regression tests.
+Refactor only where necessary and verify affected behavior. Avoid nonessential changes.
 
-After RED and GREEN, stop for review and obtain approval before committing.
-Refactor only where justified; verify regression tests and obtain commit approval.
+Within an approved stage, continue through its dependency-ordered checkpoints
+without individual approval pauses. Run the complete regression suite once and
+update documentation at stage completion. Stop for significant architectural
+ambiguity, unexpected failures, destructive operations or stage completion.
+Do not begin a new stage, push or merge without explicit authorization.
 
 Do not fabricate failing tests or reconstruct TDD history.
 
@@ -102,7 +106,8 @@ Do not claim completion without evidence.
 
 - Use small, descriptive commits.
 - Preserve genuine TDD history.
-- Do not commit or push without user approval.
+- The user's standing deadline-mode approval authorizes RED/GREEN and completion-documentation commits within the approved stage.
+- Do not push, merge or begin another stage without approval; do not rewrite history without separate authorization.
 - Include required AI attribution on every AI-assisted commit.
 
 For Codex-assisted commits, use exactly:
@@ -149,4 +154,4 @@ Consult TASKS.md for the current stage.
 
 Implement only the approved task.
 
-Stop at the next review checkpoint.
+Stop at stage completion or another user-required review boundary.

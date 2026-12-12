@@ -11,10 +11,12 @@ close-out signing-key response correction, are approved and merged into main at
 80dff45. Registration, login, JWT handling, authorization and the local
 administrator CLI are complete. Hosted [Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
 passed on that main commit, including migrations and the complete backend suite.
-Stage 4 contracts are approved; Checkpoint 4.1 GREEN is verified locally and awaits
-review on feat/event-management. Event and its events-only migration are implemented;
-all 26 focused event cases and all 208 regression cases pass (one known suite warning).
-Event endpoints, bookings and the frontend remain unimplemented.
+Stage 4 event management is complete locally on feat/event-management: the Event
+model/migration and all six required event endpoints are implemented. The single
+stage-end backend suite reports **323 passed, 1 known warning in 939.96s** against
+isolated PostgreSQL. Separate RED/GREEN commits are retained for every checkpoint.
+The branch has not been pushed or merged; hosted Stage 4 CI is unverified.
+Booking, cancellation and frontend functionality remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -88,8 +90,17 @@ base state. Complete GREEN: **208 passed, 1 known Starlette/HTTPX warning in
 the original base revision and leaves no test users/events. Approved tests,
 the users migration and dependencies remain unchanged. No database timeout
 failures occurred; the local full suite takes about seven minutes. The existing
-timeout follow-up remains open. GREEN awaits review; no hosted GREEN CI result,
-staging or commit is claimed.
+timeout follow-up remains open. GREEN was approved and committed; the latest
+Stage 4 verification above supersedes this historical checkpoint result.
+
+Implemented event API: POST /api/events (admin, 201); GET /api/events and
+GET /api/events/search (authenticated, 200); PUT /api/events/{id} (admin, 200);
+DELETE /api/events/{id} (admin, 204); POST /api/events/{id}/add-seats (admin, 200).
+Search supports name, venue, category, date_from, date_to, min_price and max_price.
+Invalid inputs return 422; missing mutation targets return 404; duplicate codes
+and seat-capacity overflow return 409. Persistence failures roll back and return
+safe JSON errors. Booking-dependent restrictions remain Stage 5 prerequisites
+before booking becomes available. See TASKS.md for commit pairs and follow-ups.
 
 ## Planned Features
 
@@ -569,15 +580,17 @@ Application screenshots will be added after frontend implementation.
 
 AI is used as a collaborative engineering tool. Architectural decisions and generated implementations are reviewed before acceptance.
 
-Stage 4 usage includes approved event-contract documentation, event schema/model/
-migration RED tests, minimum Event model/migration GREEN implementation and the
-authorized targeted repair of a malformed local Codex Git reference.
+Stage 4 usage includes event schema/model/migration and endpoint RED/GREEN work,
+real PostgreSQL concurrency/rollback verification, documentation, raw attribution
+checks and the authorized targeted repair of a malformed local Codex Git reference.
 
-Implementation will follow genuine TDD, with user-approved commits and the assessment-required AI attribution.
+Development follows genuine TDD. The user authorized autonomous focused RED/GREEN
+commits within the approved stage, with one complete regression run and documentation
+update at completion. New stages, pushes and merges still require approval.
 
 The supplied ChatGPT conversation share link is recorded in
 [prompts/chatgpt/share-links.txt](prompts/chatgpt/share-links.txt). This Codex chat's
-immutable public share link is recorded in
+immutable public share links, including the Stage 4 snapshot, are recorded in
 [prompts/codex/share-links.txt](prompts/codex/share-links.txt). The ChatGPT link's
 accessibility and complete coverage of all assessment sessions remain pending
 verification in TASKS.md. Later exchanges require an updated history record.
@@ -594,4 +607,7 @@ Additional infrastructure will be introduced only when justified by the requirem
 
 ## Test Report
 
-Actual test results will be documented before submission.
+Latest backend verification: **323 passed, 1 known Starlette/HTTPX warning in
+939.96s**, using isolated PostgreSQL. Migration consistency and cleanup pass.
+No frontend test results are claimed; final submission verification follows
+the remaining stages.

@@ -240,8 +240,11 @@ Database integration tests require additional setup and execution time.
 Concurrency tests use independent PostgreSQL connections, committed setup data
 and coordinated overlap. Assertions inspect persisted bookings and seat counts.
 
-Each meaningful behavior follows separate RED and GREEN review checkpoints.
-Commits require user approval; refactoring is performed only when justified.
+Each meaningful behavior follows separate verified RED and GREEN commits.
+The user's deadline-mode authorization permits autonomous checkpoint commits
+within the approved stage, using focused tests and one complete suite at stage
+completion. Refactoring remains limited to demonstrated needs. New stages,
+pushes, merges and history rewrites require separate authorization.
 
 Backend CI uses one Python 3.12 GitHub Actions job with pinned uv, locked
 dependencies and the existing Compose initialization. Reusing the local
@@ -310,7 +313,7 @@ across successive lifespans. No custom session or transaction wrapper is introdu
 
 ## ADR-013 — Stage 4 Event Contracts
 
-Status: Approved by the user; implementation follows Checkpoints 4.1–4.7.
+Status: Approved and implemented through Checkpoints 4.1–4.7. Booking-dependent controls remain Stage 5 prerequisites.
 
 Context: Event discovery and administrator mutations must preserve seat integrity
 and remain compatible with future bookings, using the existing stack and layers.
@@ -336,3 +339,9 @@ so endpoint validation must reject excess precision before storage can round it.
 Booking-dependent restrictions and race tests arrive in Stage 5 before booking
 is enabled; no speculative relationships or booking queries are added now.
 Connection, lock and statement timeout handling remains an open follow-up.
+
+The implementation retains the selected stack and layers. Schemas validate
+quantities, decimal limits and explicitly zoned timestamps; repositories perform
+database filters and bounded atomic arithmetic. Services own native transaction
+scopes and map only the named event-code conflict to 409. No generic repository,
+transaction wrapper, permission framework or dependency was added.
