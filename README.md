@@ -6,10 +6,11 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.6 RED, awaiting review on
-feat/authentication. Public customer registration, login and JWT issuance are
-implemented and verified locally. Protected token authentication, authorization
-and administrator provisioning remain unimplemented.
+Currently in Stage 3 — Authentication, Checkpoint 3.6 GREEN, awaiting review on
+feat/authentication. Public customer registration, login, JWT issuance and a reusable
+current-user authentication dependency are implemented and verified locally.
+Administrator authorization/provisioning and production protected routes remain
+unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -135,7 +136,7 @@ three different local passwords and update both URL passwords to match their
 corresponding variables. Use URL-safe passwords or percent-encode URL credentials.
 The `.env` file is ignored by Git; keep its values out of logs and shared output.
 
-Before using login, set `JWT_SIGNING_SECRET` in the ignored `.env` to a value
+Before using login or protected routes, set `JWT_SIGNING_SECRET` in the ignored `.env` to a value
 generated from at least 32 cryptographically random bytes, for example with
 Python's `secrets.token_hex(32)` or `secrets.token_urlsafe(32)`. The example leaves
 this value blank intentionally. Runtime checks reject missing/blank keys and keys
@@ -331,8 +332,8 @@ and session factory per application lifespan, with independent service-owned
 sessions and shutdown disposal. The lifecycle test and a concurrent-initialization
 probe pass, including fresh resources on a subsequent lifespan. Health/OpenAPI
 remain independent of database/JWT configuration. Test cleanup restores the original
-migration state; development is unchanged. Protected token authentication,
-authorization and administrator provisioning remain later work. Hosted CI has
+migration state; development is unchanged. Token validation is covered in
+Checkpoint 3.6; authorization and administrator provisioning remain later work. Hosted CI has
 not been verified for Checkpoint 3.4; the database-timeout follow-up remains open.
 
 Run the focused tests from backend/ with PostgreSQL:
@@ -351,14 +352,23 @@ The protected route exists only inside the test fixture, not in the application.
 
 RED results: **35 expected failures, 1 known warning in 2.94s** focused;
 **35 failed, 119 passed, 1 known warning in 11.28s** for the complete suite.
-The 18 decoder and 17 identity cases fail only because decode_access_token,
-get_current_user and get_user_by_id are absent. No collection/setup errors occur;
-all earlier registration and login cases remain passing. Application code, existing
-tests, models, migrations and dependencies are unchanged. Test fixtures restore
-the starting database state and remove synthetic data. Runtime implementation
-awaits RED review; hosted CI has not been verified for this checkpoint.
+The 18 decoder and 17 identity cases failed only because decode_access_token,
+get_current_user and get_user_by_id were absent, without collection/setup errors.
 
-Run these focused RED tests from backend/ with PostgreSQL:
+Approved GREEN implements these three functions without changing tests or adding
+dependencies. Focused execution reports **35 passed, 1 known warning in 2.22s**;
+the complete PostgreSQL-backed suite reports **154 passed, 1 known warning in
+11.59s**. All registration, login and lifecycle regressions remain passing.
+Authentication returns only the database ID/current role after closing its read
+session. Tests confirm separate PostgreSQL connections, no dirty reads or implicit
+commits, caller rollback, and cleanup/recovery after lookup errors. Invalid tokens
+return generic 401/Bearer responses; database and configuration failures remain
+server errors. Local configuration and claim-boundary probes pass without secret
+disclosure. No production test endpoint, model or migration was added. Test cleanup
+restores the starting database state; development is unchanged. Hosted CI has not
+been verified for this checkpoint. Database timeout handling remains open.
+
+Run the focused tests from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/unit/test_jwt_validation.py tests/integration/test_current_user.py -v
@@ -390,7 +400,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 119-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 154-case suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -409,7 +419,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED tests, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

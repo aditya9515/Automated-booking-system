@@ -82,23 +82,27 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.4 — Add PyJWT and implement settings, issuance, repository lookup and login using existing security/database infrastructure
 - [x] 3.4 — Correct request-scoped engine creation; verify lazy application-level pool ownership, independent sessions and shutdown disposal
 - [x] 3.4 — Review GREEN and obtain commit approval before proceeding to 3.6 (approved; user commit d4d261a is present)
-- [ ] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
+- [x] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
 - [x] 3.6 RED — Define and execute 18 decoder cases and 17 PostgreSQL-backed identity cases (35 expected missing-function failures; all 119 existing cases pass; no setup errors)
-- [ ] 3.6 — Review RED and approve GREEN before implementing the decoder, current-user dependency and primary-key repository lookup
+- [x] 3.6 — Review RED and approve GREEN before implementing the decoder, current-user dependency and primary-key repository lookup
+- [ ] 3.6 — Review GREEN and obtain commit approval before proceeding to 3.7
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.6 RED is ready for review. The former separate 3.5 login
+Current checkpoint: 3.6 GREEN is ready for review. The former separate 3.5 login
 scope was included in 3.4; later checkpoint identifiers remain unchanged.
 Checkpoint 3.4 GREEN is approved and committed by the user. Its 119 passing cases
 are retained, including all registration and login regressions. Checkpoint 3.6
-records 35 expected failures for the missing decoder, current-user dependency
-and primary-key repository lookup; the complete suite reports 35 failures,
-119 passes and the known warning in 11.28s, with no setup/collection errors.
-Tests specify native HS256 validation, required claims, generic bearer failures,
-current database roles and independent authentication read scopes. No runtime or
-dependency changes are made during RED. Test cleanup restores the original
-migration state and removes synthetic users; development is unchanged.
+RED recorded 35 expected missing-function failures and 119 passes. Approved GREEN
+passes all 35 unchanged focused cases in 2.22s; the complete suite reports
+154 passes and the known warning in 11.59s. Native HS256 validation, required claims,
+generic bearer failures, current database roles and independent authentication read
+scopes are verified. The held-write test confirms distinct PostgreSQL backends,
+no dirty reads or implicit commits and successful caller rollback. Lookup errors
+release resources and return 500; separate local probes confirm configuration
+failures are not misclassified as 401. No dependencies, approved tests, models or
+migrations changed. Test cleanup restores the original migration state and removes
+synthetic users; development is unchanged.
 Role enforcement and administrator CLI remain later work. Hosted CI has not
 been verified for this checkpoint.
 The database-timeout follow-up above remains open.
