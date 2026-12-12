@@ -71,6 +71,11 @@ Provides model mapping, parameterized queries and transaction management while s
 Trade-off:
 Requires understanding ORM-generated queries and session behavior.
 
+Alembic uses the shared declarative base metadata and existing engine builder.
+Migration database selection is explicit, and connection credentials remain in
+environment variables. Model definitions and reviewed revisions are added in
+their owning feature stages; application startup does not create database tables.
+
 ## ADR-005 — Authentication
 
 Alternatives:

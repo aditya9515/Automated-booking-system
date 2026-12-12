@@ -27,6 +27,9 @@ Verify functional correctness, business rules, authorization, database consisten
 | INFRA-01 | Stage 2, NFR-09 | PostgreSQL becomes healthy and development/test roles authenticate to their own databases over TCP |
 | INFRA-02 | Stage 2, NFR-09 | Application roles are non-superusers and cross-database connections are rejected |
 | INFRA-03 | Stage 2, NFR-09 | A disposable test record survives container recreation with the named volume and is then removed |
+| MIG-01 | Stage 2, NFR-09 | Alembic CLI connects to explicit development/test targets and rejects a missing target, missing test URL or development credentials selected as test |
+| MIG-02 | Stage 2, NFR-11 | Empty-history current, upgrade, downgrade, check, heads/history and offline SQL commands succeed without speculative revisions |
+| MIG-03 | Stage 2, NFR-09 | Declarative metadata remains empty; only Alembic bookkeeping is introduced and command output contains no credentials |
 | AUTH-01 | FR-01 | Successful registration |
 | AUTH-02 | FR-01 | Duplicate email rejected |
 | AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |

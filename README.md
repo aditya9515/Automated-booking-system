@@ -32,6 +32,10 @@ visibility, uncommitted isolation and atomic rollback through native transaction
 scopes. These transaction tests passed with the existing implementation; no
 application changes were required.
 
+Checkpoint 6 migration infrastructure is verified against development and test
+PostgreSQL. Shared declarative metadata and revision history are empty; only
+Alembic's empty version table was introduced. Business tables remain unimplemented.
+
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
@@ -114,7 +118,7 @@ Its named volume stores data at `/var/lib/postgresql`.
 
 Both application roles are non-superusers and have no connection privileges on
 the other's database. The `postgres` bootstrap administrator is for provisioning.
-`TEST_DATABASE_URL` is reserved for later integration-test setup; tests must not
+`TEST_DATABASE_URL` selects isolated integration tests and test migrations; tests must not
 fall back to `DATABASE_URL` for database cleanup.
 
 Initialization runs only with an empty volume. Editing `.env` does not change
@@ -131,8 +135,8 @@ Compose reads `.env` for interpolation. The application configuration loader
 still reads only its process environment and does not automatically load `.env`.
 Live verification passed for own-database TCP logins, non-superuser roles,
 cross-database rejection and persistence across container recreation. Container
-logs contained none of the configured passwords. SQLAlchemy and migration setup
-follow later.
+logs contained none of the configured passwords. SQLAlchemy engine/session and
+Alembic infrastructure are now available.
 
 Planned prerequisites:
 
@@ -141,6 +145,34 @@ Planned prerequisites:
 - Node.js
 - Docker
 - Git
+
+## Database Migrations
+
+From `backend/`, use the same ignored root `.env` and explicitly select a target:
+
+```powershell
+uv run --locked --env-file ../.env alembic -x database=development current
+uv run --locked --env-file ../.env alembic -x database=development upgrade head
+uv run --locked --env-file ../.env alembic -x database=development check
+
+uv run --locked --env-file ../.env alembic -x database=test current
+uv run --locked --env-file ../.env alembic -x database=test upgrade head
+uv run --locked --env-file ../.env alembic -x database=test check
+```
+
+Development selects `DATABASE_URL`; test selects `TEST_DATABASE_URL` and requires
+`booking_test_user` on `booking_test`. There is no implicit default target or
+development fallback. `alembic.ini` contains no database URL or credentials.
+
+The initialized infrastructure includes `migrations/env.py`, the revision template
+and an empty `versions/` directory. `heads` and `history` are empty. Upgrade and
+downgrade commands were verified against this empty history; no business-schema
+migration has been applied. `check` reports no differences from the empty metadata.
+Offline SQL generation is available with `upgrade head --sql` for an explicit target.
+
+Feature models will inherit `app.models.Base` and be registered in `app.models`
+before generating and reviewing their feature-specific migrations. Do not use
+application startup or `Base.metadata.create_all()` to provision application tables.
 
 ## Running Tests
 
@@ -159,12 +191,11 @@ application/configuration checks without Docker:
 uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
 ```
 
-Checkpoint 5.3 verification result: all 22 tests passed, with the existing
-Starlette/HTTPX deprecation warning. The four new transaction cases passed on
-their first run using the existing engine/session factory. They verify commit
-visibility, absence of dirty reads, no implicit commit from plain session exit,
-and complete rollback after application/database errors. Disposable probe-table
-cleanup was verified. No artificial RED failure or application change was introduced.
+Checkpoint 6 regression result: all 22 tests passed, with the existing
+Starlette/HTTPX deprecation warning. Existing coverage includes commit visibility,
+absence of dirty reads, no implicit commit from plain session exit, and atomic
+rollback after application/database errors. Migration infrastructure was verified
+separately through Alembic CLI commands; no artificial RED failures were introduced.
 
 ## Screenshots
 
@@ -175,7 +206,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend environment setup, application bootstrap and configuration tests and implementation, and local PostgreSQL infrastructure files and static verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests and Alembic setup and verification.
 
 ### Usage Approach
 
