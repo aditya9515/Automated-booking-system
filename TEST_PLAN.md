@@ -53,7 +53,7 @@ Verify functional correctness, business rules, authorization, database consisten
 | LOGIN-05 | FR-02, NFR-10 | Repository lookup returns User/None; authentication returns identity without committing or retaining a read session |
 | JWT-01 | FR-02, NFR-01 | Isolated masked signing settings reject missing/blank/undersized keys without disclosure and do not require database configuration |
 | JWT-02 | FR-02, NFR-01 | PyJWT verifies issued HS256 signatures with the configured key, rejects a different key, and confirms only sub/exp claims with the approved lifetime |
-| POOL-01 | Stage 3, NFR-09 | Proposed application lifecycle reuses one engine/factory across requests and disposes once at shutdown, preserving bootstrap behavior |
+| POOL-01 | Stage 3, NFR-09 | Application lifecycle reuses one engine/factory across requests and disposes once at shutdown, preserving bootstrap behavior |
 | AUTH-06 | NFR-02 | Customer cannot create, update, delete events or add seats |
 | AUTH-07 | NFR-02 | Public registration cannot create admin |
 | AUTH-08 | NFR-01 | Reject tampered, expired or malformed tokens, disallowed algorithms, missing required claims and nonexistent users |
@@ -254,9 +254,25 @@ PyJWT decoding here checks producer output only, not protected endpoints.
 Expiration assertions check the 30-minute policy against the issuance interval,
 not execution speed; no sleeps are used. The lifecycle test requires no database
 connection and records the proposed correction rather than changing application code.
-Results: 30 expected failures, 89 existing passes and the known warning, with no
-collection/setup errors. The pooling case currently observes two engines instead
-of one. Runtime changes and ADR-012 await review before GREEN.
+RED results: 30 expected failures, 89 existing passes and the known warning, with
+no collection/setup errors. The pooling case observed two engines instead of one.
+
+Approved GREEN implements login, masked signing configuration, PyJWT 2.15.1
+issuance and ADR-012 without modifying the approved tests. Focused execution:
+30 passed, one known warning in 3.19s. Complete PostgreSQL-backed suite: 119 passed,
+one known warning in 9.49s, including all 22 registration cases and their concurrent
+duplicate/rollback checks. JWT signatures, string subjects, 30-minute expiration,
+wrong-key rejection, redaction, legacy passwords and authentication-session cleanup
+pass. Lockfile and dependency checks pass with previous package versions retained.
+
+Additional local probes confirm that missing accounts and wrong passwords each
+perform one actual Argon2 verification with no checked-out connections afterward;
+this is a work-path check, not a constant-time assertion. Concurrent first requests
+reuse one engine/factory, disposal occurs once per lifespan, and a later lifespan
+constructs fresh resources. Health/OpenAPI remain independent of database/JWT
+configuration. Database inspection confirms original migration state and no
+remaining test rows/probe tables; development is unchanged. Hosted CI has not
+been verified for Checkpoint 3.4. Database timeout handling remains open in TASKS.md.
 
 ## 7. Completion Criteria
 

@@ -1,8 +1,27 @@
+from contextlib import asynccontextmanager
+from threading import Lock
+
 from fastapi import FastAPI
 
 from app.api.auth import router as auth_router
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    application.state.database_lock = Lock()
+    application.state.database_engine = None
+    application.state.session_factory = None
+    try:
+        yield
+    finally:
+        engine = application.state.database_engine
+        application.state.database_engine = None
+        application.state.session_factory = None
+        if engine is not None:
+            engine.dispose()
+
+
+app = FastAPI(lifespan=lifespan)
 app.include_router(auth_router)
 
 

@@ -7,15 +7,29 @@ from fastapi.routing import APIRoute
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.dependencies import get_session_factory
-from app.schemas.auth import RegistrationRequest, RegistrationResponse
-from app.services.auth import DuplicateEmailError, RegistrationError, register_user
+from app.core.config import load_auth_settings
+from app.core.security import create_access_token
+from app.schemas.auth import (
+    LoginRequest,
+    LoginResponse,
+    RegistrationRequest,
+    RegistrationResponse,
+)
+from app.services.auth import (
+    AuthenticationError,
+    DuplicateEmailError,
+    InvalidCredentialsError,
+    RegistrationError,
+    authenticate_user,
+    register_user,
+)
 
 
-class RegistrationRoute(APIRoute):
+class AuthRoute(APIRoute):
     def get_route_handler(self):
         handler = super().get_route_handler()
 
-        async def handle_registration(request: Request) -> Response:
+        async def handle_auth_request(request: Request) -> Response:
             try:
                 return await handler(request)
             except RequestValidationError as error:
@@ -25,10 +39,10 @@ class RegistrationRoute(APIRoute):
                 ]
                 return JSONResponse(status_code=422, content={"detail": details})
 
-        return handle_registration
+        return handle_auth_request
 
 
-router = APIRouter(prefix="/api/auth", route_class=RegistrationRoute)
+router = APIRouter(prefix="/api/auth", route_class=AuthRoute)
 
 
 @router.post("/register", status_code=201, response_model=RegistrationResponse)
@@ -46,3 +60,27 @@ def register(
         ) from None
     except RegistrationError:
         raise HTTPException(status_code=500, detail="Unable to register user.") from None
+
+
+@router.post("/login", response_model=LoginResponse)
+def login(
+    payload: LoginRequest,
+    session_factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+) -> dict[str, str]:
+    try:
+        user_id = authenticate_user(
+            session_factory, email=str(payload.email), password=payload.password
+        )
+        settings = load_auth_settings()
+        token = create_access_token(
+            user_id, signing_secret=settings.jwt_signing_secret.get_secret_value()
+        )
+    except InvalidCredentialsError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password.",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from None
+    except (AuthenticationError, ValueError):
+        raise HTTPException(status_code=500, detail="Unable to log in.") from None
+    return {"access_token": token, "token_type": "bearer"}
