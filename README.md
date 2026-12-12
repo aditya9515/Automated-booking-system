@@ -24,7 +24,8 @@ and role isolation work, and committed test data survived container recreation
 with the named volume. The disposable persistence probe was removed. The existing
 backend suite still passes.
 
-Checkpoint 5.1 engine integration is in RED review. Session lifecycle and
+Checkpoint 5.1 engine integration is GREEN verified against the isolated
+PostgreSQL test database using Read Committed. Session lifecycle and
 transaction-boundary verification follow as Checkpoints 5.2 and 5.3.
 
 Initial engineering work focuses on database transactions and constraints,
@@ -154,9 +155,8 @@ application/configuration checks without Docker:
 uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
 ```
 
-Checkpoint 5.1 RED result: 1 failed, 13 passed, with the existing Starlette/HTTPX
-deprecation warning. The expected failure is the missing `app.core.database`
-module; the new test has not yet reached its PostgreSQL query.
+Checkpoint 5.1 GREEN result: all 14 tests passed, including the PostgreSQL engine
+integration test, with the existing Starlette/HTTPX deprecation warning.
 
 ## Screenshots
 
