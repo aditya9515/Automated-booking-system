@@ -105,7 +105,13 @@ Do not claim completion without evidence.
 - Do not commit or push without user approval.
 - Include required AI attribution on every AI-assisted commit.
 
-Co-authored-by: AI Tool Name <AI@users.noreply.github.com>
+For Codex-assisted commits, use exactly:
+
+Co-authored-by: Codex <AI@users.noreply.github.com>
+
+Place exactly two empty lines before the declaration in the raw commit message.
+Use git commit --cleanup=verbatim to preserve those lines; verify the stored raw
+message after each approved commit. Do not rely on rendered Git log spacing.
 
 Follow the exact formatting specified in the assessment.
 

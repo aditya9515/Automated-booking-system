@@ -51,6 +51,7 @@ Verify functional correctness, business rules, authorization, database consisten
 | LOGIN-03 | FR-02, NFR-01 | Wrong password, missing account, changed case/whitespace/normalization and malformed stored hash return identical generic 401 responses |
 | LOGIN-04 | FR-02, NFR-09 | Invalid input/client claims produce redacted 422 errors; invalid signing configuration fails closed with generic 500 |
 | LOGIN-05 | FR-02, NFR-10 | Repository lookup returns User/None; authentication returns identity without committing or retaining a read session |
+| LOGIN-06 | FR-02, NFR-01, NFR-09 | Unsupported signing-key material returns the documented JSON 500 without a Bearer challenge, credential disclosure or retained read connection |
 | JWT-01 | FR-02, NFR-01 | Isolated masked signing settings reject missing/blank/undersized keys without disclosure and do not require database configuration |
 | JWT-02 | FR-02, NFR-01 | PyJWT verifies issued HS256 signatures with the configured key, rejects a different key, and confirms only sub/exp claims with the approved lifetime |
 | POOL-01 | Stage 3, NFR-09 | Application lifecycle reuses one engine/factory across requests and disposes once at shutdown, preserving bootstrap behavior |
@@ -404,6 +405,19 @@ observed Windows environment; it is not cross-platform CI evidence. Database cle
 restores the starting state with no synthetic accounts. Approved tests, dependencies,
 models and migrations remain unchanged; hosted CI is unverified and timeouts remain
 tracked in TASKS.md.
+
+Stage 3 close-out RED appends one regression to test_login.py, reusing the existing
+client, synthetic persisted-user and migration fixtures. A sufficiently long but
+unsupported PEM-shaped signing key reaches PyJWT issuance after valid credentials;
+the response must retain generic JSON 500 handling. Status 500, no Bearer challenge,
+password/hash/key redaction and connection release already pass. The new test fails
+at text/plain versus application/json, before the expected JSON body assertion.
+Focused result: one expected failure, one known warning in 1.24s. Full suite:
+one failed, 181 passed, one known warning in 13.68s, without skips or setup errors.
+No application code or existing test functions were changed. Proposed GREEN catches
+only InvalidKeyError at the login API's existing server-error boundary; it must not
+convert configuration failures into 401 authentication failures. Database cleanup
+restores the starting state; the timeout follow-up remains open. Stop for RED review.
 
 ## 7. Completion Criteria
 

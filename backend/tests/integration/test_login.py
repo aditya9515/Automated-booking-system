@@ -257,3 +257,29 @@ def test_authentication_returns_identity_without_committing_or_retaining_a_sessi
         event.remove(factory, "after_commit", record_commit)
     with factory.begin() as session:
         assert session.scalar(text("SELECT 1")) == 1
+
+
+def test_login_returns_documented_json_error_for_unsupported_signing_key(
+    login_client, persisted_users, monkeypatch, caplog
+):
+    caplog.set_level(logging.DEBUG)
+    password = "Synthetic-unsupported-key-password!"
+    user = persisted_users(password)
+    unsupported_key = SecretStr(
+        "-----BEGIN PUBLIC KEY-----\n"
+        "synthetic-invalid-key-material\n"
+        "-----END PUBLIC KEY-----"
+    )
+    monkeypatch.setenv("JWT_SIGNING_SECRET", unsupported_key.get_secret_value())
+
+    response = login_client.post(
+        "/api/auth/login", json={"email": user["email"], "password": password}
+    )
+
+    assert response.status_code == 500
+    assert "www-authenticate" not in response.headers
+    assert login_client.app.state.database_engine.pool.checkedout() == 0
+    for sensitive_value in (password, user["password_hash"], unsupported_key.get_secret_value()):
+        assert sensitive_value not in response.text + caplog.text
+    assert response.headers["content-type"].split(";", 1)[0] == "application/json"
+    assert response.json() == {"detail": "Unable to log in."}

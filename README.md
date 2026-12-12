@@ -6,11 +6,12 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.8 GREEN, awaiting review on
-feat/authentication. Public customer registration, login, JWT issuance and reusable
-current-user/administrator dependencies are implemented and verified locally.
-The local administrator-provisioning CLI is implemented and verified. Production
-event/booking routes remain unimplemented.
+Stage 3 authentication and authorization features, including Checkpoint 3.8, are
+complete and approved on feat/authentication. Registration, login, JWT handling,
+current-user/administrator dependencies and the local provisioning CLI are verified.
+Stage 3 close-out currently awaits RED review for the unsupported JWT signing-key
+error-response regression. GREEN correction, hosted CI verification and merge
+approval remain pending. Stage 4 has not begun; event/booking routes remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -446,7 +447,29 @@ cleanup restores the original state; development is unchanged. These are local
 results for the observed Windows environment; hosted CI remains unverified and
 database timeout handling remains open in TASKS.md. Stage 4 has not begun.
 
-Run the focused tests from backend/ with PostgreSQL:
+Checkpoint 3.8 completion is approved. The 14 Stage 3 attribution corrections are
+also complete, with exactly two empty lines before each canonical Codex trailer;
+source trees and RED/GREEN history are preserved. TASKS.md uses the rewritten hashes.
+
+Stage 3 close-out adds one RED regression for unsupported signing-key material.
+With valid credentials, login must return JSON {"detail": "Unable to log in."}
+with status 500, without exposing credentials or returning a Bearer challenge.
+Focused execution: **1 expected failure, 1 known warning in 1.24s**. Complete suite:
+**1 failed, 181 passed, 1 known warning in 13.68s**. The failure is the current
+text/plain response instead of application/json. Earlier status, redaction and
+session-cleanup assertions pass. The minimal proposed GREEN change catches PyJWT's
+InvalidKeyError in the existing login server-error handler. Application code and
+existing test functions remain unchanged during RED; implementation awaits review.
+Hosted CI and complete AI-history coverage remain pending, and the database-timeout
+follow-up stays open.
+
+Run the close-out RED regression from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/integration/test_login.py::test_login_returns_documented_json_error_for_unsupported_signing_key -v
+```
+
+Run the provisioning tests from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/unit/test_create_admin_cli.py tests/integration/test_admin_provisioning.py -v
@@ -478,7 +501,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 181-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the complete backend suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -497,7 +520,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED/GREEN implementation and terminal checks, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED/GREEN implementation and terminal checks, approved attribution correction, unsupported signing-key RED regression, approved lifecycle correction and local verification.
 
 ### Usage Approach
 
