@@ -144,14 +144,28 @@ UNIQUE constraint supplies its unique index. No additional indexes are introduce
 
 | Field | Type | Constraint |
 |---|---|---|
-| id | BIGINT | Primary key |
+| id | BIGINT | Database-generated identity primary key |
 | event_code | VARCHAR | Unique, not null |
 | name | VARCHAR | Not null |
 | venue | VARCHAR | Not null |
 | category | VARCHAR | Not null |
 | starts_at | TIMESTAMPTZ | Not null |
-| ticket_price | NUMERIC(12,2) | Non-negative |
+| ticket_price | NUMERIC(12,2) | Finite, non-negative; INR |
 | seats_available | INTEGER | Non-negative |
+
+All event fields are non-null. Use a named UNIQUE constraint on event_code
+(uq_events_event_code) and CHECK constraints for valid price and availability.
+A non-negative price check alone does not exclude PostgreSQL numeric NaN;
+the price constraint must also exclude nonfinite values (see
+[PostgreSQL numeric rules](https://www.postgresql.org/docs/18/datatype-numeric.html)). NUMERIC(12,2) limits
+finite prices to 9999999999.99. INR is documented application-wide; no currency
+column or conversion infrastructure is introduced. Python uses Decimal.
+
+Checkpoint 4.1 adds one events-only revision after bf9ca0d07a7f. Downgrading it
+removes events, preserves users and their records, and allows re-upgrade.
+Register Event in app.models using the existing Base; retain the existing
+explicit Alembic database targets and metadata comparison. No booking model,
+relationship or query is required in Stage 4.
 
 ### Bookings
 
@@ -242,6 +256,33 @@ The add-seats request uses `{"seats": 50}`, as required by the assessment.
 Ordinary event updates exclude direct replacement of `seats_available`.
 
 Complete each endpoint's remaining contract before its RED tests.
+
+### Approved Event Contracts — Stage 4
+
+SPEC.md defines the approved input, filtering and booking-history rules. Event
+responses expose id, event_code, name, venue, category, starts_at, ticket_price
+and seats_available; prices serialize as decimal strings in the single currency
+INR and timestamps include an offset. POST returns 201, GET/PUT/add-seats return
+200, and DELETE returns 204 without a body. No new endpoints are introduced.
+
+Search uses optional name, venue, category, date_from, date_to, min_price and
+max_price query parameters. Execute predicates in PostgreSQL, with upcoming-only
+eligibility, AND combinations, inclusive price bounds, a half-open timestamp
+range and stable starts_at/id ordering. No initial pagination is required.
+
+PUT accepts all editable metadata fields but excludes identity and availability.
+Services own short native write scopes; repositories flush/query without commits.
+Only the named event-code uniqueness violation becomes a duplicate-code 409;
+unrelated database failures remain safe server errors after rollback. Missing
+events return 404 and invalid inputs return 422. Existing 401/Bearer and 403
+behavior is reused through get_current_user and require_admin.
+
+Seat addition uses bounded atomic database arithmetic, never read-modify-write.
+Stage 5 must enforce the approved prohibition on deleting/rescheduling events
+with any booking history before creating bookings. Use restrictive foreign keys
+for deletion and compatible event-row coordination for rescheduling, following
+the existing lock order. Implement and test booking/edit/delete interleavings
+then; Stage 4 does not query nonexistent booking tables.
 
 ### Registration Contract — Checkpoint 3.3
 
@@ -577,8 +618,8 @@ Production deployment is optional.
 ## 13. Open Architectural Questions
 
 - Frontend access-token storage strategy.
-- Exact event deletion policy.
-- Event-edit and deletion behavior when booking records exist.
-- Whether event listings require pagination.
-- Final request and response schemas.
-- Currency convention and monetary limits.
+- Remaining booking/cancellation request and response schemas, finalized before their RED tests.
+
+Stage 4 approves no initial pagination, INR-only money, NUMERIC(12,2) bounds,
+event contracts and booking-history deletion/rescheduling policies above.
+The database connection/lock/statement-timeout follow-up remains in TASKS.md.
