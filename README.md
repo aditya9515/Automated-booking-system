@@ -6,7 +6,11 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in the planning stage.
+Currently in Stage 2 — Infrastructure and Foundation.
+
+Checkpoint 1 is complete: the backend uses Python 3.12, a uv-managed virtual
+environment and locked foundational dependencies. Interpreter compatibility,
+dependency consistency, lockfile integrity and package imports have been verified.
 
 Application functionality has not yet been implemented.
 
@@ -95,7 +99,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review and proposed documentation revisions; implementation assistance is planned.
+- Codex — Architecture review, documentation revisions and backend environment setup; application implementation assistance is planned.
 
 ### Usage Approach
 

@@ -27,7 +27,7 @@ deferred decisions have an owner stage before dependent implementation.
 
 Dependencies: Stage 1.
 
-- [ ] Initialize Python environment using uv
+- [x] Initialize Python 3.12 environment using uv (Checkpoint 1)
 - [ ] Configure FastAPI
 - [ ] Configure PostgreSQL Docker container
 - [ ] Configure SQLAlchemy
@@ -37,7 +37,7 @@ Dependencies: Stage 1.
 - [ ] Initialize Alembic
 - [ ] Establish migration infrastructure; add feature models and migrations in their owning stages
 - [ ] Establish session lifecycle, service transaction ownership and rollback/cleanup verification
-- [ ] Select compatible runtime/dependency versions and preserve lockfiles
+- [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
 - [ ] Configure secret exclusions and environment examples
 - [ ] Define database connection, lock and statement timeout handling
 - [ ] Verify application and database connectivity
