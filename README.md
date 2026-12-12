@@ -19,6 +19,11 @@ Checkpoint 3 GREEN is verified: configuration explicitly loads and validates
 `DATABASE_URL` without establishing a database connection. Health and OpenAPI
 remain independent of database configuration.
 
+Checkpoint 4 is verified: local PostgreSQL is healthy, development/test logins
+and role isolation work, and committed test data survived container recreation
+with the named volume. The disposable persistence probe was removed. The existing
+backend suite still passes.
+
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
@@ -79,11 +84,47 @@ PostgreSQL transactions and conditional updates are planned to protect booking c
 
 ## Local Setup
 
-Setup instructions will be added and verified after infrastructure implementation.
+Start Docker Desktop with its Linux engine. From the repository root, create
+`.env` from `.env.example` only if a local `.env` does not already exist. Choose
+three different local passwords and update both URL passwords to match their
+corresponding variables. Use URL-safe passwords or percent-encode URL credentials.
+The `.env` file is ignored by Git; keep its values out of logs and shared output.
 
-`.env.example` documents the expected `DATABASE_URL` format using placeholder
-values. The configuration loader reads the process environment; it does not
-automatically load `.env` files.
+```powershell
+docker compose config --quiet
+docker compose up -d --wait db
+docker compose ps
+```
+
+The `db` service uses `postgres:18.7-bookworm` and binds only to `127.0.0.1:5432`.
+Its named volume stores data at `/var/lib/postgresql`.
+
+| Purpose | Database | Login role |
+|---|---|---|
+| Development | booking | booking_user |
+| Integration tests | booking_test | booking_test_user |
+
+Both application roles are non-superusers and have no connection privileges on
+the other's database. The `postgres` bootstrap administrator is for provisioning.
+`TEST_DATABASE_URL` is reserved for later integration-test setup; tests must not
+fall back to `DATABASE_URL` for database cleanup.
+
+Initialization runs only with an empty volume. Editing `.env` does not change
+existing database passwords. If initialization fails, inspect the error before
+restarting: scripts do not automatically resume against a partially initialized
+volume. `docker compose down` preserves data; volume deletion removes both databases.
+
+The initialization script uses LF line endings, enforced by `.gitattributes`,
+and supports Docker sourcing it without executable permissions on Windows mounts.
+It reads passwords from environment variables without echoing them and disables
+statement logging for its password-setting session.
+
+Compose reads `.env` for interpolation. The application configuration loader
+still reads only its process environment and does not automatically load `.env`.
+Live verification passed for own-database TCP logins, non-superuser roles,
+cross-database rejection and persistence across container recreation. Container
+logs contained none of the configured passwords. SQLAlchemy and migration setup
+follow later.
 
 Planned prerequisites:
 
@@ -97,7 +138,7 @@ Planned prerequisites:
 
 From `backend/`, run `uv run --locked pytest -v`.
 
-Checkpoint 3 GREEN result: the complete backend suite passed, with 13 tests
+Checkpoint 4 regression result: the complete backend suite passed, with 13 tests
 and 1 dependency deprecation warning from Starlette's HTTPX test-client integration.
 
 ## Screenshots
@@ -109,7 +150,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend environment setup, and application bootstrap and configuration tests and implementation.
+- Codex — Architecture review, documentation revisions, backend environment setup, application bootstrap and configuration tests and implementation, and local PostgreSQL infrastructure files and static verification.
 
 ### Usage Approach
 

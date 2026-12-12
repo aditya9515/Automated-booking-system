@@ -24,6 +24,9 @@ Verify functional correctness, business rules, authorization, database consisten
 | CFG-02 | Stage 2, NFR-09 | Reject missing, empty, blank, malformed or non-PostgreSQL DATABASE_URL values with a meaningful error |
 | CFG-03 | Stage 2, NFR-09 | Invalid database URL error messages do not expose credentials |
 | CFG-04 | Stage 2, NFR-11 | Application import, health and OpenAPI work with missing or invalid database configuration |
+| INFRA-01 | Stage 2, NFR-09 | PostgreSQL becomes healthy and development/test roles authenticate to their own databases over TCP |
+| INFRA-02 | Stage 2, NFR-09 | Application roles are non-superusers and cross-database connections are rejected |
+| INFRA-03 | Stage 2, NFR-09 | A disposable test record survives container recreation with the named volume and is then removed |
 | AUTH-01 | FR-01 | Successful registration |
 | AUTH-02 | FR-01 | Duplicate email rejected |
 | AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |

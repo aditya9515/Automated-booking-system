@@ -28,17 +28,19 @@ deferred decisions have an owner stage before dependent implementation.
 Dependencies: Stage 1.
 
 - [x] Initialize Python 3.12 environment using uv (Checkpoint 1)
-- [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN verified, awaiting review)
-- [ ] Configure PostgreSQL Docker container
+- [x] Configure FastAPI (Checkpoint 2: health and OpenAPI; GREEN approved)
+- [x] Configure PostgreSQL Docker container (Checkpoint 4: static and live verification complete)
 - [ ] Configure SQLAlchemy
-- [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN verified, awaiting review)
+- [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN approved)
 - [ ] Configure Pytest
-- [ ] Configure isolated test database
+- [x] Configure isolated test database (Checkpoint 4: separate role and database verified)
+- [x] Verify separate development/test logins, non-superuser roles and cross-database connection denial
+- [x] Verify named-volume persistence using a disposable test record
 - [ ] Initialize Alembic
 - [ ] Establish migration infrastructure; add feature models and migrations in their owning stages
 - [ ] Establish session lifecycle, service transaction ownership and rollback/cleanup verification
 - [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
-- [ ] Configure secret exclusions and environment examples
+- [x] Configure secret exclusions and environment examples (local PostgreSQL credentials verified ignored)
 - [ ] Define database connection, lock and statement timeout handling
 - [ ] Verify application and database connectivity
 - [ ] Add minimal CI when the first executable checks exist

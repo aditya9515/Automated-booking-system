@@ -156,6 +156,12 @@ Alternatives:
 Decision:
 Use Docker Compose for PostgreSQL.
 
+Checkpoint 4 uses one PostgreSQL container with two databases, separate
+non-superuser owners and restricted cross-database connection privileges.
+Bootstrap administration credentials are separate from application credentials.
+This isolates test cleanup from development data without a second server;
+both databases still share server resources. A named volume preserves data.
+
 Reasoning:
 Provides reproducible development and reviewer environments with minimal operational complexity.
 
