@@ -161,11 +161,16 @@ the price constraint must also exclude nonfinite values (see
 finite prices to 9999999999.99. INR is documented application-wide; no currency
 column or conversion infrastructure is introduced. Python uses Decimal.
 
-Checkpoint 4.1 adds one events-only revision after bf9ca0d07a7f. Downgrading it
-removes events, preserves users and their records, and allows re-upgrade.
-Register Event in app.models using the existing Base; retain the existing
-explicit Alembic database targets and metadata comparison. No booking model,
-relationship or query is required in Stage 4.
+Checkpoint 4.1 GREEN adds Event using the existing Base and registers it in
+app.models. Revision 8603ba82aac8 follows bf9ca0d07a7f and creates only events
+and its indexes/constraints. Downgrade removes those objects, preserves users
+and their records, and allows re-upgrade. The named ck_events_ticket_price
+CHECK requires 0 <= ticket_price <= 9999999999.99, excluding NaN; NUMERIC(12,2)
+also rejects infinity and precision overflow. ck_events_seats_available requires
+seats_available >= 0. The explicit starts_at index is ix_events_starts_at.
+Non-optional Mapped annotations make the model fields non-null, matching the
+explicit nullable=False migration columns. Existing Alembic targets, engine,
+sessions and transactions are unchanged. No booking relationship or query is added.
 
 ### Bookings
 
@@ -606,6 +611,8 @@ no feature revisions or business tables. Checkpoint 3.1 registers User and adds
 `bf9ca0d07a7f_create_users.py`, which creates only users and drops it on downgrade.
 The migration is self-contained rather than importing the live model. Model
 imports do not open connections, and application startup does not create tables.
+Checkpoint 4.1 adds the self-contained events revision 8603ba82aac8 after users;
+the existing users revision remains unchanged.
 
 Checkpoint 7 uses one GitHub Actions backend job with Python 3.12, uv and the
 existing lockfile. CI reuses Compose initialization with a unique project and

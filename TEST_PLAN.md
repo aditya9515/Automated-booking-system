@@ -456,8 +456,8 @@ Baseline before adding the event cases: 182 passed, one known warning in
 348.39s. Focused RED: 26 failed in 58.92s, with no collection/setup errors or
 warnings. Twenty-three cases fail on the explicit missing-events-table check;
 one fails importing the missing Event model, one requires a revision following
-users, and one requires registered Event metadata. The constraint, persistence
-and preservation assertions remain unverified until GREEN supplies those objects.
+users, and one requires registered Event metadata. During RED the constraint,
+persistence and preservation assertions were not reached without those objects.
 Focused cleanup restores base with only empty Alembic bookkeeping, no users/events
 and zero checked-out probe connections. Complete RED: 26 failed, 182 passed and
 one existing Starlette/HTTPX warning in 409.14s, with no collection/setup errors
@@ -465,9 +465,30 @@ or skips. All failures are the same 26 event cases; all earlier authentication,
 authorization, provisioning, transaction and migration tests pass unchanged.
 Final inspection again matches the original base revision, table list and user
 record fingerprint; no test users/events remain. Application code, existing
-tests, migration files and dependency configuration are unchanged. Hosted Stage 3
-CI is verified above; this uncommitted Stage 4 RED work has not run on hosted CI.
-Stop for RED review before Event/migration implementation, staging or committing.
+tests, migration files and dependency configuration were unchanged during RED.
+RED was approved and committed as 1adad9b. Hosted Stage 3 CI is verified above;
+no hosted Stage 4 verification is claimed here.
+
+Approved Checkpoint 4.1 GREEN implements only Event, model registration and
+revision 8603ba82aac8 after users, preserving all approved tests and dependencies.
+Focused result: 26 passed in 76.20s, with no warnings, skips or setup errors.
+These assertions now verify PostgreSQL-generated identity, independent-session
+persistence, code uniqueness/case sensitivity, nullability, Decimal price bounds,
+nonfinite rejection, seat checks and timezone-aware persistence. The migration
+case seeds a synthetic user at the users revision and verifies every user record
+across event upgrade/downgrade/re-upgrade; metadata and CHECK names/index agree.
+An independent native Alembic command check also verifies upgrade, downgrade to
+bf9ca0d07a7f, re-upgrade, current head and two successful check commands reporting
+no new upgrade operations. Finally it restores the original base revision, table
+list and user fingerprint, with zero checked-out probe connections. Full GREEN
+result: 208 passed, one existing Starlette/HTTPX warning in 426.13s, with no errors,
+skips or test changes. All 182 previous cases remain green alongside the 26 event
+cases, compared with RED's 26 failures/182 passes. Final database inspection
+matches the original base revision, table list and user fingerprint; no test
+users/events remain. No database timeout failures occurred, although the local
+full suite takes about seven minutes. Timeout configuration remains open in
+TASKS.md. These are local results, not hosted CI evidence for GREEN. Stop for
+GREEN review before staging, committing or proceeding to 4.2.
 
 ## 7. Completion Criteria
 
