@@ -223,9 +223,18 @@ before release. Synchronization is bounded and worker transactions use a test-on
 local lock timeout; application timeout configuration remains an open follow-up.
 The fault test uses a native before_commit event to flush the insert and then
 violate the role check, proving unrelated failures cannot be labeled duplicates.
-RED results are 22 expected failures and 67 existing passes, with the known
-warning and no setup errors. The fault/race assertions remain unexercised until
-the missing registration components are implemented. No dependencies were added.
+RED recorded 22 expected failures and 67 existing passes, with the known warning
+and no setup errors. GREEN executes the unchanged fault/race assertions: all 22
+registration cases pass in 8.83s, including the actual pg_blocking_pids lock wait,
+one successful/one duplicate registration, repository non-commit and rollback of
+the inserted user after an unrelated constraint failure. The full suite reports
+89 passes and the known warning in 12.01s. A separate local scope check confirms
+that unrelated routes retain native validation behavior and app-level exception
+handlers are unchanged. Email-validator 2.4.0 is locked; lockfile/dependency checks
+pass without upgrading previous packages. Hosted CI has not been verified here.
+Final database inspection confirms restoration to the original base revision,
+only empty Alembic bookkeeping and no test users/probe tables. Development is
+unchanged.
 
 ## 7. Completion Criteria
 
