@@ -15,6 +15,10 @@ dependency consistency, lockfile integrity and package imports have been verifie
 Checkpoint 2 GREEN is verified: the application exposes a public `/health`
 endpoint and its OpenAPI document. Business features have not yet been implemented.
 
+Checkpoint 3 GREEN is verified: configuration explicitly loads and validates
+`DATABASE_URL` without establishing a database connection. Health and OpenAPI
+remain independent of database configuration.
+
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
@@ -77,6 +81,10 @@ PostgreSQL transactions and conditional updates are planned to protect booking c
 
 Setup instructions will be added and verified after infrastructure implementation.
 
+`.env.example` documents the expected `DATABASE_URL` format using placeholder
+values. The configuration loader reads the process environment; it does not
+automatically load `.env` files.
+
 Planned prerequisites:
 
 - Python
@@ -89,10 +97,8 @@ Planned prerequisites:
 
 From `backend/`, run `uv run --locked pytest -v`.
 
-Checkpoint 3 RED result: 7 failed, 6 passed, with 1 dependency deprecation warning
-from Starlette's HTTPX test-client integration. The seven expected failures are
-due to the configuration module not yet being implemented; existing bootstrap
-and configuration-independence checks pass. Configuration RED is awaiting review.
+Checkpoint 3 GREEN result: the complete backend suite passed, with 13 tests
+and 1 dependency deprecation warning from Starlette's HTTPX test-client integration.
 
 ## Screenshots
 
@@ -103,7 +109,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend environment setup, and application bootstrap tests and implementation.
+- Codex — Architecture review, documentation revisions, backend environment setup, and application bootstrap and configuration tests and implementation.
 
 ### Usage Approach
 
