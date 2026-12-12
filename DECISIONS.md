@@ -92,12 +92,20 @@ Satisfies token-based authentication requirements without introducing a separate
 Trade-off:
 Immediate token revocation is more difficult.
 
-Use Argon2 for password hashing. Validate JWT signatures against the configured
-allowed algorithm and require valid subject and expiration claims. Resolve the
-current user and database role before authorization.
+Use Argon2id through argon2-cffi for password hashing. Validate JWT signatures
+against the configured allowed algorithm and require valid subject and expiration
+claims. Resolve the current user and database role before authorization.
 
 This keeps credential verification and token handling outside business services.
-Frontend storage, token lifetime and provisioning details remain feature-level decisions.
+Approved Stage 3 details: normalize email with trim/lowercase and validate it
+using Pydantic EmailStr with email-validator. Store canonical emails and use
+database checks plus uniqueness to reject noncanonical or duplicate writes.
+Passwords contain 15–128 characters and are preserved exactly. PyJWT signs HS256
+access tokens with a 30-minute lifetime using an environment-supplied secret
+generated with at least 256 bits of randomness. Administrators are created using
+a controlled local CLI. These libraries avoid custom hashing, JWT or email parsers;
+compatible versions will be locked when their implementation checkpoints begin.
+Frontend storage and CLI usage details remain feature-level decisions.
 
 ## ADR-006 — Concurrency Control
 
@@ -201,7 +209,8 @@ dependencies and the existing Compose initialization. Reusing the local
 PostgreSQL setup avoids a second provisioning path. A unique project and generated,
 masked credentials isolate each run; test-target migration checks precede the
 full suite. A version matrix or separate CI database setup would add maintenance
-without a current requirement. Hosted execution still needs verification.
+without a current requirement. Foundation CI passed and was merged into main,
+as confirmed by the user; authentication changes require their own verification.
 
 ## ADR-010 — Frontend
 

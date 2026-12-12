@@ -45,13 +45,13 @@ Dependencies: Stage 1.
 - [ ] Define database connection, lock and statement timeout handling
 - [x] Verify application and database connectivity (Checkpoint 7: real HTTP startup and PostgreSQL integration suite passed locally)
 - [x] Add minimal backend CI (Checkpoint 7: locked Python 3.12/uv setup, reused PostgreSQL infrastructure, migration checks and full suite; local configuration checks passed)
-- [ ] Verify the backend workflow on GitHub Actions after an approved push
+- [x] Verify the backend workflow on GitHub Actions (successful foundation CI and merge into main confirmed by the user)
 
 Checkpoint 7 local verification: fresh locked environment, dependency/import
 checks, test-target Alembic commands, HTTP smoke checks and all 22 tests passed.
-The existing connection/lock/statement-timeout task remains open; no engine
-behavior was changed during CI setup. Hosted CI results must be reviewed before
-claiming that all foundation checklist items are complete.
+The foundation was accepted and merged into main after successful CI, as confirmed
+by the user. The existing connection/lock/statement-timeout task remains an open
+follow-up; it is not implemented or waived by Checkpoint 3.1.
 
 Exit criteria:
 The application starts, migrations execute and tests can run.
@@ -60,19 +60,26 @@ The application starts, migrations execute and tests can run.
 
 Dependencies: Foundation; user model and migration are included in this stage.
 
-- [ ] Create user model/migration with identity, uniqueness and role constraints
-- [ ] Finalize registration/login contracts, normalization and password-input limits before RED tests
-- [ ] Finalize JWT algorithm, required claims, lifetime and secret configuration
+- [x] Approve email trim/lowercase normalization and EmailStr/email-validator validation
+- [x] Approve unchanged 15–128 character passwords, Argon2id/argon2-cffi, PyJWT HS256, 30-minute lifetime and environment signing secret with at least 256 bits of randomness
+- [x] Approve customer-only public registration and controlled local administrator CLI
+- [ ] 3.1 — Create user model/migration with generated identity, canonical email uniqueness, role constraints and database creation timestamp
+- [x] 3.1 RED — Write and execute PostgreSQL schema/model/migration tests (19 expected failures; 22 existing tests pass; no setup errors)
+- [ ] 3.1 — Review RED, approve GREEN, implement the user model/migration and verify regressions
+- [ ] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases
+- [ ] 3.3 — Registration and duplicate-email handling; finalize remaining schemas/errors before RED
+- [ ] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections
+- [ ] 3.4 — JWT configuration and issuance with required subject/expiration claims, preserving database-only configuration and public bootstrap behavior
+- [ ] 3.5 — Login with generic invalid-credential responses
+- [ ] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
+- [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
+- [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-- [ ] User registration tests and implementation
-- [ ] Password hashing
-- [ ] Duplicate email handling
-- [ ] Login tests and implementation
-- [ ] JWT generation and verification
-- [ ] Current-user dependency
-- [ ] Administrator authorization dependency
-- [ ] Define controlled administrator provisioning without public role assignment
-- [ ] Verify Argon2 hashing, JWT validation and concurrent duplicate registration
+Current checkpoint: 3.1 RED is ready for review. No User model or revision has
+been added. Tests reject direct noncanonical email writes; application input
+normalization is implemented in later authentication checkpoints. Migration
+round-trips run serially against the guarded test database, require an empty
+users table and restore the starting revision. No dependencies were added.
 
 Exit criteria:
 Protected endpoints can reliably identify users and enforce roles.

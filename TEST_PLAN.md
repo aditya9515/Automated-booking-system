@@ -29,7 +29,7 @@ Verify functional correctness, business rules, authorization, database consisten
 | INFRA-03 | Stage 2, NFR-09 | A disposable test record survives container recreation with the named volume and is then removed |
 | MIG-01 | Stage 2, NFR-09 | Alembic CLI connects to explicit development/test targets and rejects a missing target, missing test URL or development credentials selected as test |
 | MIG-02 | Stage 2, NFR-11 | Empty-history current, upgrade, downgrade, check, heads/history and offline SQL commands succeed without speculative revisions |
-| MIG-03 | Stage 2, NFR-09 | Declarative metadata remains empty; only Alembic bookkeeping is introduced and command output contains no credentials |
+| MIG-03 | Stage 2, NFR-09 | Checkpoint 6 initially introduces only Alembic bookkeeping; feature models/revisions belong to their owning stages; command output contains no credentials |
 | CI-01 | Stage 2, NFR-11 | Workflow uses Python 3.12, locked uv dependencies, isolated PostgreSQL and test-target migration checks before the full backend suite |
 | CI-02 | Stage 2, NFR-09 | Generated CI credentials are masked, configuration contains no real credentials and cleanup targets only the run's Compose project |
 | AUTH-01 | FR-01 | Successful registration |
@@ -55,6 +55,15 @@ Verify functional correctness, business rules, authorization, database consisten
 | EVT-10 | NFR-03 | Concurrent seat additions preserve every increment |
 | EVT-11 | NFR-03 | Ordinary event updates cannot overwrite seat availability |
 | DB-01 | FR-01, FR-03, FR-09, FR-11 | Database rejects invalid required values, references, roles, statuses and numeric invariants |
+| USR-01 | FR-01, DB-01 | PostgreSQL generates distinct BIGINT identity primary keys |
+| USR-02 | FR-01, NFR-11 | A committed User can be loaded through an independent ORM session/connection |
+| USR-03 | FR-01, NFR-07 | Database uniqueness rejects a duplicate canonical email without inserting a second row |
+| USR-04 | FR-01, DB-01 | Database checks reject uppercase and surrounding space/tab email writes, preventing normalization bypass |
+| USR-05 | FR-01, DB-01 | Customer/admin roles are accepted; unsupported and incorrectly cased roles are rejected |
+| USR-06 | FR-01, DB-01 | Required user fields reject explicit NULL; the generated primary key is non-null |
+| USR-07 | FR-01, DB-01 | Database-generated created_at is timezone-aware, including in a non-UTC session |
+| USR-08 | Stage 3, NFR-11 | User migration upgrades, downgrades to base and upgrades again on the isolated test database |
+| USR-09 | Stage 3, NFR-11 | Registered User metadata matches the migrated schema using native Alembic comparison, including types/defaults |
 | DB-02 | Stage 2, NFR-09, NFR-11 | Configured SQLAlchemy engine connects as booking_test_user to booking_test using Read Committed; test URL is explicitly required and guarded |
 | DB-03 | Stage 2, NFR-11 | Session factory creates distinct sessions bound to the supplied engine and simultaneous sessions use different PostgreSQL connections |
 | DB-04 | Stage 2, NFR-09 | Normal session-scope exit closes its connection, ends session transaction state and returns checked-out connections to the pool |
@@ -156,10 +165,18 @@ REFACTOR:
 Backend CI reuses Compose initialization with generated credentials and a unique
 project per run. Local checks validate workflow YAML, Bash syntax and credential
 generation, plus locked installation, migrations and the full suite against local
-PostgreSQL. These checks do not establish a successful GitHub Actions run;
-hosted execution and its log masking/cleanup must be verified after an approved push.
+PostgreSQL. Foundation hosted CI subsequently passed, as confirmed by the user.
+The local checks and foundation run do not establish CI success for the new
+authentication changes.
 Current local results and remaining foundation items are recorded in README.md
 and TASKS.md.
+
+Checkpoint 3.1 RED uses the shared guarded URL/engine fixtures. Constraint-test
+rows roll back; the ORM persistence test cleans up its committed synthetic row.
+Migration tests require an empty users table, run serially and restore the
+starting revision. No development database fallback or create_all is used.
+Current result: 19 expected user-test failures, 22 existing tests passing and no
+setup errors. The User model and users migration are deliberately absent.
 
 ## 7. Completion Criteria
 

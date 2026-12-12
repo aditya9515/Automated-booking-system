@@ -6,7 +6,9 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 2 — Infrastructure and Foundation.
+Currently in Stage 3 — Authentication, Checkpoint 3.1 RED, on feat/authentication.
+Foundation CI passed and the foundation was merged into main, as confirmed by
+the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
 Checkpoint 1 is complete: the backend uses Python 3.12, a uv-managed virtual
 environment and locked foundational dependencies. Interpreter compatibility,
@@ -37,7 +39,8 @@ PostgreSQL. Shared declarative metadata and revision history are empty; only
 Alembic's empty version table was introduced. Business tables remain unimplemented.
 
 Checkpoint 7 adds a backend GitHub Actions workflow and reproducible setup
-instructions. Local verification passes; the hosted workflow has not run.
+instructions. Local verification passed; hosted foundation CI subsequently
+passed, as confirmed by the user.
 Database timeout handling remains an open foundation task in TASKS.md.
 
 Initial engineering work focuses on database transactions and constraints,
@@ -231,6 +234,13 @@ absence of dirty reads, no implicit commit from plain session exit, and atomic
 rollback after application/database errors. Migration infrastructure was verified
 separately through Alembic CLI commands; no artificial RED failures were introduced.
 
+Checkpoint 3.1 RED: **19 expected failures, 22 passes and 1 existing warning**.
+The isolated PostgreSQL database and Alembic are reachable. New tests fail because
+the User model and users migration have not been implemented. No setup errors
+occurred, and no authentication dependencies or application behavior were added.
+Shared integration fixtures retain the existing test-database guards. The model
+and migration will be implemented only after RED review and approval.
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -259,12 +269,13 @@ against the local development project unless its data may be discarded.
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
 | Engine, independent sessions and transaction boundaries | All 22 backend tests passed against PostgreSQL, including cleanup, visibility and rollback cases |
 | Migrations execute | Test-target upgrade/check/current passed locally; metadata and revision history remain empty; both targets were verified in Checkpoint 6 |
-| CI configuration | YAML, Bash syntax and credential generation checked locally; GitHub-hosted execution is pending an approved push |
+| CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
 
 The local foundation exit criteria (application startup, migration execution and
-runnable tests) are verified. Hosted CI validation and the existing timeout task
-remain open. The workflow's job timeout bounds CI execution only.
+runnable tests) are verified, and hosted foundation CI passed as confirmed by
+the user. The existing database-timeout follow-up remains open. The workflow's
+job timeout bounds CI execution only.
 
 ## Screenshots
 

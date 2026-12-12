@@ -34,10 +34,14 @@ The system prioritizes correctness, security, data consistency, maintainability 
 ### Authentication
 
 - Email addresses must be unique.
+- Normalize email by trimming surrounding whitespace and converting it to lowercase.
+- Validate email using Pydantic EmailStr with email-validator.
 - Public registration creates customer accounts only.
 - Passwords must never be stored in plaintext.
+- Passwords contain 15–128 characters and are never trimmed, normalized or truncated.
 - Protected operations require valid authentication.
-- Passwords are hashed using Argon2.
+- Passwords are hashed using Argon2id through argon2-cffi.
+- JWTs use PyJWT and HS256, expire after 30 minutes, and use an environment-supplied signing secret generated with at least 256 bits of randomness.
 - JWT validation verifies the signature using the configured allowed algorithm, requires a valid subject and expiration, and resolves the current user.
 - Authorization uses the authenticated user's current database role.
 - Event listing and search require authentication; event mutations require administrator privileges.
@@ -117,12 +121,14 @@ design work, not the required scope.
 
 ## 8. Proposed Assumptions
 
-- Administrators are provisioned through a controlled seed command.
 - Events with existing booking records cannot be physically deleted.
 - Dates and times are stored using timezone-aware timestamps.
 - Payment processing is not part of booking.
 
 Assumptions require approval and must be checked against the original assessment.
+
+Approved authentication decision: administrators are provisioned through a
+controlled local CLI command, never through public registration.
 
 ## 9. Out of Scope
 
