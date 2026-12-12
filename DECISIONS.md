@@ -1,0 +1,201 @@
+# Architecture Decision Records
+
+All decisions are initially proposed and become accepted after review.
+
+## ADR-001 — Backend Framework
+
+Context:
+The application requires REST APIs, validation, authentication and automated testing.
+
+Alternatives:
+- Django
+- Express
+- FastAPI
+
+Decision:
+Use FastAPI.
+
+Reasoning:
+Built-in request validation, dependency injection and OpenAPI documentation reduce boilerplate. Python familiarity reduces development time.
+
+Trade-off:
+ORM, migrations and authentication require separate components.
+
+## ADR-002 — Database
+
+Context:
+Users, events and bookings have relational dependencies and transactional consistency requirements.
+
+Alternatives:
+- SQLite
+- MongoDB
+- PostgreSQL
+
+Decision:
+Use PostgreSQL.
+
+Reasoning:
+Relational constraints, transactions, row-level locking and conditional updates directly support booking consistency.
+
+Trade-off:
+Additional infrastructure compared with SQLite.
+
+## ADR-003 — Application Architecture
+
+Alternatives:
+- Route-centric monolith
+- Layered modular monolith
+- Microservices
+
+Decision:
+Use a layered modular monolith.
+
+Reasoning:
+Separates business logic from HTTP and persistence without distributed-system complexity.
+
+Trade-off:
+Additional files and some structural boilerplate.
+
+## ADR-004 — Database Access
+
+Alternatives:
+- Raw SQL
+- SQLAlchemy
+
+Decision:
+Use SQLAlchemy.
+
+Reasoning:
+Provides model mapping, parameterized queries and transaction management while supporting specialized SQL operations.
+
+Trade-off:
+Requires understanding ORM-generated queries and session behavior.
+
+## ADR-005 — Authentication
+
+Alternatives:
+- Server-side sessions
+- JWT
+- External identity provider
+
+Decision:
+Use short-lived signed JWT access tokens.
+
+Reasoning:
+Satisfies token-based authentication requirements without introducing a separate session store.
+
+Trade-off:
+Immediate token revocation is more difficult.
+
+Use Argon2 for password hashing. Validate JWT signatures against the configured
+allowed algorithm and require valid subject and expiration claims. Resolve the
+current user and database role before authorization.
+
+This keeps credential verification and token handling outside business services.
+Frontend storage, token lifetime and provisioning details remain feature-level decisions.
+
+## ADR-006 — Concurrency Control
+
+Related requirement: NFR-03.
+
+Alternatives:
+- Python mutex
+- Redis distributed lock
+- Optimistic locking
+- Explicit row locking
+- Atomic conditional update
+
+Decision:
+Use atomic conditional PostgreSQL updates for ticket booking.
+
+Reasoning:
+The database is the source of truth and can coordinate concurrent updates across backend processes.
+
+Trade-off:
+Popular events may experience contention on their database rows.
+
+Use explicit row locking where multi-record business operations require it.
+
+Use atomic increments for seat additions and cancellation restoration.
+Ordinary event updates do not replace seat availability.
+
+Use event-before-booking lock ordering when both records require locking.
+Validate time-sensitive eligibility using fresh database time after lock acquisition.
+
+Read Committed with these targeted operations is the initial approach.
+Higher isolation levels or additional locking require a demonstrated need.
+
+## ADR-007 — Transaction Management
+
+Decision:
+Coordinate related database operations within service-level transaction boundaries.
+
+Reasoning:
+Booking creation and seat deduction must succeed or fail together.
+
+Trade-off:
+Transactions must remain short to minimize lock contention.
+
+A service owns each write transaction and shares it across participating
+repositories. Authentication reads use a separate short scope so they do not
+implicitly begin the service's write transaction.
+
+Cancellation status changes and seat restoration are atomic, just as booking
+creation and seat deduction are atomic. Failures trigger rollback and session cleanup.
+
+Database constraints remain the final protection for local data invariants.
+No generic transaction-management abstraction is introduced.
+
+## ADR-008 — Local Infrastructure
+
+Alternatives:
+- Manual installation
+- Docker Compose
+- Kubernetes
+
+Decision:
+Use Docker Compose for PostgreSQL.
+
+Reasoning:
+Provides reproducible development and reviewer environments with minimal operational complexity.
+
+Trade-off:
+Requires Docker to be available locally.
+
+## ADR-009 — Testing Strategy
+
+Decision:
+Use TDD with unit tests and real PostgreSQL integration tests.
+
+Reasoning:
+Unit tests verify business behavior quickly. Integration tests verify database constraints, transactions and concurrency.
+
+Trade-off:
+Database integration tests require additional setup and execution time.
+
+Concurrency tests use independent PostgreSQL connections, committed setup data
+and coordinated overlap. Assertions inspect persisted bookings and seat counts.
+
+Each meaningful behavior follows separate RED and GREEN review checkpoints.
+Commits require user approval; refactoring is performed only when justified.
+
+## ADR-010 — Frontend
+
+Decision:
+Use React and Tailwind CSS as required by the assessment, with TypeScript and Vite.
+
+Reasoning:
+TypeScript improves interface contracts, while Vite provides a lightweight development environment.
+
+Trade-off:
+TypeScript introduces additional type definitions and build-time checks.
+
+## ADR-011 — Scope Control
+
+Decision:
+Exclude Redis, Kafka, Kubernetes, microservices and payment processing.
+
+Reasoning:
+No current requirement justifies their additional complexity.
+
+Revisit these decisions only when new requirements or measured bottlenecks justify them.

@@ -1,1 +1,125 @@
-# Automated-booking-system
+# Event Ticket Booking System
+
+A full-stack event ticket booking application developed for the Incubyte software engineering assessment.
+
+The project emphasizes test-driven development, clean architecture, security and transactional consistency.
+
+## Development Status
+
+Currently in the planning stage.
+
+Application functionality has not yet been implemented.
+
+Initial engineering work focuses on database transactions and constraints,
+atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
+PostgreSQL concurrency tests and genuine TDD.
+
+Other feature-specific decisions remain tracked in TASKS.md.
+
+## Planned Features
+
+### Customer
+
+- Registration and login
+- Upcoming event discovery
+- Event search and filtering
+- Ticket booking
+- Personal booking history
+- Booking cancellation
+
+### Administrator
+
+- Event creation
+- Event modification
+- Event deletion
+- Seat availability management
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Migrations | Alembic |
+| Authentication | JWT, Argon2 |
+| Testing | Pytest, HTTPX, Vitest |
+| Infrastructure | Docker Compose |
+
+## Architecture
+
+The application follows a layered modular monolith architecture.
+
+Frontend → API → Services → Repositories → PostgreSQL
+
+The design separates HTTP handling, business rules and database persistence.
+
+PostgreSQL transactions and conditional updates are planned to protect booking consistency.
+
+## Engineering Documentation
+
+| Document | Purpose |
+|---|---|
+| SPEC.md | Requirements and business rules |
+| ARCHITECTURE.md | System design and API contracts |
+| DECISIONS.md | Technical decisions and trade-offs |
+| TEST_PLAN.md | Testing strategy |
+| TASKS.md | Implementation roadmap |
+| AGENTS.md | AI development instructions |
+
+## Local Setup
+
+Setup instructions will be added and verified after infrastructure implementation.
+
+Planned prerequisites:
+
+- Python
+- uv
+- Node.js
+- Docker
+- Git
+
+## Running Tests
+
+Test execution commands will be added after the testing infrastructure is configured.
+
+No test results are available at the planning stage.
+
+## Screenshots
+
+Application screenshots will be added after frontend implementation.
+
+## My AI Usage
+
+### Tools Used
+
+- ChatGPT — Requirements analysis, architectural planning and technical explanations.
+- Codex — Architecture review and proposed documentation revisions; implementation assistance is planned.
+
+### Usage Approach
+
+AI is used as a collaborative engineering tool. Architectural decisions and generated implementations are reviewed before acceptance.
+
+Implementation will follow genuine TDD, with user-approved commits and the assessment-required AI attribution.
+
+The supplied ChatGPT conversation share link is recorded in
+[prompts/chatgpt/share-links.txt](prompts/chatgpt/share-links.txt). This Codex chat's
+immutable public share link is recorded in
+[prompts/codex/share-links.txt](prompts/codex/share-links.txt). The ChatGPT link's
+accessibility and complete coverage of all assessment sessions remain pending
+verification in TASKS.md. Later exchanges require an updated history record.
+
+### Reflection
+
+To be completed after implementation, based on actual development experience.
+
+## Technical Trade-offs
+
+The project prioritizes correctness, maintainability and reproducibility over distributed scalability.
+
+Additional infrastructure will be introduced only when justified by the requirements.
+
+## Test Report
+
+Actual test results will be documented before submission.

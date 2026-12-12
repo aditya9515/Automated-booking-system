@@ -1,0 +1,144 @@
+# Testing Strategy
+
+## 1. Objective
+
+Verify functional correctness, business rules, authorization, database consistency and concurrency through meaningful automated tests.
+
+## 2. Testing Levels
+
+| Level | Tools | Purpose |
+|---|---|---|
+| Unit | Pytest | Verify isolated business logic |
+| Integration | Pytest, PostgreSQL | Verify database behavior |
+| API | HTTPX | Verify HTTP contracts and permissions |
+| Component | Vitest, React Testing Library | Verify frontend behavior |
+| End-to-end | Manual or Playwright | Verify complete user journeys |
+
+## 3. Requirements Traceability
+
+| Test ID | Requirement | Scenario |
+|---|---|---|
+| AUTH-01 | FR-01 | Successful registration |
+| AUTH-02 | FR-01 | Duplicate email rejected |
+| AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |
+| AUTH-04 | FR-02 | Valid login returns token |
+| AUTH-05 | FR-02 | Invalid credentials rejected |
+| AUTH-06 | NFR-02 | Customer cannot create, update, delete events or add seats |
+| AUTH-07 | NFR-02 | Public registration cannot create admin |
+| AUTH-08 | NFR-01 | Reject tampered, expired or malformed tokens, disallowed algorithms, missing required claims and nonexistent users |
+| AUTH-09 | FR-04, FR-05, FR-09–11 | Unauthenticated access to protected operations is rejected |
+| AUTH-10 | NFR-02, NFR-05 | Current database role and verified identity govern access; client identity/role fields cannot override them |
+| AUTH-11 | NFR-07 | Concurrent duplicate registration creates only one account |
+| EVT-01 | FR-03 | Admin creates event |
+| EVT-02 | NFR-07 | Duplicate event code rejected |
+| EVT-03 | FR-04 | Upcoming events returned |
+| EVT-04 | FR-05 | Search and filters work |
+| EVT-05 | FR-06 | Admin updates event |
+| EVT-06 | FR-07 | Eligible event deleted |
+| EVT-07 | FR-08 | Available seats increased |
+| EVT-08 | NFR-07 | Duplicate code rejected on update |
+| EVT-09 | NFR-07 | Concurrent duplicate event creation/update preserves uniqueness |
+| EVT-10 | NFR-03 | Concurrent seat additions preserve every increment |
+| EVT-11 | NFR-03 | Ordinary event updates cannot overwrite seat availability |
+| DB-01 | FR-01, FR-03, FR-09, FR-11 | Database rejects invalid required values, references, roles, statuses and numeric invariants |
+| TX-01 | NFR-04 | Authentication lookup does not interfere with service transaction ownership |
+| BOOK-01 | FR-09 | Successful booking |
+| BOOK-02 | FR-09 | Invalid quantity rejected |
+| BOOK-03 | FR-09 | Insufficient seats rejected |
+| BOOK-04 | FR-09 | Past event rejected |
+| BOOK-05 | FR-09 | Correct total price stored |
+| BOOK-06 | NFR-04 | Failed insertion rolls back seats |
+| BOOK-07 | NFR-03 | Concurrent booking prevents overselling |
+| BOOK-08 | FR-09 | Price remains unchanged after event price update |
+| BOOK-09 | FR-09, NFR-03 | Booking waiting across event start is rejected without consuming seats |
+| CANCEL-01 | FR-11 | Successful cancellation |
+| CANCEL-02 | NFR-05 | Another user's cancellation rejected |
+| CANCEL-03 | FR-11 | Past event cancellation rejected |
+| CANCEL-04 | FR-11 | Repeated cancellation rejected |
+| CANCEL-05 | NFR-06 | Concurrent cancellation restores seats once |
+| CANCEL-06 | NFR-04 | Failed cancellation rolls back changes |
+| CANCEL-07 | FR-11, NFR-06 | Cancellation waiting across event start is rejected without changing status or seats |
+| CONC-01 | NFR-03, NFR-06 | Booking, cancellation and seat additions preserve combined seat changes |
+| MYBOOK-01 | FR-10 | Customer sees own bookings |
+| MYBOOK-02 | NFR-05 | Other customers' bookings are excluded |
+
+Expand this initial matrix as acceptance criteria are finalized.
+
+## 4. Concurrency Test Design
+
+All concurrency cases use independent connections and committed setup data.
+Coordinate overlap explicitly, bound test waits, and assert final persisted state.
+Launching concurrent requests alone is not sufficient evidence.
+
+Rollback tests inject failure between seat deduction and booking insertion,
+and between cancellation status change and seat restoration. Neither operation
+may leave a partial result.
+
+Add event-edit/deletion interleavings when those feature policies are approved.
+
+### BOOK-07 — Prevent Overselling
+
+Arrange:
+- Create an event with five available seats.
+- Create two authenticated customers.
+
+Act:
+- Submit two concurrent requests for four tickets each.
+- Use independent PostgreSQL connections.
+- Coordinate execution so the operations genuinely overlap.
+
+Assert:
+- Exactly one booking succeeds.
+- The other request is rejected.
+- Remaining availability is one.
+- Exactly four tickets are confirmed.
+
+### CANCEL-05 — Prevent Double Cancellation
+
+Arrange:
+- Create a confirmed booking for two tickets.
+
+Act:
+- Submit two concurrent cancellation requests.
+
+Assert:
+- Only one cancellation succeeds.
+- Exactly two seats are restored.
+- Booking status is cancelled.
+
+## 5. TDD Workflow
+
+RED:
+- Write one failing test.
+- Verify the expected failure.
+- Stop for review; commit the failing test only with user approval.
+
+GREEN:
+- Implement the minimum behavior.
+- Verify the test passes.
+- Stop for review; commit the passing implementation only with user approval.
+
+REFACTOR:
+- Improve code where justified.
+- Run regression tests.
+- Review meaningful refactoring and commit only with user approval.
+
+## 6. Test Environment
+
+- Dedicated PostgreSQL test database.
+- Isolated test data.
+- Repeatable fixtures.
+- Independent connections for concurrency tests.
+- No dependency on production credentials.
+- No SQLite substitution for PostgreSQL-specific behavior.
+
+## 7. Completion Criteria
+
+- All required business rules have corresponding tests.
+- Authorization and ownership are verified.
+- Transaction rollback is verified.
+- Concurrency scenarios are verified.
+- Regression tests pass.
+- Actual test results are recorded in the final test report.
+
+Do not claim tests pass until they have been executed.

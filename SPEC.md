@@ -1,0 +1,134 @@
+# Event Ticket Booking System — Specification
+
+## 1. Objective
+
+Develop a full-stack event ticket booking system that enables customers to discover events, book tickets and manage their bookings, while allowing administrators to manage events and seat availability.
+
+The system prioritizes correctness, security, data consistency, maintainability and test-driven development.
+
+## 2. Actors
+
+| Actor | Responsibilities |
+|---|---|
+| Customer | Register, authenticate, discover events, book and cancel tickets |
+| Administrator | Create, modify and delete events; manage available seats |
+
+## 3. Functional Requirements
+
+| ID | Feature | Expected behavior |
+|---|---|---|
+| FR-01 | Registration | Create a customer account |
+| FR-02 | Login | Authenticate and issue an access token |
+| FR-03 | Create event | Administrator creates an event |
+| FR-04 | List events | Retrieve upcoming events |
+| FR-05 | Search events | Filter by name, venue, category, date range and price range |
+| FR-06 | Update event | Administrator modifies event details |
+| FR-07 | Delete event | Administrator removes an eligible event |
+| FR-08 | Add seats | Administrator increases seat availability |
+| FR-09 | Book tickets | Customer reserves available tickets |
+| FR-10 | My bookings | Customer retrieves their own bookings |
+| FR-11 | Cancel booking | Customer cancels an eligible booking |
+
+## 4. Business Rules
+
+### Authentication
+
+- Email addresses must be unique.
+- Public registration creates customer accounts only.
+- Passwords must never be stored in plaintext.
+- Protected operations require valid authentication.
+- Passwords are hashed using Argon2.
+- JWT validation verifies the signature using the configured allowed algorithm, requires a valid subject and expiration, and resolves the current user.
+- Authorization uses the authenticated user's current database role.
+- Event listing and search require authentication; event mutations require administrator privileges.
+
+### Events
+
+- Event codes must be unique.
+- Ticket prices must be non-negative.
+- Available seats must never be negative.
+- Past events cannot be booked.
+- Seat additions use atomic database increments.
+- Ordinary event updates must not replace available-seat counts.
+- Unique event codes are enforced by the database on creation and update.
+
+### Booking
+
+- Ticket quantity must be a positive integer.
+- Requested quantity cannot exceed available seats.
+- Total price is calculated by the backend.
+- Booking records preserve the price at the time of purchase.
+- Booking creation and seat deduction must succeed or fail together.
+
+### Cancellation
+
+- Only the booking owner may cancel.
+- Cancellation must occur before the event starts.
+- A booking cannot be cancelled twice.
+- Successful cancellation restores the booked quantity.
+- Status changes and seat restoration must succeed or fail together.
+- Concurrent requests must not restore the same booking's seats more than once.
+
+## 5. Non-Functional Requirements
+
+| ID | Functional dependency | Concern | Expected guarantee |
+|---|---|---|---|
+| NFR-01 | FR-01, FR-02 | Security | Credentials are protected |
+| NFR-02 | FR-03, FR-06–08 | Authorization | Only administrators can modify events |
+| NFR-03 | FR-08, FR-09, FR-11 | Concurrency | Seat mutations cannot oversell or lose concurrent changes |
+| NFR-04 | FR-09, FR-11 | Atomicity | Booking and cancellation mutations succeed or roll back together |
+| NFR-05 | FR-10, FR-11 | Privacy | Customers access only their own bookings |
+| NFR-06 | FR-11 | Concurrency | Concurrent cancellations restore seats only once |
+| NFR-07 | FR-01, FR-03, FR-06 | Data integrity | Duplicate identifiers are rejected |
+| NFR-08 | FR-04, FR-05 | Performance | Filtering occurs efficiently at the database level |
+| NFR-09 | All | Reliability | Failures produce controlled responses |
+| NFR-10 | All | Maintainability | Components have clear responsibilities |
+| NFR-11 | All | Testability | Business rules are independently verifiable |
+| NFR-12 | All | Usability | Responsive interface with meaningful feedback |
+
+## 6. Acceptance Criteria
+
+### FR-09 — Book Tickets
+
+Given an upcoming event with five available seats:
+
+- Booking two tickets succeeds.
+- Remaining availability becomes three.
+- A confirmed booking is persisted.
+- The booking belongs to the authenticated customer.
+- Booking six tickets is rejected.
+- Invalid requests leave availability unchanged.
+- Concurrent requests cannot sell more than five tickets.
+
+Define each feature's remaining acceptance criteria before its first RED test.
+This includes mandatory assessment behavior; deferral changes the timing of
+design work, not the required scope.
+
+## 7. Assessment Constraints
+
+- Persistent database required.
+- React and Tailwind CSS frontend.
+- Genuine Red-Green-Refactor development.
+- Meaningful Git commit history.
+- AI-assisted commits require attribution.
+- Complete AI conversation histories must be preserved.
+- README must contain the My AI Usage section.
+- Screenshots and actual test results are required.
+
+## 8. Proposed Assumptions
+
+- Administrators are provisioned through a controlled seed command.
+- Events with existing booking records cannot be physically deleted.
+- Dates and times are stored using timezone-aware timestamps.
+- Payment processing is not part of booking.
+
+Assumptions require approval and must be checked against the original assessment.
+
+## 9. Out of Scope
+
+- Payment gateways
+- Email notifications
+- Google OAuth
+- Distributed infrastructure
+- Ticket resale
+- Recommendation systems
