@@ -6,7 +6,7 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.3 GREEN, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.4 RED, awaiting review on
 feat/authentication. Public customer registration is implemented and verified
 locally. Login, JWT issuance and administrator provisioning remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
@@ -298,6 +298,23 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_registration.py -v
 ```
 
+Checkpoint 3.4 combines login and JWT issuance. New RED tests specify normalized
+email lookup, unchanged password verification without creation-length limits,
+generic 401 errors, redacted 422 errors and secure HS256 issuance with a 30-minute
+expiration. JWT_SIGNING_SECRET will be loaded explicitly as a masked setting;
+missing/blank/undersized values must fail closed. Operators must generate at least
+256 bits of randomness; length validation alone cannot prove entropy.
+
+The focused run reports **30 expected failures**; the full suite reports
+**30 failed, 89 passed, 1 known warning**, without collection/setup errors.
+Login and JWT functions are absent, and the engine-lifecycle test observes the
+current two-engine behavior across two requests. ADR-012 proposes application-
+lifespan pooling with lazy initialization and shutdown cleanup. This correction
+is not implemented or approved merely by documenting it. Existing application
+code, tests, models, migrations and dependency files remain unchanged; PyJWT is
+not installed during RED. Protected token authentication and authorization remain
+later work. Hosted CI has not been verified for this checkpoint.
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -343,7 +360,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED tests, lifecycle review and local verification.
 
 ### Usage Approach
 

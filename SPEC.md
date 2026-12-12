@@ -104,6 +104,18 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Registration owns its write transaction. Persistence failures roll back and return a generic 500; unrelated database errors must not become duplicate-email conflicts.
 - Responses and application logs contain no passwords or password hashes.
 
+### FR-02 — Login and JWT Issuance
+
+- Public POST /api/auth/login accepts only JSON email and password fields, using the same email validation and trim/lowercase normalization as registration.
+- Passwords remain unchanged. Login verifies stored credentials without applying the new-password creation-length policy, including existing shorter/longer credentials.
+- Valid credentials return 200 with access_token and token_type (bearer) only. HS256 is fixed server-side; JWT claims are only sub (persistent user ID as a string) and exp (UTC expiration 30 minutes after issuance).
+- Incorrect passwords, nonexistent accounts and malformed stored hashes return the same 401 detail: Invalid email or password. Include WWW-Authenticate: Bearer.
+- Invalid input and client-supplied identity/role/expiration fields return redacted field-level 422 errors.
+- JWT_SIGNING_SECRET is required for issuance, held as a masked secret and never defaulted or exposed. Reject missing, blank or fewer than 32 UTF-8 bytes; operators must generate it from at least 32 cryptographically random bytes (256 bits). Length validation cannot prove randomness.
+- Invalid signing configuration fails closed with a generic 500 detail: Unable to log in. Registration, migrations, app import, health and OpenAPI do not require JWT configuration.
+- Login reads use a short independent session, do not commit writes and release resources before returning verified identity. No password, stored hash, signing secret or issued token is written to application logs.
+- Protected-endpoint token validation and authorization remain separate, later checkpoints.
+
 ### FR-09 — Book Tickets
 
 Given an upcoming event with five available seats:

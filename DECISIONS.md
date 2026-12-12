@@ -257,3 +257,29 @@ Reasoning:
 No current requirement justifies their additional complexity.
 
 Revisit these decisions only when new requirements or measured bottlenecks justify them.
+
+## ADR-012 — Application Database Engine Lifetime (Proposed)
+
+Status: Proposed for Checkpoint 3.4 review; not implemented during RED.
+
+Context:
+Checkpoint 3.3's request-scoped dependency constructs and disposes an engine on
+every request, discarding its pool. The RED lifecycle test demonstrates two engine
+and factory constructions across two requests within one application lifespan.
+
+Alternatives:
+- Retain per-request engines: simple cleanup but no cross-request pool reuse.
+- Process-global caching: risks stale configuration and unclear shutdown ownership.
+- Application-lifespan engine/factory ownership with operation-owned sessions.
+
+Proposed decision:
+Use the application lifespan to own a lazily, safely initialized engine and native
+session factory. Reuse them across requests and dispose the engine at shutdown.
+Do not share sessions or move service transaction boundaries into dependencies.
+Preserve configuration-independent import, health/OpenAPI and database-only migrations.
+
+Reasoning and trade-offs:
+This enables the existing SQLAlchemy pool without new infrastructure or a custom
+connection manager. Lazy initialization and cleanup need explicit lifecycle wiring;
+request-scoped sessions remain independent. Pool sizing and database timeout
+policy are separate follow-ups. Approval is required before changing runtime code.

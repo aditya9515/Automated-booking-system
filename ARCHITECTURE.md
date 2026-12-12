@@ -275,6 +275,42 @@ error fields for this router only; global exception handlers are unchanged. The
 response schema exposes only id, canonical email and customer role. Password values
 are excluded from request-model repr and validation input/context are not returned.
 
+### Login and Issuance Contract — Checkpoint 3.4 RED
+
+POST /api/auth/login accepts email/password only. Use the registration email
+normalization/EmailStr behavior while keeping the password unchanged and free
+of creation-length limits. Success is 200 with access_token and token_type=bearer.
+Credential failures share 401 {"detail": "Invalid email or password."} with a
+Bearer challenge. Validation uses redacted 422 fields; invalid signing settings
+return 500 {"detail": "Unable to log in."} without a token or sensitive details.
+
+Proposed functions: get_user_by_email(session, *, email) in the existing repository;
+authenticate_user(session_factory, *, email, password) in the auth service,
+returning the verified integer ID after closing its independent read scope;
+create_access_token(user_id, *, signing_secret) in core/security.py. The service
+uses existing Argon2 verification and remains independent of JWT/HTTP details.
+The API coordinates identity verification, signing configuration and issuance.
+
+load_auth_settings() supplies an AuthSettings.jwt_signing_secret SecretStr from
+JWT_SIGNING_SECRET, independently of database settings. Reject missing/blank
+values and keys shorter than 32 UTF-8 bytes; use the exact supplied key. Require
+operator generation from at least 32 random bytes, for example secrets.token_hex(32)
+or secrets.token_urlsafe(32). Runtime validation cannot establish entropy. PyJWT
+will sign using fixed HS256 with only string sub and integer UTC exp=now+30 minutes.
+No protected-endpoint token validation is implemented in this checkpoint.
+
+### Proposed Engine Lifecycle Correction — Awaiting Review
+
+Checkpoint 3.3 currently creates/disposes an engine and session factory for each
+request, preventing application-level pool reuse. The new RED lifecycle test
+observes two engines for two requests where one shared lifespan resource is needed.
+Proposed correction: lazily and safely initialize one engine/session factory per
+application lifespan, share the factory rather than sessions, and dispose once
+at shutdown. Keep independent service-owned sessions/transactions and current
+pool defaults. Bootstrap and migration paths must remain configuration-independent
+where already required. This changes resource ownership and requires approval
+before GREEN; current application code remains unchanged. See ADR-012.
+
 ## 8. Authentication Flow
 
 ```mermaid

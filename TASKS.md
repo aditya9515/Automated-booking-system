@@ -75,23 +75,25 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.3 RED — Define the registration contract and execute 22 PostgreSQL-backed cases (22 expected failures; all 67 existing tests pass; no setup errors)
 - [x] 3.3 — Review RED and approve GREEN before adding registration code or email-validator
 - [x] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections (all 22 cases pass; observed uniqueness lock wait and single persisted customer)
-- [ ] 3.3 — Review GREEN and approve committing before proceeding to 3.4
-- [ ] 3.4 — JWT configuration and issuance with required subject/expiration claims, preserving database-only configuration and public bootstrap behavior
-- [ ] 3.5 — Login with generic invalid-credential responses
+- [x] 3.3 — Review GREEN and approve committing before proceeding to 3.4 (complete; user commit e957461 is present)
+- [ ] 3.4 — Login and JWT issuance: normalized email lookup, raw password verification, generic credential errors and secure signing settings/claims
+- [x] 3.4 RED — Define/execute 30 cases: 30 expected failures, all 89 existing tests pass, one known warning and no setup errors
+- [ ] 3.4 — Review RED and approve GREEN, including the proposed application-lifespan pooling correction in ADR-012
+- [ ] 3.4 — Add PyJWT and implement settings, issuance, repository lookup and login using existing security/database infrastructure
+- [ ] 3.4 — Correct request-scoped engine creation after approval; verify lazy application-level pool ownership, independent sessions and shutdown disposal
 - [ ] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.3 GREEN is verified and awaiting review. RED established
-22 expected failures with 67 passes; the unchanged registration cases now all pass.
-The complete suite reports 89 passes and the known Starlette/HTTPX warning.
-Registration uses the existing model/security/database infrastructure, service-owned
-transactions and the named uniqueness constraint. Email-validator 2.4.0 and its
-required dnspython dependency are locked; previous package versions are preserved.
-Scoped validation redaction and existing bootstrap behavior are verified. Tests,
-models and migrations remain unchanged. Hosted CI has not been verified here.
-Post-test inspection confirms the original base schema/revision is restored,
-with no registration data remaining; development is unchanged.
+Current checkpoint: 3.4 RED is ready for review. As requested, login and JWT
+issuance are combined here; the former separate 3.5 login scope is included in
+3.4, while later checkpoint identifiers remain unchanged. The clean baseline is
+89 passes with the known warning. New tests record 30 expected failures: missing
+login/JWT settings/functions, the missing route, and the engine lifecycle defect.
+All 89 prior cases still pass. ADR-012 records the pooling correction as proposed;
+no architecture/runtime implementation or dependencies changed during RED.
+Protected endpoint authentication, role checks and administrator CLI remain later
+work. Hosted CI has not been verified for these changes.
 The database-timeout follow-up above remains open.
 
 Exit criteria:
