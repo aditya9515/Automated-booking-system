@@ -90,23 +90,26 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.7 RED — Define and execute nine administrator-authorization cases (nine expected missing-require_admin failures; all 154 existing cases pass; no setup errors)
 - [x] 3.7 — Review RED and approve GREEN before implementing require_admin in the existing dependency module
 - [x] 3.7 — Review GREEN and obtain commit approval before proceeding to 3.8 (approved; user commit a4d3049 is present)
-- [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
+- [x] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 - [x] 3.8 RED — Define and execute seven CLI unit and eleven PostgreSQL provisioning cases (18 expected missing-module/entrypoint failures; all 163 existing cases pass; no setup errors)
-- [ ] 3.8 — Review RED/CLI contract and approve GREEN before adding app.create_admin and the fixed-admin service
-- [ ] 3.8 — Verify hidden terminal input and safe failure without echo fallback during GREEN
+- [x] 3.8 — Review RED/CLI contract and approve GREEN before adding app.create_admin and the fixed-admin service
+- [x] 3.8 — Verify hidden terminal input and safe failure without echo fallback during GREEN (Windows terminal, synthetic input, no database access)
+- [ ] 3.8 — Review GREEN and obtain approval before staging, committing, merging authentication or proceeding to Stage 4
 
-Current checkpoint: 3.8 RED is ready for review. The former separate 3.5 login
+Current checkpoint: 3.8 GREEN is ready for review. The former separate 3.5 login
 scope was included in 3.4; later checkpoint identifiers remain unchanged.
-Checkpoint 3.7 GREEN is approved and committed by the user. All 163 existing cases
-remain passing. Checkpoint 3.8 defines a native email-argument/hidden-password CLI,
-shared creation validation, fixed-admin transactional service, duplicate protection,
-safe errors/cleanup and subsequent login. Focused RED records 18 expected failures
-in 1.60s; the full suite reports 18 failures, 163 passes and the known warning in
-11.36s. Failures arise only from the missing app.create_admin module/entrypoint;
-there are no collection/setup errors. No application code, existing tests,
-dependencies, models or migrations changed. Database cleanup restores the original
-state; development is unchanged. CLI/service implementation and real-terminal input
-verification await GREEN approval. Hosted CI is unverified for this checkpoint.
+Checkpoint 3.7 GREEN is approved and committed by the user. RED recorded 18 expected
+failures with 163 existing passes. Approved GREEN adds app.create_admin and appends
+provision_admin without moving/refactoring existing code. All 18 unchanged focused
+cases pass in 3.02s; the complete suite reports 181 passes and the known warning in
+14.37s. Native rollback, duplicate preservation, engine disposal, credential
+redaction and login with a provisioned administrator pass. Real module probes
+verify help exit 0, sanitized argument-error exit 2 and refused native getpass
+fallback exit 1. A Windows terminal hides synthetic input and reports invalid-email
+exit 2 before database work. No development account is created. Approved tests,
+dependencies, models and migrations are unchanged; cleanup restores the original
+database state. Hosted CI is unverified. No staging, commits, merge or Stage 4 work
+are authorized by this verification.
 The database-timeout follow-up above remains open.
 
 Exit criteria:

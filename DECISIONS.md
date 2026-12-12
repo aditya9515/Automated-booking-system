@@ -119,7 +119,7 @@ resolved and locked through uv with its required native dependencies. Existing
 locked versions were preserved. No custom cryptographic parameters or additional
 architectural layers were introduced.
 
-Checkpoint 3.8 proposed CLI details, awaiting RED review: use one native argparse/
+Checkpoint 3.8 CLI details, approved and implemented in GREEN: use one native argparse/
 getpass module, app.create_admin, rather than adding Click/Typer or an HTTP admin
 registration route. Reuse RegistrationRequest at the CLI input boundary, avoiding
 duplicated validation or an unapproved move of shared code. This shares a named

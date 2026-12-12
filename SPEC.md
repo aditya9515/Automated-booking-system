@@ -139,13 +139,13 @@ Related requirements: FR-03, FR-06–08, NFR-02.
 
 ### Local Administrator Provisioning — Checkpoint 3.8
 
-- Provide a trusted-operator CLI, proposed as python -m app.create_admin --email EMAIL. No provisioning HTTP endpoint, public role assignment, default administrator or hardcoded credentials are introduced.
+- Provide a trusted-operator CLI as python -m app.create_admin --email EMAIL. No provisioning HTTP endpoint, public role assignment, default administrator or hardcoded credentials are introduced.
 - Obtain the password with getpass, never from arguments. Stop if hidden input is unavailable or entry is interrupted; do not fall back to echoed input.
 - Reuse registration's email normalization/EmailStr validation and unchanged 15–128-character password creation policy at the CLI boundary. Hash with existing Argon2id utilities.
 - Create only a new admin in one service-owned transaction using the existing repository and database uniqueness constraint. Duplicate customer/admin accounts are rejected without promotion, password replacement or any other modification. Persistence errors roll back the entire insert.
 - Use DATABASE_URL through existing configuration, engine and session builders; dispose the CLI-owned engine after the operation. Provisioning needs no JWT secret and does not apply migrations automatically.
 - Print generic success/failure messages without passwords, hashes, connection credentials or validation input. Return 0 on creation, 2 for invalid arguments/input, and 1 for duplicate accounts, configuration/persistence errors, interrupted input or unavailable hidden input. Native --help exits successfully without database/JWT configuration.
-- A provisioned administrator must authenticate through the existing login flow. The CLI and service remain unimplemented during RED.
+- A provisioned administrator must authenticate through the existing login flow.
 
 ### FR-09 — Book Tickets
 

@@ -65,3 +65,21 @@ def authenticate_user(
     if user_id is None or not verified:
         raise InvalidCredentialsError
     return user_id
+
+
+def provision_admin(
+    session_factory: sessionmaker[Session], *, email: str, password: str
+) -> None:
+    password_hash = hash_password(password)
+    try:
+        with session_factory.begin() as session:
+            create_user(session, email=email, password_hash=password_hash, role="admin")
+    except IntegrityError as error:
+        if (
+            error.orig.sqlstate == "23505"
+            and error.orig.diag.constraint_name == "uq_users_email"
+        ):
+            raise DuplicateEmailError from None
+        raise RegistrationError from None
+    except SQLAlchemyError:
+        raise RegistrationError from None

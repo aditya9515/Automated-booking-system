@@ -377,15 +377,33 @@ customer/admin accounts, rollback after a flushed insert followed by a native ro
 check violation, engine disposal, and authentication through existing HTTP login.
 Per-case cleanup retains preexisting rows and removes synthetic additions.
 
-Focused result: 18 expected failures, one known warning in 1.60s. Complete suite:
+RED focused result: 18 expected failures, one known warning in 1.60s. Complete suite:
 18 failed, 163 passed, one known warning in 11.36s, with no collection/setup errors
 or skips. Seventeen cases fail on a test-body import of missing app.create_admin;
 the subprocess --help case fails because that module entrypoint is absent. No
 provisioning or new rollback/login assertion is claimed passing during RED.
-Existing application code, tests, models, migrations and dependencies are unchanged.
-Cleanup restores the original database state; development is unchanged. Hidden
-terminal behavior still requires verification during GREEN; these input contracts
-use mocked getpass. Hosted CI is unverified; database timeout handling remains open.
+During RED, existing application code, tests, models, migrations and dependencies were unchanged.
+Cleanup restores the original database state; development is unchanged. At RED,
+hidden terminal behavior was unverified and the input contracts used mocked
+getpass. Hosted CI is unverified; database timeout handling remains open.
+
+Approved GREEN passes all 18 unchanged cases in 3.02s, with one known warning.
+Complete suite: 181 passed, one known warning in 14.37s. The native before_commit
+fault verifies an admin insert was flushed before an unrelated constraint failure;
+the service rolls it back, reports generic failure and disposes the CLI engine.
+Duplicate customer/admin rows retain all original fields. Success and failure
+paths release resources; the provisioned admin authenticates through existing login.
+All registration, JWT, authorization, transaction and lifecycle regressions pass.
+
+Actual module probes verify --help exits 0 without settings, rejected password/
+role arguments and malformed --help values exit 2 without disclosure, and unmocked
+getpass refuses its unsafe fallback with exit 1. A real Windows terminal/PTY accepts
+a synthetic password without echo; the CLI reports invalid-email exit 2 before any
+database access. No development account is created. This terminal check covers the
+observed Windows environment; it is not cross-platform CI evidence. Database cleanup
+restores the starting state with no synthetic accounts. Approved tests, dependencies,
+models and migrations remain unchanged; hosted CI is unverified and timeouts remain
+tracked in TASKS.md.
 
 ## 7. Completion Criteria
 
