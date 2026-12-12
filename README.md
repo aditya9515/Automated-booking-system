@@ -6,7 +6,7 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.4 GREEN, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.6 RED, awaiting review on
 feat/authentication. Public customer registration, login and JWT issuance are
 implemented and verified locally. Protected token authentication, authorization
 and administrator provisioning remain unimplemented.
@@ -341,6 +341,29 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_login.py tests/unit/test_jwt_issuance.py tests/unit/test_database_lifecycle.py -v
 ```
 
+Checkpoint 3.6 defines JWT validation and current-user identification. Numbering
+follows TASKS.md: the former separate 3.5 login scope was combined into 3.4.
+New tests require bearer extraction, fixed HS256 validation, required valid subject
+and expiration, generic 401/Bearer responses, rejection of deleted users, and current
+roles read from PostgreSQL. They also specify independent authentication read
+sessions, no implicit commit of service writes, and cleanup after database errors.
+The protected route exists only inside the test fixture, not in the application.
+
+RED results: **35 expected failures, 1 known warning in 2.94s** focused;
+**35 failed, 119 passed, 1 known warning in 11.28s** for the complete suite.
+The 18 decoder and 17 identity cases fail only because decode_access_token,
+get_current_user and get_user_by_id are absent. No collection/setup errors occur;
+all earlier registration and login cases remain passing. Application code, existing
+tests, models, migrations and dependencies are unchanged. Test fixtures restore
+the starting database state and remove synthetic data. Runtime implementation
+awaits RED review; hosted CI has not been verified for this checkpoint.
+
+Run these focused RED tests from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/unit/test_jwt_validation.py tests/integration/test_current_user.py -v
+```
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -386,7 +409,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED tests, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

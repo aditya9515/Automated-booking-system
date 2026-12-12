@@ -59,6 +59,10 @@ Verify functional correctness, business rules, authorization, database consisten
 | AUTH-08 | NFR-01 | Reject tampered, expired or malformed tokens, disallowed algorithms, missing required claims and nonexistent users |
 | AUTH-09 | FR-04, FR-05, FR-09–11 | Unauthenticated access to protected operations is rejected |
 | AUTH-10 | NFR-02, NFR-05 | Current database role and verified identity govern access; client identity/role fields cannot override them |
+| JWT-03 | NFR-01 | Decoder accepts issued HS256 tokens, rejects altered signatures/algorithms and missing or invalid required claims, and returns a BIGINT-compatible identity without disclosure |
+| AUTH-12 | NFR-01, NFR-09 | Bearer header extraction and token/user rejection produce identical generic 401 responses with a Bearer challenge |
+| AUTH-13 | NFR-02, NFR-05 | Current-user dependency returns only ID/database role; deleted users are rejected and role changes take effect without token replacement |
+| AUTH-14 | NFR-04, NFR-09 | Separate authentication connections do not see or commit uncommitted service writes; normal/missing-user/database-error paths release resources |
 | AUTH-11 | NFR-07 | Concurrent duplicate registration creates only one account |
 | REG-01 | FR-01, NFR-01 | Public registration accepts boundary-length and unchanged Unicode/whitespace passwords, normalizes email, commits a customer and returns only id/email/role |
 | REG-02 | FR-01, NFR-09 | Missing, invalid, null or wrongly typed email/password and invalid password lengths return redacted field-level 422 errors without inserts |
@@ -273,6 +277,31 @@ constructs fresh resources. Health/OpenAPI remain independent of database/JWT
 configuration. Database inspection confirms original migration state and no
 remaining test rows/probe tables; development is unchanged. Hosted CI has not
 been verified for Checkpoint 3.4. Database timeout handling remains open in TASKS.md.
+
+Checkpoint 3.6 RED adds 18 decoder unit cases and 17 PostgreSQL-backed identity
+cases. Unit cases define acceptance of existing issued tokens and rejection of
+expired, malformed, payload-tampered, incorrectly signed, HS384 and unsigned tokens;
+missing/invalid subject or expiration claims; and subjects outside the positive
+BIGINT range. All rejection paths require one generic error without token/key
+disclosure. No expiration tests depend on sleeps or execution speed.
+
+Integration cases use the existing guarded database and opt-in migration fixtures.
+A local test-only FastAPI route exercises get_current_user without adding an
+application endpoint. They specify bearer extraction, generic 401/Bearer responses,
+deleted-user rejection, database-backed roles despite token claims, primary-key
+lookup, and cleanup after a native PostgreSQL lookup error. The transaction case
+holds an uncommitted role change, requires authentication to read the old committed
+role on a different PostgreSQL backend, confirms no commit/retained read connection,
+then rolls back and checks persisted state. These behavioral assertions await GREEN.
+
+Focused result: 35 expected failures and one known warning in 2.94s. Complete
+suite: 35 failed, 119 passed and one known warning in 11.28s, including all 22
+registration and 22 login cases passing. Every new failure is a test-body
+ImportError for decode_access_token, get_current_user or get_user_by_id; none are
+collection, configuration or fixture errors. Existing application code, tests,
+models, migrations and dependency files are unchanged. Test fixtures restore the
+original migration state and remove synthetic users. Hosted CI has not been
+verified for this checkpoint. The database-timeout follow-up remains open.
 
 ## 7. Completion Criteria
 
