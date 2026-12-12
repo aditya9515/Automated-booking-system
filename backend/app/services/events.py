@@ -9,6 +9,7 @@ from app.repositories.events import get_upcoming_events as find_upcoming_events
 from app.repositories.events import search_events as find_events
 from app.repositories.events import update_event as replace_event
 from app.repositories.events import delete_event as remove_event
+from app.repositories.events import add_seats as increase_seats, get_event_by_id
 
 
 class EventCreationError(Exception):
@@ -114,3 +115,25 @@ def delete_event(session_factory: sessionmaker[Session], event_id: int) -> None:
                 raise EventNotFoundError
     except SQLAlchemyError:
         raise EventDeletionError from None
+
+
+class SeatAdditionError(Exception):
+    pass
+
+
+class SeatCapacityError(Exception):
+    pass
+
+
+def add_seats(session_factory: sessionmaker[Session], event_id: int, *, seats: int) -> dict:
+    try:
+        with session_factory.begin() as session:
+            event = increase_seats(session, event_id, seats=seats)
+            if event is None:
+                if get_event_by_id(session, event_id) is None:
+                    raise EventNotFoundError
+                raise SeatCapacityError
+            result = _event_data(event)
+    except SQLAlchemyError:
+        raise SeatAdditionError from None
+    return result

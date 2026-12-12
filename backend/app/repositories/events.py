@@ -63,3 +63,16 @@ def update_event(
 
 def delete_event(session: Session, event_id: int) -> int | None:
     return session.scalar(delete(Event).where(Event.id == event_id).returning(Event.id))
+
+
+def get_event_by_id(session: Session, event_id: int) -> Event | None:
+    return session.get(Event, event_id)
+
+
+def add_seats(session: Session, event_id: int, *, seats: int) -> Event | None:
+    return session.scalar(
+        update(Event).where(
+            Event.id == event_id,
+            Event.seats_available <= 2147483647 - seats,
+        ).values(seats_available=Event.seats_available + seats).returning(Event)
+    )
