@@ -63,6 +63,10 @@ Verify functional correctness, business rules, authorization, database consisten
 | AUTH-12 | NFR-01, NFR-09 | Bearer header extraction and token/user rejection produce identical generic 401 responses with a Bearer challenge |
 | AUTH-13 | NFR-02, NFR-05 | Current-user dependency returns only ID/database role; deleted users are rejected and role changes take effect without token replacement |
 | AUTH-14 | NFR-04, NFR-09 | Separate authentication connections do not see or commit uncommitted service writes; normal/missing-user/database-error paths release resources |
+| ADMIN-01 | NFR-02 | Administrator access succeeds with verified ID/role; customer access returns 403 before the handler runs, with no retained authentication connection |
+| ADMIN-02 | NFR-01, NFR-02 | Missing/invalid authentication and deleted administrators retain 401/Bearer responses rather than becoming forbidden or authorized |
+| ADMIN-03 | NFR-02 | Token/query/header role or identity fields cannot grant admin access; committed role changes take effect with the same token |
+| ADMIN-04 | NFR-02, NFR-10 | Authorization delegates authentication to get_current_user and adds no JWT/configuration/database work |
 | AUTH-11 | NFR-07 | Concurrent duplicate registration creates only one account |
 | REG-01 | FR-01, NFR-01 | Public registration accepts boundary-length and unchanged Unicode/whitespace passwords, normalizes email, commits a customer and returns only id/email/role |
 | REG-02 | FR-01, NFR-09 | Missing, invalid, null or wrongly typed email/password and invalid password lengths return redacted field-level 422 errors without inserts |
@@ -319,6 +323,29 @@ invalid tokens are rejected before database initialization. The positive BIGINT
 maximum is accepted, and string/boolean expiration claims are rejected. Test
 database cleanup restores the original revision with no synthetic users/probe
 tables; development is unchanged. These are local results, not hosted CI evidence.
+
+Checkpoint 3.7 RED adds nine administrator-authorization cases in one integration
+module, reusing guarded database/migration fixtures, the session factory and user
+repository. Native fixture inserts create synthetic admin/customer rows only;
+they do not introduce administrator-provisioning functionality. A test-only route
+depends on the proposed require_admin dependency. Cases require admin success,
+customer 403 without a challenge or handler execution, unchanged 401/Bearer errors
+for missing/malformed/incorrectly signed tokens and deleted administrators, no
+privilege escalation through JWT/query/header fields, and role changes using the
+same token. Connection counts must be zero before an allowed handler and after
+denial. A native get_current_user override proves authorization reuses the verified
+identity without needing JWT/database configuration or opening another engine.
+These new behavioral assertions await GREEN; the existing transaction-independence
+and cleanup regressions remain passing.
+
+Focused result: nine expected failures, one known warning in 3.08s. Complete suite:
+nine failed, 154 passed, one known warning in 12.53s. All new failures are test-body
+ImportErrors for require_admin, with no fixture/collection errors or skips. Docker
+Desktop and the existing PostgreSQL container were started before execution.
+Existing tests and application/dependency files are unchanged. Database fixtures
+remove synthetic users and restore the starting migration state; development is
+unchanged. Hosted CI is unverified for this checkpoint; the timeout follow-up remains
+open. Stage 4 still must verify authorization on each real event mutation endpoint.
 
 ## 7. Completion Criteria
 

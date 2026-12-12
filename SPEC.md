@@ -127,6 +127,16 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Authentication uses an independent, short-lived read session, closes it before dependent business work and never commits. It must not observe or commit another transaction's uncommitted changes. Cleanup also occurs on lookup errors; database failures remain server errors rather than invalid-credential responses.
 - This checkpoint tests dependency wiring with a test-only protected route. Administrator permission enforcement and production event/booking routes remain later checkpoints; public health/OpenAPI behavior is unchanged.
 
+### Administrator Authorization — Checkpoint 3.7
+
+Related requirements: FR-03, FR-06–08, NFR-02.
+
+- A reusable require_admin dependency consumes the identity returned by get_current_user; authentication and authorization remain separate.
+- Permit the authenticated user only when the current database role is admin, returning the verified ID/role unchanged. Reject authenticated customers with 403 and {"detail": "Administrator access required."}, without a Bearer challenge or execution of the protected handler.
+- Preserve generic 401/Bearer responses from authentication, including missing/invalid tokens and deleted users. Client role/identity fields in JWT claims, query parameters or headers cannot grant administrator access.
+- Committed role changes affect the next request using the same token. Authorization performs no additional authentication, database reads or commits; existing authentication-session cleanup and service-owned transactions remain intact.
+- Use test-only protected endpoints here. Apply the dependency to real administrator operations and verify each endpoint during event management. Administrator provisioning remains Checkpoint 3.8.
+
 ### FR-09 — Book Tickets
 
 Given an upcoming event with five available seats:
