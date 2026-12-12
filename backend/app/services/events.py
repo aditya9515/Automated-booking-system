@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.repositories.events import create_event as persist_event
 from app.repositories.events import get_upcoming_events as find_upcoming_events
+from app.repositories.events import search_events as find_events
 
 
 class EventCreationError(Exception):
@@ -61,5 +62,13 @@ def get_upcoming_events(session_factory: sessionmaker[Session]) -> list[dict]:
     try:
         with session_factory() as session:
             return [_event_data(event) for event in find_upcoming_events(session)]
+    except SQLAlchemyError:
+        raise EventReadError from None
+
+
+def search_events(session_factory: sessionmaker[Session], **filters) -> list[dict]:
+    try:
+        with session_factory() as session:
+            return [_event_data(event) for event in find_events(session, **filters)]
     except SQLAlchemyError:
         raise EventReadError from None

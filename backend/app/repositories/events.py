@@ -24,3 +24,26 @@ def get_upcoming_events(session: Session) -> list[Event]:
     return list(session.scalars(
         select(Event).where(Event.starts_at > func.now()).order_by(Event.starts_at, Event.id)
     ))
+
+
+def search_events(
+    session: Session, *, name: str | None = None, venue: str | None = None,
+    category: str | None = None, date_from: datetime | None = None,
+    date_to: datetime | None = None, min_price: Decimal | None = None,
+    max_price: Decimal | None = None,
+) -> list[Event]:
+    statement = select(Event).where(Event.starts_at > func.now())
+    for column, value in ((Event.name, name), (Event.venue, venue), (Event.category, category)):
+        if value is not None:
+            escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            pattern = escaped if column is Event.category else f"%{escaped}%"
+            statement = statement.where(column.ilike(pattern, escape="\\"))
+    if date_from is not None:
+        statement = statement.where(Event.starts_at >= date_from)
+    if date_to is not None:
+        statement = statement.where(Event.starts_at < date_to)
+    if min_price is not None:
+        statement = statement.where(Event.ticket_price >= min_price)
+    if max_price is not None:
+        statement = statement.where(Event.ticket_price <= max_price)
+    return list(session.scalars(statement.order_by(Event.starts_at, Event.id)))
