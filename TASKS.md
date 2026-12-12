@@ -33,7 +33,7 @@ Dependencies: Stage 1.
 - [x] Configure SQLAlchemy engine (Checkpoint 5.1: isolated PostgreSQL connectivity; GREEN approved)
 - [x] Verify independent sessions and connection cleanup (Checkpoint 5.2: GREEN approved)
 - [x] Configure environment variables (Checkpoint 3: DATABASE_URL contract; GREEN approved)
-- [ ] Configure Pytest
+- [x] Configure Pytest (22 backend tests verified against isolated PostgreSQL)
 - [x] Configure isolated test database (Checkpoint 4: separate role and database verified)
 - [x] Verify separate development/test logins, non-superuser roles and cross-database connection denial
 - [x] Verify named-volume persistence using a disposable test record
@@ -43,8 +43,15 @@ Dependencies: Stage 1.
 - [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
 - [x] Configure secret exclusions and environment examples (local PostgreSQL credentials verified ignored)
 - [ ] Define database connection, lock and statement timeout handling
-- [ ] Verify application and database connectivity
-- [ ] Add minimal CI when the first executable checks exist
+- [x] Verify application and database connectivity (Checkpoint 7: real HTTP startup and PostgreSQL integration suite passed locally)
+- [x] Add minimal backend CI (Checkpoint 7: locked Python 3.12/uv setup, reused PostgreSQL infrastructure, migration checks and full suite; local configuration checks passed)
+- [ ] Verify the backend workflow on GitHub Actions after an approved push
+
+Checkpoint 7 local verification: fresh locked environment, dependency/import
+checks, test-target Alembic commands, HTTP smoke checks and all 22 tests passed.
+The existing connection/lock/statement-timeout task remains open; no engine
+behavior was changed during CI setup. Hosted CI results must be reviewed before
+claiming that all foundation checklist items are complete.
 
 Exit criteria:
 The application starts, migrations execute and tests can run.
