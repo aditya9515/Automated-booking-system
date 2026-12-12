@@ -366,6 +366,17 @@ distinct PostgreSQL connections. Uniquely named, disposable Core test tables
 are created only after checking the test database identity and dropped during
 fixture teardown; no business models or migrations are introduced.
 
+Checkpoint 6 initializes Alembic under `backend/migrations`, with credentials
+supplied through the existing `Settings` validation and engine builder rather
+than `alembic.ini`. Database commands require `-x database=development` for
+`DATABASE_URL` or `-x database=test` for `TEST_DATABASE_URL`. The test target
+requires the isolated test role/database and never falls back to development.
+Online execution disposes its engine; offline mode emits SQL without connecting.
+`app.models.Base` is an empty SQLAlchemy declarative base whose metadata is
+supplied to Alembic. Future feature models must inherit it and be registered in
+`app.models` before autogeneration. No revision files, business tables or
+application-startup schema creation are introduced at this checkpoint.
+
 Production deployment is optional.
 
 ## 13. Open Architectural Questions

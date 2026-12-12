@@ -37,9 +37,9 @@ Dependencies: Stage 1.
 - [x] Configure isolated test database (Checkpoint 4: separate role and database verified)
 - [x] Verify separate development/test logins, non-superuser roles and cross-database connection denial
 - [x] Verify named-volume persistence using a disposable test record
-- [ ] Initialize Alembic
-- [ ] Establish migration infrastructure; add feature models and migrations in their owning stages
-- [x] Establish service transaction ownership and commit/rollback verification using separate connections (Checkpoint 5.3: native behavior verified without application changes; awaiting review)
+- [x] Initialize Alembic (Checkpoint 6: explicit development/test targets verified)
+- [x] Establish migration infrastructure (Checkpoint 6: empty metadata/history verified; feature models and revisions remain in their owning stages)
+- [x] Establish service transaction ownership and commit/rollback verification using separate connections (Checkpoint 5.3: approved)
 - [x] Select compatible backend runtime/dependency versions and preserve uv.lock (Checkpoint 1)
 - [x] Configure secret exclusions and environment examples (local PostgreSQL credentials verified ignored)
 - [ ] Define database connection, lock and statement timeout handling
