@@ -89,8 +89,10 @@ Planned prerequisites:
 
 From `backend/`, run `uv run --locked pytest -v`.
 
-The complete current backend suite passed: 2 tests, with 1 dependency deprecation
-warning from Starlette's HTTPX test-client integration.
+Checkpoint 3 RED result: 7 failed, 6 passed, with 1 dependency deprecation warning
+from Starlette's HTTPX test-client integration. The seven expected failures are
+due to the configuration module not yet being implemented; existing bootstrap
+and configuration-independence checks pass. Configuration RED is awaiting review.
 
 ## Screenshots
 
