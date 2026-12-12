@@ -11,6 +11,8 @@ from app.services.events import search_events
 from app.schemas.events import EventUpdateRequest
 from app.services.events import EventNotFoundError, EventUpdateError, update_event
 from app.services.events import EventDeletionError, delete_event
+from app.schemas.events import SeatAdditionRequest
+from app.services.events import SeatAdditionError, SeatCapacityError, add_seats
 
 
 router = APIRouter(prefix="/api/events")
@@ -87,3 +89,22 @@ def delete(
     except EventDeletionError:
         raise HTTPException(status_code=500, detail="Unable to delete event.") from None
     return Response(status_code=204)
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse)
+def increase_availability(
+    event_id: Annotated[int, Path(gt=0, le=9223372036854775807)],
+    payload: SeatAdditionRequest,
+    identity: Annotated[dict, Depends(require_admin)],
+    session_factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+) -> dict:
+    try:
+        return add_seats(session_factory, event_id, seats=payload.seats)
+    except EventNotFoundError:
+        raise HTTPException(status_code=404, detail="Event not found.") from None
+    except SeatCapacityError:
+        raise HTTPException(
+            status_code=409, detail="Seat availability exceeds the supported limit."
+        ) from None
+    except SeatAdditionError:
+        raise HTTPException(status_code=500, detail="Unable to add seats.") from None

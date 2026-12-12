@@ -115,3 +115,9 @@ class EventUpdateRequest(BaseModel):
     @classmethod
     def validate_timestamp(cls, value: Any) -> datetime:
         return EventCreationRequest.validate_timestamp(value)
+
+
+class SeatAdditionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    seats: int = Field(strict=True, gt=0, le=2147483647)
