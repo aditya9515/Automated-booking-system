@@ -128,8 +128,9 @@ Dependencies: Authentication and authorization; event model and migration are in
 - [x] Approve metadata-only PUT and no deletion/rescheduling once any booking history exists; enforce booking-dependent rules in Stage 5 before enabling booking
 - [x] Repair only the approved malformed Codex reference: preserve original bytes outside refs, quarantine that file, verify traversal/fetch and unchanged project branch heads/other Codex references
 - [x] 4.1 RED — Execute 26 schema/model/migration cases: focused 26 expected failures; complete suite 26 failed, 182 passed and one known warning, with no collection/setup errors
-- [ ] 4.1 — Review RED before creating Event or its migration; review GREEN and approve commits separately
-- [ ] 4.1 GREEN — Add Event and one reversible events-only migration with identity, unique-code, finite-price and availability constraints; preserve users and verify metadata/cleanup
+- [x] 4.1 — Review RED and commit it before Event implementation (user confirmed; commit 1adad9b)
+- [ ] 4.1 — Review GREEN and obtain separate commit approval before proceeding to 4.2
+- [x] 4.1 GREEN — Add Event and revision 8603ba82aac8 with identity, unique-code, finite-price and availability constraints; all 26 unchanged event cases and 208 regression cases pass, with users preserved and metadata/cleanup verified
 - [ ] 4.2 — Administrator creation: validate inputs, enforce database code uniqueness, verify rollback and coordinated duplicate races
 - [ ] 4.3 — Authenticated upcoming listing: database-time boundary, sold-out events, stable ordering and cleanup
 - [ ] 4.4 — Authenticated database-side search: all approved filters, literal wildcard handling, combined/boundary/invalid-range tests
@@ -138,15 +139,21 @@ Dependencies: Authentication and authorization; event model and migration are in
 - [ ] 4.7 — Administrator atomic seat addition: positive integers, overflow protection, concurrent increments and metadata-update interleavings
 - [ ] Verify each real event endpoint's authentication/admin requirements, session cleanup and service-owned transactions
 
-Current checkpoint: 4.1 RED on feat/event-management. No Event model, migration,
-event endpoint or booking placeholder is implemented. Stop for RED review before
-GREEN, staging or committing. Reuse the existing guarded PostgreSQL fixtures.
+Current checkpoint: 4.1 GREEN on feat/event-management. Event and events-only
+revision 8603ba82aac8 are implemented. All 26 unchanged focused cases pass in
+76.20s; the complete suite passes all 208 cases with the known warning in 426.13s.
+Independent Alembic checks and migration round-trip pass; final inspection restores
+the original base revision, table list and user fingerprint with no test data.
+No event endpoint or booking placeholder is implemented. Stop for GREEN review
+before staging, committing or proceeding to 4.2. Existing tests, users revision
+and dependencies remain unchanged. No database timeout failures occurred; the
+local full suite takes about seven minutes. The timeout follow-up remains open.
 
 Verified RED results: focused 26 expected failures in 58.92s; full suite 26 failed,
 182 passed, one known warning in 409.14s. Failures are confined to the missing
 event table/model/metadata/migration. Post-run inspection restores the original
 base revision with only empty Alembic bookkeeping and no user/event data.
-Application code, existing tests, migrations and dependencies are unchanged.
+During RED, application code, existing tests, migrations and dependencies were unchanged.
 
 Exit criteria:
 Administrators manage events and customers discover them.

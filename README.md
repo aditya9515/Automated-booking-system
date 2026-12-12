@@ -11,8 +11,10 @@ close-out signing-key response correction, are approved and merged into main at
 80dff45. Registration, login, JWT handling, authorization and the local
 administrator CLI are complete. Hosted [Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
 passed on that main commit, including migrations and the complete backend suite.
-Stage 4 contracts are approved; Checkpoint 4.1 is in RED on feat/event-management.
-Event models, migrations and endpoints, bookings and the frontend remain unimplemented.
+Stage 4 contracts are approved; Checkpoint 4.1 GREEN is verified locally and awaits
+review on feat/event-management. Event and its events-only migration are implemented;
+all 26 focused event cases and all 208 regression cases pass (one known suite warning).
+Event endpoints, bookings and the frontend remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -42,8 +44,9 @@ application changes were required.
 
 Checkpoint 6 migration infrastructure is verified against development and test
 PostgreSQL. It initially introduced only Alembic bookkeeping. Checkpoint 3.1 adds
-the User model and first users migration; event and booking tables remain
-unimplemented. This checkpoint leaves development at its original migration state.
+User and its migration; Checkpoint 4.1 adds Event and an events-only migration.
+Booking tables remain unimplemented. Verification restores the starting test
+migration state; development is not migrated automatically.
 
 Checkpoint 7 adds a backend GitHub Actions workflow and reproducible setup
 instructions. Local verification passed; hosted foundation CI subsequently
@@ -75,9 +78,18 @@ failures in 58.92s, with no collection/setup errors; the pre-change baseline is
 26 expected failures, 182 passes and one existing warning in 409.14s, with no
 collection/setup errors. All failures belong to the new event module. Final
 cleanup restores the original base revision and leaves no test users/events.
-Constraint and migration-preservation behavior is specified by these tests and
-will be verified only during approved GREEN. Stage 4 RED awaits review; no
-application, migration, existing-test or dependency change is included.
+RED was approved and committed as 1adad9b. GREEN supplies Event, model registration
+and revision 8603ba82aac8 after users. All 26 unchanged event cases pass in 76.20s,
+including identity, price/availability constraints, timezone persistence, metadata
+comparison and a migration round-trip preserving user records. Independent
+Alembic upgrade/downgrade/re-upgrade and check also pass and restore the original
+base state. Complete GREEN: **208 passed, 1 known Starlette/HTTPX warning in
+426.13s**, compared with RED's 26 failures and 182 passes. Final cleanup restores
+the original base revision and leaves no test users/events. Approved tests,
+the users migration and dependencies remain unchanged. No database timeout
+failures occurred; the local full suite takes about seven minutes. The existing
+timeout follow-up remains open. GREEN awaits review; no hosted GREEN CI result,
+staging or commit is claimed.
 
 ## Planned Features
 
@@ -239,12 +251,14 @@ Development selects `DATABASE_URL`; test selects `TEST_DATABASE_URL` and require
 development fallback. `alembic.ini` contains no database URL or credentials.
 
 The migration infrastructure includes `migrations/env.py`, the revision template
-and one revision: `bf9ca0d07a7f_create_users.py`. It creates only users; downgrade
-drops that table. Upgrade, downgrade and re-upgrade were verified on the isolated
-test database. At head, `check` reports no differences from registered metadata.
+and two revisions: `bf9ca0d07a7f_create_users.py`, followed by
+`8603ba82aac8_create_events.py`. The second creates only events and its constraints/
+indexes; downgrading it leaves users and their records intact. Upgrade, downgrade
+and re-upgrade were verified on the isolated test database. At head, `check`
+reports no differences from registered metadata.
 Offline SQL generation is available with `upgrade head --sql` for an explicit target.
 
-User inherits `app.models.Base` and is registered in `app.models`; future models
+User and Event inherit `app.models.Base` and are registered in `app.models`; future models
 follow the same approach before migration generation and review. Do not use
 application startup or `Base.metadata.create_all()` to provision application tables.
 Tests temporarily migrate the isolated database and restore its starting revision.
@@ -556,8 +570,8 @@ Application screenshots will be added after frontend implementation.
 AI is used as a collaborative engineering tool. Architectural decisions and generated implementations are reviewed before acceptance.
 
 Stage 4 usage includes approved event-contract documentation, event schema/model/
-migration RED tests and the authorized targeted repair of a malformed local Codex
-Git reference.
+migration RED tests, minimum Event model/migration GREEN implementation and the
+authorized targeted repair of a malformed local Codex Git reference.
 
 Implementation will follow genuine TDD, with user-approved commits and the assessment-required AI attribution.
 
