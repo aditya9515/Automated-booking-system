@@ -117,6 +117,16 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Login reads use a short independent session, do not commit writes and release resources before returning verified identity. No password, stored hash, signing secret or issued token is written to application logs.
 - Protected-endpoint token validation and authorization remain separate, later checkpoints.
 
+### Protected-Request Identity — Checkpoint 3.6
+
+- Extract access tokens from the Authorization bearer header; accept the scheme case-insensitively.
+- Verify signatures with the configured secret and the explicitly allowed HS256 algorithm. Require subject and expiration claims; reject expired, malformed, tampered, unsigned or incorrectly signed tokens.
+- The subject must be a string identifying a positive PostgreSQL BIGINT user ID. Reject missing, invalid or out-of-range values before querying PostgreSQL. Expiration must be a valid future JWT NumericDate.
+- Resolve the existing user by primary key on each request. A deleted/nonexistent user is unauthenticated. Return only the verified ID and current database role, ignoring identity/role claims other than the verified subject.
+- Missing/invalid authentication returns 401 with {"detail": "Invalid authentication credentials."} and WWW-Authenticate: Bearer. Tokens, signing secrets and password hashes are not exposed in responses or logs.
+- Authentication uses an independent, short-lived read session, closes it before dependent business work and never commits. It must not observe or commit another transaction's uncommitted changes. Cleanup also occurs on lookup errors; database failures remain server errors rather than invalid-credential responses.
+- This checkpoint tests dependency wiring with a test-only protected route. Administrator permission enforcement and production event/booking routes remain later checkpoints; public health/OpenAPI behavior is unchanged.
+
 ### FR-09 — Book Tickets
 
 Given an upcoming event with five available seats:

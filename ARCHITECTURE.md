@@ -351,6 +351,32 @@ Token validation uses the configured allowed signing algorithm, requires a valid
 user subject and expiration, and rejects tokens whose user no longer exists.
 Permissions use the current database role rather than client-supplied roles.
 
+### Protected-Request Identity Contract — Checkpoint 3.6 RED
+
+The proposed get_current_user dependency extracts bearer credentials using
+FastAPI's existing security support, loads the existing masked JWT setting and
+calls decode_access_token(token, *, signing_secret) in core/security.py. The
+decoder uses PyJWT with algorithms=["HS256"], requires sub/exp and returns the
+verified integer user ID. Invalid signatures, expiration or claim shapes become
+a generic ValueError, without HTTP or database dependencies. Subject conversion
+requires a positive BIGINT-compatible string before any database lookup.
+
+The dependency then uses the existing application-owned engine/session factory
+and get_user_by_id(session, *, user_id) in the user repository. The repository
+returns User or None without committing. Within a short native read scope, the
+dependency copies only id and current database role into a plain dictionary,
+then closes the session before returning. Services receive this verified identity,
+never a token or session-bound ORM object. Token role/user_id claims cannot override
+the database identity or role; each request performs a fresh lookup.
+
+Missing/malformed bearer credentials, rejected tokens and missing users all map
+to 401 with {"detail": "Invalid authentication credentials."} and
+WWW-Authenticate: Bearer. Database errors are server failures and still release
+authentication resources. Reuse existing JWT settings, session management and
+pool ownership; add no token store, new dependencies or business-service wrappers.
+Tests use a separate test-only protected route, not a new application endpoint.
+RED defines this behavior only; runtime implementation awaits review.
+
 Administrators are provisioned through a controlled local CLI command. Frontend
 token storage remains a Stage 7 decision. Authentication settings must not make
 database-only migration commands or bootstrap endpoints require JWT secrets.
