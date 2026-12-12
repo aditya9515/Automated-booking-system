@@ -66,50 +66,55 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.1 — Create user model/migration with generated identity, canonical email uniqueness, role constraints and database creation timestamp
 - [x] 3.1 RED — Write and execute PostgreSQL schema/model/migration tests (19 expected failures; 22 existing tests pass; no setup errors)
 - [x] 3.1 — Review RED, approve GREEN, implement the user model/migration and verify regressions (19 user cases and all 41 regression cases pass)
-- [x] 3.1 — Review GREEN and approve committing before proceeding to 3.2 (approved; user commit 1292a5a is present)
+- [x] 3.1 — Review GREEN and approve committing before proceeding to 3.2 (approved; rewritten commit 6bdfa8a is present)
 - [x] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases (all 26 password cases pass; complete suite: 67 passes, one known warning)
 - [x] 3.2 RED — Define and execute 26 focused password cases (26 expected missing-security-module failures; all 41 existing tests pass)
 - [x] 3.2 — Review RED and approve GREEN before implementing functions or adding argon2-cffi
-- [x] 3.2 — Review GREEN and approve committing before proceeding to 3.3 (complete; user commit 358632e is present)
+- [x] 3.2 — Review GREEN and approve committing before proceeding to 3.3 (complete; rewritten commit 4995999 is present)
 - [x] 3.3 — Registration and duplicate-email handling; finalize remaining schemas/errors before RED
 - [x] 3.3 RED — Define the registration contract and execute 22 PostgreSQL-backed cases (22 expected failures; all 67 existing tests pass; no setup errors)
 - [x] 3.3 — Review RED and approve GREEN before adding registration code or email-validator
 - [x] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections (all 22 cases pass; observed uniqueness lock wait and single persisted customer)
-- [x] 3.3 — Review GREEN and approve committing before proceeding to 3.4 (complete; user commit e957461 is present)
+- [x] 3.3 — Review GREEN and approve committing before proceeding to 3.4 (complete; rewritten commit 93789ed is present)
 - [x] 3.4 — Login and JWT issuance: normalized email lookup, raw password verification, generic credential errors and secure signing settings/claims
 - [x] 3.4 RED — Define/execute 30 cases: 30 expected failures, all 89 existing tests pass, one known warning and no setup errors
 - [x] 3.4 — Review RED and approve GREEN, including the application-lifespan pooling correction in ADR-012
 - [x] 3.4 — Add PyJWT and implement settings, issuance, repository lookup and login using existing security/database infrastructure
 - [x] 3.4 — Correct request-scoped engine creation; verify lazy application-level pool ownership, independent sessions and shutdown disposal
-- [x] 3.4 — Review GREEN and obtain commit approval before proceeding to 3.6 (approved; user commit d4d261a is present)
+- [x] 3.4 — Review GREEN and obtain commit approval before proceeding to 3.6 (approved; rewritten commit 7c42439 is present)
 - [x] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
 - [x] 3.6 RED — Define and execute 18 decoder cases and 17 PostgreSQL-backed identity cases (35 expected missing-function failures; all 119 existing cases pass; no setup errors)
 - [x] 3.6 — Review RED and approve GREEN before implementing the decoder, current-user dependency and primary-key repository lookup
-- [x] 3.6 — Review GREEN and obtain commit approval before proceeding to 3.7 (approved; user commit b70e3d1 is present)
+- [x] 3.6 — Review GREEN and obtain commit approval before proceeding to 3.7 (approved; rewritten commit bf94951 is present)
 - [x] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [x] 3.7 RED — Define and execute nine administrator-authorization cases (nine expected missing-require_admin failures; all 154 existing cases pass; no setup errors)
 - [x] 3.7 — Review RED and approve GREEN before implementing require_admin in the existing dependency module
-- [x] 3.7 — Review GREEN and obtain commit approval before proceeding to 3.8 (approved; user commit a4d3049 is present)
+- [x] 3.7 — Review GREEN and obtain commit approval before proceeding to 3.8 (approved; rewritten commit a9bb96d is present)
 - [x] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 - [x] 3.8 RED — Define and execute seven CLI unit and eleven PostgreSQL provisioning cases (18 expected missing-module/entrypoint failures; all 163 existing cases pass; no setup errors)
 - [x] 3.8 — Review RED/CLI contract and approve GREEN before adding app.create_admin and the fixed-admin service
 - [x] 3.8 — Verify hidden terminal input and safe failure without echo fallback during GREEN (Windows terminal, synthetic input, no database access)
-- [ ] 3.8 — Review GREEN and obtain approval before staging, committing, merging authentication or proceeding to Stage 4
+- [x] 3.8 — Review GREEN and approve Checkpoint 3.8 completion (approved; rewritten commit d2de6bf is present)
+- [x] Stage 3 close-out — Verify all 14 corrected attribution trailers, two preceding empty lines, preserved trees and seven RED/GREEN pairs
+- [x] Stage 3 close-out RED — Add unsupported signing-key response regression (one expected failure; all 181 earlier tests pass)
+- [ ] Stage 3 close-out — Review RED and approve the minimal GREEN InvalidKeyError mapping in the login API
+- [ ] Stage 3 close-out — Obtain separate approval for commits, push, merge and proceeding to Stage 4
 
-Current checkpoint: 3.8 GREEN is ready for review. The former separate 3.5 login
-scope was included in 3.4; later checkpoint identifiers remain unchanged.
-Checkpoint 3.7 GREEN is approved and committed by the user. RED recorded 18 expected
-failures with 163 existing passes. Approved GREEN adds app.create_admin and appends
-provision_admin without moving/refactoring existing code. All 18 unchanged focused
-cases pass in 3.02s; the complete suite reports 181 passes and the known warning in
-14.37s. Native rollback, duplicate preservation, engine disposal, credential
-redaction and login with a provisioned administrator pass. Real module probes
-verify help exit 0, sanitized argument-error exit 2 and refused native getpass
-fallback exit 1. A Windows terminal hides synthetic input and reports invalid-email
-exit 2 before database work. No development account is created. Approved tests,
-dependencies, models and migrations are unchanged; cleanup restores the original
-database state. Hosted CI is unverified. No staging, commits, merge or Stage 4 work
-are authorized by this verification.
+Checkpoint 3.8 is complete and approved. The former separate 3.5 login scope was
+included in 3.4; later checkpoint identifiers remain unchanged. Commit references
+above follow the corrected history. Attribution correction is approved and complete;
+all 14 commit trees, subjects/descriptions and seven RED/GREEN pairs were preserved.
+
+Current work: Stage 3 close-out, unsupported JWT signing-key regression RED, ready
+for review. A valid account with unsupported key material must receive the existing
+JSON 500 response, not a plaintext server error. The focused test fails as expected
+in 1.24s; the full suite reports one failure, 181 passes and the known warning in
+13.68s. The failure is text/plain versus application/json; status 500, no Bearer
+challenge, redaction and read-session cleanup already pass. Proposed GREEN only
+adds InvalidKeyError to the login API's existing server-error handling. No runtime,
+dependency, migration or approved test behavior has changed during RED. Cleanup
+restores the original database state; development is unchanged. Hosted CI for the
+final HEAD and complete AI-history coverage remain pending. Stage 4 has not begun.
 The database-timeout follow-up above remains open.
 
 Exit criteria:
