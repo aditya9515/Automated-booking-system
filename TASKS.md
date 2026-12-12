@@ -76,22 +76,26 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.3 — Review RED and approve GREEN before adding registration code or email-validator
 - [x] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections (all 22 cases pass; observed uniqueness lock wait and single persisted customer)
 - [x] 3.3 — Review GREEN and approve committing before proceeding to 3.4 (complete; user commit e957461 is present)
-- [ ] 3.4 — Login and JWT issuance: normalized email lookup, raw password verification, generic credential errors and secure signing settings/claims
+- [x] 3.4 — Login and JWT issuance: normalized email lookup, raw password verification, generic credential errors and secure signing settings/claims
 - [x] 3.4 RED — Define/execute 30 cases: 30 expected failures, all 89 existing tests pass, one known warning and no setup errors
-- [ ] 3.4 — Review RED and approve GREEN, including the proposed application-lifespan pooling correction in ADR-012
-- [ ] 3.4 — Add PyJWT and implement settings, issuance, repository lookup and login using existing security/database infrastructure
-- [ ] 3.4 — Correct request-scoped engine creation after approval; verify lazy application-level pool ownership, independent sessions and shutdown disposal
+- [x] 3.4 — Review RED and approve GREEN, including the application-lifespan pooling correction in ADR-012
+- [x] 3.4 — Add PyJWT and implement settings, issuance, repository lookup and login using existing security/database infrastructure
+- [x] 3.4 — Correct request-scoped engine creation; verify lazy application-level pool ownership, independent sessions and shutdown disposal
+- [ ] 3.4 — Review GREEN and obtain commit approval before proceeding to 3.6
 - [ ] 3.6 — JWT validation and current-user identification; verify authentication reads do not interfere with service-owned writes
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.4 RED is ready for review. As requested, login and JWT
+Current checkpoint: 3.4 GREEN is ready for review. As requested, login and JWT
 issuance are combined here; the former separate 3.5 login scope is included in
-3.4, while later checkpoint identifiers remain unchanged. The clean baseline is
-89 passes with the known warning. New tests record 30 expected failures: missing
-login/JWT settings/functions, the missing route, and the engine lifecycle defect.
-All 89 prior cases still pass. ADR-012 records the pooling correction as proposed;
-no architecture/runtime implementation or dependencies changed during RED.
+3.4, while later checkpoint identifiers remain unchanged. RED recorded 30 expected
+failures and 89 existing passes. Approved GREEN passes all 30 unchanged new cases;
+the complete suite reports 119 passes and the known warning in 9.49s. PyJWT 2.15.1
+is locked without upgrading earlier packages. ADR-012 is accepted and implemented.
+All 22 registration cases, including concurrent duplicate registration and rollback,
+remain passing. Additional local probes verify the dummy-hash work path, session
+cleanup, concurrent engine initialization and per-lifespan disposal. Test database
+cleanup restores its original state; development is unchanged.
 Protected endpoint authentication, role checks and administrator CLI remain later
 work. Hosted CI has not been verified for these changes.
 The database-timeout follow-up above remains open.

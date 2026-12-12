@@ -263,19 +263,18 @@ password), returning a plain dictionary of the three public fields. Its concrete
 DuplicateEmailError is independent of HTTP. The repository contract is
 create_user(session, *, email, password_hash, role), returning User without
 committing. API dependencies provide database resources explicitly and preserve
-configuration-independent import, health and OpenAPI. The request-scoped dependency
-creates the existing engine/session factory lazily and disposes the engine after
-the request. This keeps lifecycle handling explicit, at the cost of creating an
-engine per registration request.
+configuration-independent import, health and OpenAPI. Following approved ADR-012,
+the dependency reuses one lazily initialized engine/session factory per application
+lifespan. Services open independent sessions; shutdown disposes the engine.
 
 Checkpoint 3.3 GREEN implements these components with email-validator 2.4.0 locked.
 RegistrationError represents other persistence failures without exposing database
-exceptions to HTTP code. A concrete registration APIRoute hook allowlists validation
+exceptions to HTTP code. A concrete authentication APIRoute hook allowlists validation
 error fields for this router only; global exception handlers are unchanged. The
 response schema exposes only id, canonical email and customer role. Password values
 are excluded from request-model repr and validation input/context are not returned.
 
-### Login and Issuance Contract — Checkpoint 3.4 RED
+### Login and Issuance Contract — Checkpoint 3.4 GREEN
 
 POST /api/auth/login accepts email/password only. Use the registration email
 normalization/EmailStr behavior while keeping the password unchanged and free
@@ -284,32 +283,39 @@ Credential failures share 401 {"detail": "Invalid email or password."} with a
 Bearer challenge. Validation uses redacted 422 fields; invalid signing settings
 return 500 {"detail": "Unable to log in."} without a token or sensitive details.
 
-Proposed functions: get_user_by_email(session, *, email) in the existing repository;
+Implemented functions: get_user_by_email(session, *, email) in the existing repository;
 authenticate_user(session_factory, *, email, password) in the auth service,
 returning the verified integer ID after closing its independent read scope;
 create_access_token(user_id, *, signing_secret) in core/security.py. The service
 uses existing Argon2 verification and remains independent of JWT/HTTP details.
+It closes the read session before password verification and performs no commit.
+Missing accounts use a randomly generated dummy Argon2id hash, created once per
+process, so both missing-account and wrong-password paths perform verification.
+This reduces an avoidable timing difference without guaranteeing constant time.
 The API coordinates identity verification, signing configuration and issuance.
+Registration and login share email validation and scoped validation-error redaction;
+only registration applies the new-password creation policy.
 
 load_auth_settings() supplies an AuthSettings.jwt_signing_secret SecretStr from
 JWT_SIGNING_SECRET, independently of database settings. Reject missing/blank
 values and keys shorter than 32 UTF-8 bytes; use the exact supplied key. Require
 operator generation from at least 32 random bytes, for example secrets.token_hex(32)
 or secrets.token_urlsafe(32). Runtime validation cannot establish entropy. PyJWT
-will sign using fixed HS256 with only string sub and integer UTC exp=now+30 minutes.
+2.15.1 signs using fixed HS256 with only string sub and integer UTC exp=now+30 minutes.
 No protected-endpoint token validation is implemented in this checkpoint.
 
-### Proposed Engine Lifecycle Correction — Awaiting Review
+### Application Database Lifecycle — Approved ADR-012
 
-Checkpoint 3.3 currently creates/disposes an engine and session factory for each
-request, preventing application-level pool reuse. The new RED lifecycle test
-observes two engines for two requests where one shared lifespan resource is needed.
-Proposed correction: lazily and safely initialize one engine/session factory per
-application lifespan, share the factory rather than sessions, and dispose once
-at shutdown. Keep independent service-owned sessions/transactions and current
-pool defaults. Bootstrap and migration paths must remain configuration-independent
-where already required. This changes resource ownership and requires approval
-before GREEN; current application code remains unchanged. See ADR-012.
+Checkpoint 3.4 GREEN replaces the former per-request engine creation with one
+engine and native session factory owned by the FastAPI application lifespan.
+Application state holds these resources, lazily initialized on the first database
+dependency call. A small initialization lock prevents competing first requests
+from creating duplicate pools; it does not coordinate business transactions.
+Shutdown clears the stored resources and disposes the engine once. A subsequent
+lifespan starts fresh. Services retain independent sessions and transaction
+ownership; existing SQLAlchemy pool defaults remain unchanged. Import, health and
+OpenAPI do not load database/JWT settings or open database connections. Database-only
+migrations remain independent of JWT settings. See ADR-012.
 
 ## 8. Authentication Flow
 

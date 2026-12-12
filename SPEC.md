@@ -110,6 +110,7 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Passwords remain unchanged. Login verifies stored credentials without applying the new-password creation-length policy, including existing shorter/longer credentials.
 - Valid credentials return 200 with access_token and token_type (bearer) only. HS256 is fixed server-side; JWT claims are only sub (persistent user ID as a string) and exp (UTC expiration 30 minutes after issuance).
 - Incorrect passwords, nonexistent accounts and malformed stored hashes return the same 401 detail: Invalid email or password. Include WWW-Authenticate: Bearer.
+- Missing-account attempts verify against a process-local dummy Argon2id hash, avoiding an unnecessary fast path compared with incorrect passwords. This is not a constant-time guarantee.
 - Invalid input and client-supplied identity/role/expiration fields return redacted field-level 422 errors.
 - JWT_SIGNING_SECRET is required for issuance, held as a masked secret and never defaulted or exposed. Reject missing, blank or fewer than 32 UTF-8 bytes; operators must generate it from at least 32 cryptographically random bytes (256 bits). Length validation cannot prove randomness.
 - Invalid signing configuration fails closed with a generic 500 detail: Unable to log in. Registration, migrations, app import, health and OpenAPI do not require JWT configuration.

@@ -6,9 +6,10 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.4 RED, awaiting review on
-feat/authentication. Public customer registration is implemented and verified
-locally. Login, JWT issuance and administrator provisioning remain unimplemented.
+Currently in Stage 3 — Authentication, Checkpoint 3.4 GREEN, awaiting review on
+feat/authentication. Public customer registration, login and JWT issuance are
+implemented and verified locally. Protected token authentication, authorization
+and administrator provisioning remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -134,6 +135,13 @@ three different local passwords and update both URL passwords to match their
 corresponding variables. Use URL-safe passwords or percent-encode URL credentials.
 The `.env` file is ignored by Git; keep its values out of logs and shared output.
 
+Before using login, set `JWT_SIGNING_SECRET` in the ignored `.env` to a value
+generated from at least 32 cryptographically random bytes, for example with
+Python's `secrets.token_hex(32)` or `secrets.token_urlsafe(32)`. The example leaves
+this value blank intentionally. Runtime checks reject missing/blank keys and keys
+shorter than 32 UTF-8 bytes; they cannot prove randomness. Do not share or log the
+generated value. Registration, migrations, health and OpenAPI do not require it.
+
 From the repository root:
 
 ```powershell
@@ -172,7 +180,7 @@ cross-database rejection and persistence across container recreation. Container
 logs contained none of the configured passwords. SQLAlchemy engine/session and
 Alembic infrastructure are now available.
 
-Apply development migrations before using registration, then start the application
+Apply development migrations before using registration or login, then start the application
 from `backend/` after installing dependencies:
 
 ```powershell
@@ -270,8 +278,9 @@ uv run --locked python -m pytest tests/unit/test_passwords.py -v
 The helpers preserve passwords exactly. A separate validator checks
 the 15–128-character creation policy at registration/administrator boundaries;
 raw hashing and verification remain able to handle existing valid credentials.
-Registration now applies the validator at its request boundary; administrator
-provisioning, login and JWT remain later checkpoints. Hashing uses the
+Registration applies the validator at its request boundary; login verifies raw
+credentials without reapplying it. Administrator provisioning remains a later
+checkpoint. Hashing uses the
 library's supported Argon2id defaults and automatic random salts. Verification
 maps documented mismatch/invalid-hash failures to False without logging secrets.
 
@@ -287,9 +296,10 @@ The public contract is 201 with id/email/customer role, redacted 422
 validation errors, 409 for duplicate canonical email and a generic 500 for other
 persistence failures. The tests verify rollback, repository non-commit and an
 actual PostgreSQL uniqueness lock wait resulting in exactly one customer.
-Validation redaction is local to the registration router; other validation and
-global exception handlers retain their existing behavior. Database engines are
-request-scoped and disposed after use. Models and migrations are unchanged.
+Validation redaction is local to the authentication router (shared with login in
+Checkpoint 3.4); other validation and global exception handlers retain their existing
+behavior. Checkpoint 3.4 replaces the original request-scoped engines with approved
+application-lifespan ownership under ADR-012. Models and migrations are unchanged.
 Verification cleanup restored the test database to its original base revision
 with no registration data remaining; development was not migrated.
 Run the focused tests from backend/ with PostgreSQL:
@@ -298,22 +308,38 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_registration.py -v
 ```
 
-Checkpoint 3.4 combines login and JWT issuance. New RED tests specify normalized
+Checkpoint 3.4 combines login and JWT issuance. RED tests specify normalized
 email lookup, unchanged password verification without creation-length limits,
 generic 401 errors, redacted 422 errors and secure HS256 issuance with a 30-minute
-expiration. JWT_SIGNING_SECRET will be loaded explicitly as a masked setting;
-missing/blank/undersized values must fail closed. Operators must generate at least
-256 bits of randomness; length validation alone cannot prove entropy.
+expiration. RED recorded **30 expected failures, 89 passes and 1 known warning**,
+without collection/setup errors, including the original per-request engine defect.
 
-The focused run reports **30 expected failures**; the full suite reports
-**30 failed, 89 passed, 1 known warning**, without collection/setup errors.
-Login and JWT functions are absent, and the engine-lifecycle test observes the
-current two-engine behavior across two requests. ADR-012 proposes application-
-lifespan pooling with lazy initialization and shutdown cleanup. This correction
-is not implemented or approved merely by documenting it. Existing application
-code, tests, models, migrations and dependency files remain unchanged; PyJWT is
-not installed during RED. Protected token authentication and authorization remain
-later work. Hosted CI has not been verified for this checkpoint.
+Approved GREEN implements these contracts without changing tests. PyJWT **2.15.1**
+is locked with earlier package versions preserved. The focused run reports
+**30 passed, 1 known warning in 3.19s**; the complete PostgreSQL-backed suite reports
+**119 passed, 1 known warning in 9.49s**. All 22 registration cases remain passing,
+including coordinated duplicate registration and rollback. Lockfile/dependency
+checks pass. JWT claims contain only the verified user ID as string sub and UTC
+exp; issuance uses fixed HS256 and masked, explicitly loaded signing settings.
+Credentials, signing keys and tokens are excluded from errors and application logs.
+
+Missing accounts verify against a process-local random dummy Argon2id hash,
+avoiding an unnecessary fast path compared with wrong passwords; this does not
+guarantee constant time. A local PostgreSQL probe confirms both verification paths
+and connection cleanup. Approved ADR-012 now reuses one lazily initialized engine
+and session factory per application lifespan, with independent service-owned
+sessions and shutdown disposal. The lifecycle test and a concurrent-initialization
+probe pass, including fresh resources on a subsequent lifespan. Health/OpenAPI
+remain independent of database/JWT configuration. Test cleanup restores the original
+migration state; development is unchanged. Protected token authentication,
+authorization and administrator provisioning remain later work. Hosted CI has
+not been verified for Checkpoint 3.4; the database-timeout follow-up remains open.
+
+Run the focused tests from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/integration/test_login.py tests/unit/test_jwt_issuance.py tests/unit/test_database_lifecycle.py -v
+```
 
 ## Backend CI
 
@@ -341,7 +367,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 89-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 119-case suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -360,7 +386,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED tests, lifecycle review and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

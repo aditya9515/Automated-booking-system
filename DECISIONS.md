@@ -184,11 +184,12 @@ is unnecessary. Return public field values captured before session closure to
 avoid leaking ORM state or accessing expired attributes. A concrete duplicate
 application error keeps HTTP status handling in the API layer.
 
-Checkpoint 3.3 uses a registration-specific APIRoute hook for validation-error
-redaction, preserving global/default handling for other routes. Request-scoped
-database dependency cleanup avoids import/startup configuration or cached engines;
-cross-request pooling can be reconsidered if required. The generic registration
-failure and its duplicate subtype keep SQLAlchemy exceptions out of HTTP mapping.
+Checkpoint 3.3 introduced a registration-specific APIRoute hook for validation-error
+redaction. Checkpoint 3.4 shares that hook with login while preserving global/default
+handling for other routes. ADR-012 replaces the original request-scoped engines
+with application-lifespan pooling without changing service transaction ownership.
+The generic registration failure and its duplicate subtype keep SQLAlchemy
+exceptions out of HTTP mapping.
 
 ## ADR-008 — Local Infrastructure
 
@@ -258,9 +259,9 @@ No current requirement justifies their additional complexity.
 
 Revisit these decisions only when new requirements or measured bottlenecks justify them.
 
-## ADR-012 — Application Database Engine Lifetime (Proposed)
+## ADR-012 — Application Database Engine Lifetime
 
-Status: Proposed for Checkpoint 3.4 review; not implemented during RED.
+Status: Accepted by the user and implemented in Checkpoint 3.4 GREEN.
 
 Context:
 Checkpoint 3.3's request-scoped dependency constructs and disposes an engine on
@@ -272,7 +273,7 @@ Alternatives:
 - Process-global caching: risks stale configuration and unclear shutdown ownership.
 - Application-lifespan engine/factory ownership with operation-owned sessions.
 
-Proposed decision:
+Decision:
 Use the application lifespan to own a lazily, safely initialized engine and native
 session factory. Reuse them across requests and dispose the engine at shutdown.
 Do not share sessions or move service transaction boundaries into dependencies.
@@ -281,5 +282,9 @@ Preserve configuration-independent import, health/OpenAPI and database-only migr
 Reasoning and trade-offs:
 This enables the existing SQLAlchemy pool without new infrastructure or a custom
 connection manager. Lazy initialization and cleanup need explicit lifecycle wiring;
-request-scoped sessions remain independent. Pool sizing and database timeout
-policy are separate follow-ups. Approval is required before changing runtime code.
+operation-owned sessions remain independent. Pool sizing and database timeout
+policy are separate follow-ups. Application state holds the engine/factory; a
+small initialization lock protects first creation only. Shutdown disposes and
+clears the resources. The unchanged lifecycle test verifies reuse and disposal;
+an additional local probe confirms concurrent initialization and fresh resources
+across successive lifespans. No custom session or transaction wrapper is introduced.
