@@ -35,6 +35,15 @@ Verify functional correctness, business rules, authorization, database consisten
 | AUTH-01 | FR-01 | Successful registration |
 | AUTH-02 | FR-01 | Duplicate email rejected |
 | AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |
+| PWD-01 | FR-01, NFR-01 | Hashing returns a non-empty Argon2id encoding distinct from plaintext |
+| PWD-02 | NFR-01 | Two hashes of the same password differ and both verify successfully |
+| PWD-03 | FR-02, NFR-01 | Correct password succeeds; incorrect or differently cased password fails |
+| PWD-04 | NFR-01 | Leading/trailing spaces and tabs are preserved; NFC/NFD Unicode forms remain distinct |
+| PWD-05 | NFR-01, NFR-09 | Empty, unrecognized, truncated and invalid-parameter stored hashes return False without leaking details |
+| PWD-06 | NFR-01 | Hashing and successful/failed verification do not write passwords or hashes to logs/stdout/stderr |
+| PWD-07 | FR-01, FR-02, NFR-01 | Creation policy rejects short/long new inputs while raw hashing/verification can handle existing credentials outside those limits without truncation |
+| PWD-08 | FR-01, NFR-01 | Reject empty, 14-character and 129-character inputs; accept exactly 15/128 ASCII or Unicode characters |
+| PWD-09 | FR-01, NFR-01 | Policy validation preserves valid whitespace and composed/decomposed Unicode strings unchanged |
 | AUTH-04 | FR-02 | Valid login returns token |
 | AUTH-05 | FR-02 | Invalid credentials rejected |
 | AUTH-06 | NFR-02 | Customer cannot create, update, delete events or add seats |
@@ -185,6 +194,15 @@ with only empty Alembic bookkeeping, and development remains unchanged.
 The CI-style starting state is also verified locally: with head already applied
 and DATABASE_URL absent, all 41 cases pass and fixture cleanup preserves head
 with no user rows. The outer verification then restores the original base state.
+
+Checkpoint 3.2 RED adds 26 unit cases using only pytest and the standard library.
+Imports of the proposed security functions occur inside test bodies, allowing
+normal collection and execution of the existing suite. Focused execution requires
+no database environment and reports 26 expected missing-module failures. The full
+suite reports 26 expected failures, 41 passes and the existing warning, with no
+collection/setup errors. No argon2-cffi installation or application implementation
+is needed during RED. Tests use synthetic passwords, compare behavior rather
+than exact hashes/salts/timing, and separate creation policy from raw verification.
 
 ## 7. Completion Criteria
 
