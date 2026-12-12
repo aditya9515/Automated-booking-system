@@ -6,8 +6,9 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.1 GREEN, awaiting review on
-feat/authentication. The User model and users-only migration are verified locally.
+Currently in Stage 3 — Authentication, Checkpoint 3.2 RED, awaiting review on
+feat/authentication. Checkpoint 3.1 GREEN was approved and committed by the user;
+the User model and users-only migration remain verified locally.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -251,6 +252,22 @@ The CI-style local run, starting at head without DATABASE_URL, also passed all
 41 cases with the existing warning and preserved head without test rows. Outer
 cleanup then restored base. This is local evidence, not a hosted Actions result.
 
+Checkpoint 3.2 RED: the focused unit run reports **26 expected failures**; the
+complete suite reports **26 failed, 41 passed, 1 existing warning**, without
+collection/setup errors. Every new failure is the missing app.core.security
+module, not an absent third-party dependency. No application implementation,
+dependency installation or changes to existing tests were made. Hosted CI has
+not been verified for this checkpoint. Run the focused tests from backend/
+without Docker or a database environment:
+
+```powershell
+uv run --locked python -m pytest tests/unit/test_passwords.py -v
+```
+
+The planned helpers preserve passwords exactly. A separate validator applies
+the 15–128-character creation policy at registration/administrator boundaries;
+raw hashing and verification remain able to handle existing valid credentials.
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -296,7 +313,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED tests, and local verification.
 
 ### Usage Approach
 

@@ -38,7 +38,8 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Validate email using Pydantic EmailStr with email-validator.
 - Public registration creates customer accounts only.
 - Passwords must never be stored in plaintext.
-- Passwords contain 15–128 characters and are never trimmed, normalized or truncated.
+- New-password inputs contain 15–128 Unicode characters and are never trimmed, normalized or truncated.
+- Apply this creation policy at registration and administrator-provisioning boundaries; hashing and verification remain separate and can verify existing valid stored credentials outside those length limits.
 - Protected operations require valid authentication.
 - Passwords are hashed using Argon2id through argon2-cffi.
 - JWTs use PyJWT and HS256, expire after 30 minutes, and use an environment-supplied signing secret generated with at least 256 bits of randomness.

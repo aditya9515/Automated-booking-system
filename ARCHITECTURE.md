@@ -268,8 +268,8 @@ The frontend never supplies a trusted user ID.
 
 Registration always creates a customer. Pydantic EmailStr with email-validator
 validates email; normalization trims surrounding whitespace and converts it to
-lowercase. Passwords contain 15–128 characters, are preserved exactly and are
-hashed with Argon2id through argon2-cffi. Login verifies the stored hash before
+lowercase. New-password inputs contain 15–128 Unicode characters, are preserved
+exactly and are hashed with Argon2id through argon2-cffi. Login verifies the stored hash before
 issuing a PyJWT HS256 token with a 30-minute expiration. The signing secret is
 environment-supplied and generated with at least 256 bits of randomness.
 
@@ -280,6 +280,18 @@ Permissions use the current database role rather than client-supplied roles.
 Administrators are provisioned through a controlled local CLI command. Frontend
 token storage remains a Stage 7 decision. Authentication settings must not make
 database-only migration commands or bootstrap endpoints require JWT secrets.
+
+Checkpoint 3.2 defines three framework-independent functions in core/security.py:
+`hash_password(password: str) -> str`,
+`verify_password(password: str, password_hash: str) -> bool` and
+`validate_password_input(password: str) -> str`. The input validator returns the
+original string or raises a generic ValueError for invalid length. Character
+counts use Python string length, not UTF-8 byte length. Credential-creation
+boundaries call the validator; hashing and verification do not apply that policy.
+Verification returns False for mismatches or malformed stored hashes without
+logging passwords, hashes or internal exceptions. Argon2's supported high-level
+API supplies its security parameters and random salts. These functions remain
+unimplemented during RED; no database or HTTP dependencies are required.
 
 ## 9. Booking Transaction
 

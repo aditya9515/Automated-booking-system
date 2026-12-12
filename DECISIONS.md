@@ -100,12 +100,21 @@ This keeps credential verification and token handling outside business services.
 Approved Stage 3 details: normalize email with trim/lowercase and validate it
 using Pydantic EmailStr with email-validator. Store canonical emails and use
 database checks plus uniqueness to reject noncanonical or duplicate writes.
-Passwords contain 15–128 characters and are preserved exactly. PyJWT signs HS256
+New-password inputs contain 15–128 Unicode characters and are preserved exactly. PyJWT signs HS256
 access tokens with a 30-minute lifetime using an environment-supplied secret
 generated with at least 256 bits of randomness. Administrators are created using
 a controlled local CLI. These libraries avoid custom hashing, JWT or email parsers;
 compatible versions will be locked when their implementation checkpoints begin.
 Frontend storage and CLI usage details remain feature-level decisions.
+
+Password creation policy is a separate validation function, applied at registration
+and administrator-provisioning boundaries. Hashing and verification preserve raw
+strings without reapplying creation-length restrictions, so existing credentials
+remain verifiable. Python string length defines the character count. This avoids
+coupling cryptographic operations to HTTP schemas or rejecting valid existing
+credentials when input policy changes. Use PasswordHasher's supported defaults
+and automatic salts; expected mismatch/invalid-hash failures become False rather
+than exposing library exceptions. Checkpoint 3.2 adds only RED tests at this stage.
 
 ## ADR-006 — Concurrency Control
 
