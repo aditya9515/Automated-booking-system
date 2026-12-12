@@ -384,9 +384,9 @@ Tests use a separate test-only protected route, not a new application endpoint.
 Checkpoint 3.6 GREEN satisfies the unchanged approved tests. Permission enforcement
 and administrator provisioning remain separate checkpoints.
 
-### Administrator Authorization Contract — Checkpoint 3.7 RED
+### Administrator Authorization Contract — Checkpoint 3.7 GREEN
 
-The proposed require_admin(identity=Depends(get_current_user)) dependency belongs
+The require_admin(identity=Depends(get_current_user)) dependency is implemented
 in the existing dependencies.py. It checks the verified identity's current database
 role, returns the same ID/role for admin, or raises 403 with
 {"detail": "Administrator access required."} for a customer. A 403 carries no
@@ -399,7 +399,8 @@ and closes its read session before authorization and the protected handler run.
 Each request therefore uses the current committed database role, including after
 demotion or promotion with an unchanged token. No permission framework or role
 hierarchy is introduced. Tests exercise a separate local admin route and native
-dependency overrides; application endpoints remain unchanged during RED.
+dependency overrides; application endpoints remain unchanged. GREEN appends only
+the role-check dependency, preserving all existing authentication and database code.
 Event-management routes will apply this dependency in Stage 4. The controlled
 administrator CLI remains Checkpoint 3.8.
 
