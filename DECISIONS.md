@@ -114,7 +114,10 @@ remain verifiable. Python string length defines the character count. This avoids
 coupling cryptographic operations to HTTP schemas or rejecting valid existing
 credentials when input policy changes. Use PasswordHasher's supported defaults
 and automatic salts; expected mismatch/invalid-hash failures become False rather
-than exposing library exceptions. Checkpoint 3.2 adds only RED tests at this stage.
+than exposing library exceptions. Checkpoint 3.2 GREEN uses argon2-cffi 25.1.0,
+resolved and locked through uv with its required native dependencies. Existing
+locked versions were preserved. No custom cryptographic parameters or additional
+architectural layers were introduced.
 
 ## ADR-006 — Concurrency Control
 

@@ -195,14 +195,15 @@ The CI-style starting state is also verified locally: with head already applied
 and DATABASE_URL absent, all 41 cases pass and fixture cleanup preserves head
 with no user rows. The outer verification then restores the original base state.
 
-Checkpoint 3.2 RED adds 26 unit cases using only pytest and the standard library.
-Imports of the proposed security functions occur inside test bodies, allowing
-normal collection and execution of the existing suite. Focused execution requires
-no database environment and reports 26 expected missing-module failures. The full
-suite reports 26 expected failures, 41 passes and the existing warning, with no
-collection/setup errors. No argon2-cffi installation or application implementation
-is needed during RED. Tests use synthetic passwords, compare behavior rather
-than exact hashes/salts/timing, and separate creation policy from raw verification.
+Checkpoint 3.2 RED introduced 26 unit cases using only pytest and the standard
+library, with function imports inside test bodies. Focused execution recorded 26
+expected missing-module failures; the full suite retained 41 passes and the known
+warning, without collection/setup errors. GREEN adds argon2-cffi 25.1.0 and the
+three security helpers without modifying tests. Focused execution reports 26
+passes in 2.12s; the complete suite reports 67 passes and the existing warning in
+5.07s. Lockfile and dependency checks pass. Tests use synthetic passwords, compare
+behavior rather than exact hashes/salts/timing, verify redaction and preserve the
+separation between creation policy and raw verification.
 
 ## 7. Completion Criteria
 

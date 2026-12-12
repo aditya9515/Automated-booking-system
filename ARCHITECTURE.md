@@ -291,7 +291,10 @@ boundaries call the validator; hashing and verification do not apply that policy
 Verification returns False for mismatches or malformed stored hashes without
 logging passwords, hashes or internal exceptions. Argon2's supported high-level
 API supplies its security parameters and random salts. These functions remain
-unimplemented during RED; no database or HTTP dependencies are required.
+separate during GREEN: hash/verify delegate to a shared library PasswordHasher,
+and input validation checks only length. Argon2-cffi 25.1.0 is locked; native
+InvalidHashError and VerificationError (including password mismatch) become
+False. The module has no database or HTTP dependencies and emits no logs.
 
 ## 9. Booking Transaction
 

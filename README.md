@@ -6,7 +6,7 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.2 RED, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.2 GREEN, awaiting review on
 feat/authentication. Checkpoint 3.1 GREEN was approved and committed by the user;
 the User model and users-only migration remain verified locally.
 Foundation CI passed and the foundation was merged into main, as confirmed by
@@ -246,27 +246,32 @@ errors. After approved GREEN implementation, the unchanged user tests report
 **19 passed in 2.61s**; the complete suite reports **41 passed, 1 warning in 3.24s**.
 The warning is the existing Starlette/HTTPX deprecation. Explicit Alembic
 upgrade/downgrade/re-upgrade, check and metadata comparison passed against the
-isolated PostgreSQL test database. No dependencies were added. Password hashing,
-registration, login, JWT and administrator provisioning remain unimplemented.
+isolated PostgreSQL test database. That checkpoint added no dependencies or
+password/authentication functionality.
 The CI-style local run, starting at head without DATABASE_URL, also passed all
 41 cases with the existing warning and preserved head without test rows. Outer
 cleanup then restored base. This is local evidence, not a hosted Actions result.
 
-Checkpoint 3.2 RED: the focused unit run reports **26 expected failures**; the
-complete suite reports **26 failed, 41 passed, 1 existing warning**, without
-collection/setup errors. Every new failure is the missing app.core.security
-module, not an absent third-party dependency. No application implementation,
-dependency installation or changes to existing tests were made. Hosted CI has
-not been verified for this checkpoint. Run the focused tests from backend/
-without Docker or a database environment:
+Checkpoint 3.2 RED established **26 expected missing-module failures** while all
+41 earlier cases passed. GREEN implements the three security functions and locks
+**argon2-cffi 25.1.0** with its native dependencies, preserving earlier package
+versions. The unchanged focused tests report **26 passed in 2.12s**; the full
+PostgreSQL-backed suite reports **67 passed, 1 existing warning in 5.07s**.
+Lockfile and dependency consistency checks pass. Hosted CI has not been verified
+for this checkpoint. Run the focused tests from backend/ without Docker or a
+database environment:
 
 ```powershell
 uv run --locked python -m pytest tests/unit/test_passwords.py -v
 ```
 
-The planned helpers preserve passwords exactly. A separate validator applies
+The helpers preserve passwords exactly. A separate validator checks
 the 15–128-character creation policy at registration/administrator boundaries;
 raw hashing and verification remain able to handle existing valid credentials.
+The caller boundaries will be implemented in their own checkpoints; registration,
+login, JWT and administrator provisioning remain unimplemented. Hashing uses the
+library's supported Argon2id defaults and automatic random salts. Verification
+maps documented mismatch/invalid-hash failures to False without logging secrets.
 
 ## Backend CI
 
@@ -313,7 +318,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED tests, and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, and local verification.
 
 ### Usage Approach
 

@@ -67,9 +67,10 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.1 RED — Write and execute PostgreSQL schema/model/migration tests (19 expected failures; 22 existing tests pass; no setup errors)
 - [x] 3.1 — Review RED, approve GREEN, implement the user model/migration and verify regressions (19 user cases and all 41 regression cases pass)
 - [x] 3.1 — Review GREEN and approve committing before proceeding to 3.2 (approved; user commit 1292a5a is present)
-- [ ] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases
+- [x] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases (all 26 password cases pass; complete suite: 67 passes, one known warning)
 - [x] 3.2 RED — Define and execute 26 focused password cases (26 expected missing-security-module failures; all 41 existing tests pass)
-- [ ] 3.2 — Review RED and approve GREEN before implementing functions or adding argon2-cffi
+- [x] 3.2 — Review RED and approve GREEN before implementing functions or adding argon2-cffi
+- [ ] 3.2 — Review GREEN and approve committing before proceeding to 3.3
 - [ ] 3.3 — Registration and duplicate-email handling; finalize remaining schemas/errors before RED
 - [ ] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections
 - [ ] 3.4 — JWT configuration and issuance with required subject/expiration claims, preserving database-only configuration and public bootstrap behavior
@@ -78,14 +79,14 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.2 RED is ready for review. The clean baseline was verified
-as 41 passing cases with one known Starlette/HTTPX warning. New password tests
-produce 26 expected ModuleNotFoundError failures for app.core.security; the full
-suite retains all 41 passes and the same warning, with no setup errors.
-The creation-policy validator is separate from hashing/verification and will be
-called at registration/administrator boundaries. Existing credentials outside
-creation limits remain verifiable. No application code, existing tests or
-dependencies changed. Hosted CI has not been verified for these changes.
+Current checkpoint: 3.2 GREEN is verified and awaiting review. RED established
+26 expected missing-module failures with 41 passing existing cases. The unchanged
+password tests now all pass; the complete suite reports 67 passes and the existing
+Starlette/HTTPX warning. Argon2-cffi 25.1.0 and its native dependencies are locked;
+lockfile/dependency checks pass and all earlier package versions are preserved.
+Creation-policy validation remains separate from hashing/verification, preserving
+existing credentials outside creation limits. Database models, migrations and
+existing tests are unchanged. Hosted CI has not been verified for these changes.
 The database-timeout follow-up above remains open.
 
 Exit criteria:
