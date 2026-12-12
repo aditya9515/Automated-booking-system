@@ -70,8 +70,10 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases (all 26 password cases pass; complete suite: 67 passes, one known warning)
 - [x] 3.2 RED — Define and execute 26 focused password cases (26 expected missing-security-module failures; all 41 existing tests pass)
 - [x] 3.2 — Review RED and approve GREEN before implementing functions or adding argon2-cffi
-- [ ] 3.2 — Review GREEN and approve committing before proceeding to 3.3
+- [x] 3.2 — Review GREEN and approve committing before proceeding to 3.3 (complete; user commit 358632e is present)
 - [ ] 3.3 — Registration and duplicate-email handling; finalize remaining schemas/errors before RED
+- [x] 3.3 RED — Define the registration contract and execute 22 PostgreSQL-backed cases (22 expected failures; all 67 existing tests pass; no setup errors)
+- [ ] 3.3 — Review RED and approve GREEN before adding registration code or email-validator
 - [ ] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections
 - [ ] 3.4 — JWT configuration and issuance with required subject/expiration claims, preserving database-only configuration and public bootstrap behavior
 - [ ] 3.5 — Login with generic invalid-credential responses
@@ -79,14 +81,16 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.2 GREEN is verified and awaiting review. RED established
-26 expected missing-module failures with 41 passing existing cases. The unchanged
-password tests now all pass; the complete suite reports 67 passes and the existing
-Starlette/HTTPX warning. Argon2-cffi 25.1.0 and its native dependencies are locked;
-lockfile/dependency checks pass and all earlier package versions are preserved.
-Creation-policy validation remains separate from hashing/verification, preserving
-existing credentials outside creation limits. Database models, migrations and
-existing tests are unchanged. Hosted CI has not been verified for these changes.
+Current checkpoint: 3.3 RED is ready for review. The clean baseline reports
+67 passes and the known Starlette/HTTPX warning. New registration cases fail
+because the route, repository and service are absent: 22 expected failures,
+67 passes and the same warning, without collection/setup errors. Shared migration
+setup was moved into the integration conftest and explicitly enabled for user and
+registration modules; existing test bodies/assertions are unchanged. New tests
+cover public/customer-only registration, validation/redaction, duplicate handling,
+repository transaction ownership, rollback and an observed PostgreSQL lock wait
+required by the future concurrency test. Application code and dependencies remain
+unchanged. Hosted CI has not been verified for this checkpoint.
 The database-timeout follow-up above remains open.
 
 Exit criteria:

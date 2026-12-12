@@ -177,6 +177,13 @@ so its exception path performs rollback. Plain session scopes manage resources
 without committing. PostgreSQL integration tests verify visibility and atomicity
 through independent connections; no custom transaction wrapper is required.
 
+Registration follows the same ownership rule: hash before the write scope,
+insert once, and let database uniqueness resolve duplicate races. Translate only
+the named email uniqueness violation after rollback; a separate pre-insert lookup
+is unnecessary. Return public field values captured before session closure to
+avoid leaking ORM state or accessing expired attributes. A concrete duplicate
+application error keeps HTTP status handling in the API layer.
+
 ## ADR-008 — Local Infrastructure
 
 Alternatives:

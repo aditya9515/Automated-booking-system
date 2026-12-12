@@ -243,6 +243,30 @@ Ordinary event updates exclude direct replacement of `seats_available`.
 
 Complete each endpoint's remaining contract before its RED tests.
 
+### Registration Contract — Checkpoint 3.3
+
+POST /api/auth/register is public and accepts only email/password JSON fields.
+Successful registration returns 201 with exactly id, email and role (customer).
+Validation errors return 422 with detail entries containing loc, msg and type,
+excluding raw input and exception context. Duplicate canonical email returns
+409 with {"detail": "An account with this email already exists."}. Unexpected
+persistence failures return 500 with {"detail": "Unable to register user."}.
+
+The request schema uses EmailStr, trim/lowercase email normalization and the
+existing password-input validator. The service hashes the unchanged password
+before opening its short native write scope; the repository adds and flushes the
+customer without committing. Only uq_users_email violations become DuplicateEmailError,
+after rollback. Other persistence errors remain failures rather than conflicts.
+
+The proposed service contract is register_user(session_factory, *, email,
+password), returning a plain dictionary of the three public fields. Its concrete
+DuplicateEmailError is independent of HTTP. The repository contract is
+create_user(session, *, email, password_hash, role), returning User without
+committing. API dependencies provide database resources explicitly and preserve
+configuration-independent import, health and OpenAPI. These components remain
+unimplemented during RED. Email-validator is already approved but not installed
+until GREEN; no dependency is needed to execute the missing-route RED tests.
+
 ## 8. Authentication Flow
 
 ```mermaid

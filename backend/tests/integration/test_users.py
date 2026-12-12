@@ -1,43 +1,18 @@
-from argparse import Namespace
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from uuid import uuid4
 
 import pytest
 from alembic import command
 from alembic.autogenerate import compare_metadata
-from alembic.config import Config
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import BigInteger, MetaData, Table, func, inspect, select, text
 from sqlalchemy.exc import IntegrityError
 
-from app.core.database import create_database_engine, create_session_factory
+from app.core.database import create_session_factory
 
 
-@pytest.fixture(scope="module", autouse=True)
-def user_migrations(test_database_url):
-    config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
-    config.cmd_opts = Namespace(x=["database=test"])
-    engine = create_database_engine(test_database_url)
-
-    try:
-        with engine.connect() as connection:
-            identity = connection.execute(
-                text("SELECT current_database(), current_user")
-            ).one()
-            assert tuple(identity) == ("booking_test", "booking_test_user")
-            starting_revision = (
-                MigrationContext.configure(connection).get_current_revision() or "base"
-            )
-
-        try:
-            command.upgrade(config, "head")
-            yield config
-        finally:
-            command.downgrade(config, starting_revision)
-    finally:
-        engine.dispose()
+pytestmark = pytest.mark.usefixtures("user_migrations")
 
 
 @pytest.fixture
