@@ -30,6 +30,8 @@ Verify functional correctness, business rules, authorization, database consisten
 | MIG-01 | Stage 2, NFR-09 | Alembic CLI connects to explicit development/test targets and rejects a missing target, missing test URL or development credentials selected as test |
 | MIG-02 | Stage 2, NFR-11 | Empty-history current, upgrade, downgrade, check, heads/history and offline SQL commands succeed without speculative revisions |
 | MIG-03 | Stage 2, NFR-09 | Declarative metadata remains empty; only Alembic bookkeeping is introduced and command output contains no credentials |
+| CI-01 | Stage 2, NFR-11 | Workflow uses Python 3.12, locked uv dependencies, isolated PostgreSQL and test-target migration checks before the full backend suite |
+| CI-02 | Stage 2, NFR-09 | Generated CI credentials are masked, configuration contains no real credentials and cleanup targets only the run's Compose project |
 | AUTH-01 | FR-01 | Successful registration |
 | AUTH-02 | FR-01 | Duplicate email rejected |
 | AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |
@@ -150,6 +152,14 @@ REFACTOR:
 - Independent connections for concurrency tests.
 - No dependency on production credentials.
 - No SQLite substitution for PostgreSQL-specific behavior.
+
+Backend CI reuses Compose initialization with generated credentials and a unique
+project per run. Local checks validate workflow YAML, Bash syntax and credential
+generation, plus locked installation, migrations and the full suite against local
+PostgreSQL. These checks do not establish a successful GitHub Actions run;
+hosted execution and its log masking/cleanup must be verified after an approved push.
+Current local results and remaining foundation items are recorded in README.md
+and TASKS.md.
 
 ## 7. Completion Criteria
 

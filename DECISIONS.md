@@ -196,6 +196,13 @@ and coordinated overlap. Assertions inspect persisted bookings and seat counts.
 Each meaningful behavior follows separate RED and GREEN review checkpoints.
 Commits require user approval; refactoring is performed only when justified.
 
+Backend CI uses one Python 3.12 GitHub Actions job with pinned uv, locked
+dependencies and the existing Compose initialization. Reusing the local
+PostgreSQL setup avoids a second provisioning path. A unique project and generated,
+masked credentials isolate each run; test-target migration checks precede the
+full suite. A version matrix or separate CI database setup would add maintenance
+without a current requirement. Hosted execution still needs verification.
+
 ## ADR-010 — Frontend
 
 Decision:

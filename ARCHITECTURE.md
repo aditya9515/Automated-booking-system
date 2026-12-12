@@ -377,6 +377,12 @@ supplied to Alembic. Future feature models must inherit it and be registered in
 `app.models` before autogeneration. No revision files, business tables or
 application-startup schema creation are introduced at this checkpoint.
 
+Checkpoint 7 uses one GitHub Actions backend job with Python 3.12, uv and the
+existing lockfile. CI reuses Compose initialization with a unique project and
+disposable, masked credentials. Only the isolated test database is migrated and
+tested. Migration checks precede the complete backend suite, and cleanup removes
+the CI project's containers and volume. No deployment pipeline is introduced.
+
 Production deployment is optional.
 
 ## 13. Open Architectural Questions

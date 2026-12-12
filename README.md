@@ -36,6 +36,10 @@ Checkpoint 6 migration infrastructure is verified against development and test
 PostgreSQL. Shared declarative metadata and revision history are empty; only
 Alembic's empty version table was introduced. Business tables remain unimplemented.
 
+Checkpoint 7 adds a backend GitHub Actions workflow and reproducible setup
+instructions. Local verification passes; the hosted workflow has not run.
+Database timeout handling remains an open foundation task in TASKS.md.
+
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
@@ -71,7 +75,7 @@ Other feature-specific decisions remain tracked in TASKS.md.
 | Migrations | Alembic |
 | Authentication | JWT, Argon2 |
 | Testing | Pytest, HTTPX, Vitest |
-| Infrastructure | Docker Compose |
+| Infrastructure | Docker Compose, GitHub Actions |
 
 ## Architecture
 
@@ -96,15 +100,39 @@ PostgreSQL transactions and conditional updates are planned to protect booking c
 
 ## Local Setup
 
-Start Docker Desktop with its Linux engine. From the repository root, create
-`.env` from `.env.example` only if a local `.env` does not already exist. Choose
+Prerequisites: Git, uv (verified with 0.13.5), Python 3.12 and Docker Desktop
+with its Linux engine running. uv can install Python using the command below.
+Node.js is needed later for the frontend, which is not initialized yet.
+
+From the repository root, install the locked backend environment:
+
+```powershell
+uv python install 3.12
+Set-Location backend
+uv sync --locked --python 3.12
+uv lock --check
+uv pip check
+Set-Location ..
+```
+
+Create `.env` only if it does not already exist:
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+```
+
+Edit the placeholders in `.env` before starting PostgreSQL. Choose
 three different local passwords and update both URL passwords to match their
 corresponding variables. Use URL-safe passwords or percent-encode URL credentials.
 The `.env` file is ignored by Git; keep its values out of logs and shared output.
 
+From the repository root:
+
 ```powershell
 docker compose config --quiet
-docker compose up -d --wait db
+docker compose up -d --wait --wait-timeout 60 db
 docker compose ps
 ```
 
@@ -138,13 +166,17 @@ cross-database rejection and persistence across container recreation. Container
 logs contained none of the configured passwords. SQLAlchemy engine/session and
 Alembic infrastructure are now available.
 
-Planned prerequisites:
+Start the application from `backend/` after installing dependencies:
 
-- Python
-- uv
-- Node.js
-- Docker
-- Git
+```powershell
+Set-Location backend
+uv run --locked --env-file ../.env uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Check [health](http://127.0.0.1:8000/health) and
+[OpenAPI](http://127.0.0.1:8000/openapi.json). Stop the server with Ctrl+C.
+The HTTP bootstrap does not connect to PostgreSQL; database connectivity is
+verified separately through integration tests and migration commands.
 
 ## Database Migrations
 
@@ -191,11 +223,48 @@ application/configuration checks without Docker:
 uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
 ```
 
-Checkpoint 6 regression result: all 22 tests passed, with the existing
-Starlette/HTTPX deprecation warning. Existing coverage includes commit visibility,
+Checkpoint 7 local regression result: **22 passed, 1 warning in 1.42s**, using
+a fresh Python 3.12.15 environment installed from `uv.lock` and the isolated
+PostgreSQL test database. The warning is the existing Starlette/HTTPX deprecation.
+Existing coverage includes commit visibility,
 absence of dirty reads, no implicit commit from plain session exit, and atomic
 rollback after application/database errors. Migration infrastructure was verified
 separately through Alembic CLI commands; no artificial RED failures were introduced.
+
+## Backend CI
+
+[The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
+One Ubuntu 24.04 job uses Python 3.12 and uv 0.13.5, installs with
+`uv sync --locked`, checks the lockfile and installed dependencies, and reuses
+`compose.yaml` and its initialization script. Actions are pinned to commit SHAs;
+repository permissions are read-only and checkout credentials are not persisted.
+
+Each job generates distinct disposable passwords, registers them and the test
+URL for GitHub log masking, and passes them through the runner environment.
+No stored repository database secrets are required. A unique Compose project
+isolates each run. The existing initialization still creates both databases,
+but CI migrates and tests only `booking_test` as `booking_test_user`.
+
+The job runs test-target `upgrade head`, `check` and `current`, followed by the
+complete backend suite. Cleanup removes only that CI project's containers and
+volume, including after a failed verification. Do not use volume-deleting cleanup
+against the local development project unless its data may be discarded.
+
+## Foundation Verification
+
+| Acceptance criterion | Evidence and status |
+|---|---|
+| Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
+| Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
+| Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
+| Engine, independent sessions and transaction boundaries | All 22 backend tests passed against PostgreSQL, including cleanup, visibility and rollback cases |
+| Migrations execute | Test-target upgrade/check/current passed locally; metadata and revision history remain empty; both targets were verified in Checkpoint 6 |
+| CI configuration | YAML, Bash syntax and credential generation checked locally; GitHub-hosted execution is pending an approved push |
+| Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
+
+The local foundation exit criteria (application startup, migration execution and
+runnable tests) are verified. Hosted CI validation and the existing timeout task
+remain open. The workflow's job timeout bounds CI execution only.
 
 ## Screenshots
 
@@ -206,7 +275,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests and Alembic setup and verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI and local verification.
 
 ### Usage Approach
 

@@ -1,0 +1,84 @@
+name: Backend tests
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    env:
+      COMPOSE_PROJECT_NAME: incubyte-ci-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.5"
+          python-version: "3.12"
+          enable-cache: false
+
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked --python 3.12
+          uv lock --check
+          uv pip check
+
+      - name: Generate ephemeral database credentials
+        run: |
+          uv run --locked python - <<'PY'
+          import os
+          import secrets
+
+          values = {
+              name: secrets.token_hex(24)
+              for name in (
+                  "POSTGRES_PASSWORD",
+                  "BOOKING_DB_PASSWORD",
+                  "BOOKING_TEST_DB_PASSWORD",
+              )
+          }
+          values["TEST_DATABASE_URL"] = (
+              "postgresql+psycopg://booking_test_user:"
+              f"{values['BOOKING_TEST_DB_PASSWORD']}@127.0.0.1:5432/booking_test"
+          )
+          for value in values.values():
+              print(f"::add-mask::{value}", flush=True)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              for name, value in values.items():
+                  output.write(f"{name}={value}\n")
+          PY
+
+      - name: Start isolated PostgreSQL
+        id: database
+        working-directory: .
+        run: |
+          docker compose config --quiet
+          docker compose up -d --wait --wait-timeout 60 db
+
+      - name: Verify test database migrations
+        run: |
+          uv run --locked alembic -x database=test upgrade head
+          uv run --locked alembic -x database=test check
+          uv run --locked alembic -x database=test current
+
+      - name: Run complete backend test suite
+        run: uv run --locked python -m pytest -v
+
+      - name: Clean up ephemeral PostgreSQL
+        if: ${{ always() && steps.database.outcome != 'skipped' }}
+        working-directory: .
+        run: docker compose down --volumes
