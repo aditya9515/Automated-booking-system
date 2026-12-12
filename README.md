@@ -6,7 +6,7 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.7 GREEN, awaiting review on
+Currently in Stage 3 — Authentication, Checkpoint 3.8 RED, awaiting review on
 feat/authentication. Public customer registration, login, JWT issuance and reusable
 current-user/administrator dependencies are implemented and verified locally.
 Administrator provisioning and production protected routes remain unimplemented.
@@ -405,6 +405,42 @@ Run the focused tests from backend/ with PostgreSQL:
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_admin_authorization.py -v
 ```
 
+Checkpoint 3.8 defines local administrator provisioning. The proposed command below
+is **not implemented yet**. From backend/, it will use the ignored root .env's
+DATABASE_URL against an already migrated database, with no JWT secret required:
+
+```powershell
+uv run --locked --env-file ../.env python -m app.create_admin --email admin@example.com
+```
+
+Only a trusted local operator with the intended database credentials should run it.
+The password will be requested once through hidden getpass input, never a command
+argument. Unavailable hidden input must stop the command rather than fall back to
+echo. Shared registration validation preserves email/password rules; a dedicated
+fixed-admin service owns one transaction and rejects duplicate accounts without
+changing or promoting them. Public registration stays customer-only; no HTTP
+provisioning endpoint is planned. Native CLI exits are 0 for creation/help, 2 for
+invalid arguments/input, and 1 for duplicate accounts or operational/input failures.
+The CLI will print only safe messages and dispose its engine after use.
+
+RED adds seven CLI unit and eleven PostgreSQL integration cases, including hashing,
+canonical storage, input rejection, duplicate preservation, rollback, safe errors
+and subsequent login. Focused execution reports **18 expected failures, 1 known
+warning in 1.60s**; the complete suite reports **18 failed, 163 passed, 1 known
+warning in 11.36s**. Seventeen failures are missing-module imports and one is the
+absent Python module --help entrypoint. There are no collection/setup errors.
+Existing application code, tests, dependencies, models and migrations are unchanged.
+Test cleanup restores the original database state; development is unchanged.
+Provisioning and its new behavioral assertions await GREEN. Hidden-input tests mock
+getpass; real terminal behavior is not verified yet. Hosted CI remains unverified,
+and database timeout handling remains open in TASKS.md.
+
+Run the focused RED tests from backend/ with PostgreSQL:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/unit/test_create_admin_cli.py tests/integration/test_admin_provisioning.py -v
+```
+
 ## Backend CI
 
 [The workflow](.github/workflows/backend.yml) runs on pushes and pull requests.
@@ -450,7 +486,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, approved lifecycle correction and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, login/JWT RED/GREEN implementation, JWT validation/current-user RED/GREEN implementation, administrator authorization RED/GREEN implementation, administrator provisioning RED tests, approved lifecycle correction and local verification.
 
 ### Usage Approach
 

@@ -119,6 +119,19 @@ resolved and locked through uv with its required native dependencies. Existing
 locked versions were preserved. No custom cryptographic parameters or additional
 architectural layers were introduced.
 
+Checkpoint 3.8 proposed CLI details, awaiting RED review: use one native argparse/
+getpass module, app.create_admin, rather than adding Click/Typer or an HTTP admin
+registration route. Reuse RegistrationRequest at the CLI input boundary, avoiding
+duplicated validation or an unapproved move of shared code. This shares a named
+registration schema across two input surfaces; the provisioning service still
+receives plain strings and has no HTTP/schema dependency. Append a fixed-admin
+service using the existing repository/transaction API; public register_user remains
+customer-only. Some small persistence/error handling parallels registration, which
+is preferable here to broadening its role contract or refactoring approved code.
+The CLI owns/disposes its engine for one invocation and needs database configuration
+only. Require hidden input and fail closed on GetPassWarning. No new dependencies,
+permission system, default credentials or automatic promotion are justified.
+
 ## ADR-006 — Concurrency Control
 
 Related requirement: NFR-03.

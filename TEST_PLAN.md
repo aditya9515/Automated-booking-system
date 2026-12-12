@@ -67,6 +67,11 @@ Verify functional correctness, business rules, authorization, database consisten
 | ADMIN-02 | NFR-01, NFR-02 | Missing/invalid authentication and deleted administrators retain 401/Bearer responses rather than becoming forbidden or authorized |
 | ADMIN-03 | NFR-02 | Token/query/header role or identity fields cannot grant admin access; committed role changes take effect with the same token |
 | ADMIN-04 | NFR-02, NFR-10 | Authorization delegates authentication to get_current_user and adds no JWT/configuration/database work |
+| PROV-01 | NFR-01, NFR-02 | CLI creates a canonical administrator with a verifiable Argon2id hash, preserving boundary-length and Unicode/whitespace passwords |
+| PROV-02 | NFR-01, NFR-07 | Invalid input creates no row; duplicate customer/admin emails preserve all existing account fields |
+| PROV-03 | NFR-07, NFR-09 | A native failure after flushing the admin insert rolls it back; CLI reports safe failure and disposes its engine |
+| PROV-04 | NFR-01, NFR-09 | Password arguments, insecure input fallback, interruption and configuration errors fail without credential disclosure; help needs no settings |
+| PROV-05 | FR-02, NFR-02 | CLI-provisioned administrator authenticates through the existing login endpoint |
 | AUTH-11 | NFR-07 | Concurrent duplicate registration creates only one account |
 | REG-01 | FR-01, NFR-01 | Public registration accepts boundary-length and unchanged Unicode/whitespace passwords, normalizes email, commits a customer and returns only id/email/role |
 | REG-02 | FR-01, NFR-09 | Missing, invalid, null or wrongly typed email/password and invalid password lengths return redacted field-level 422 errors without inserts |
@@ -359,6 +364,28 @@ transaction cases also pass. Cleanup restores the original database state with
 no test users or probe tables; development is unchanged. No new production route
 or administrator provisioning is implemented. Results are local; hosted CI remains
 unverified and database timeout handling stays open in TASKS.md.
+
+Checkpoint 3.8 RED adds seven CLI unit cases and eleven PostgreSQL integration
+cases. Unit cases define rejection of password arguments without echo/prompt,
+failure on GetPassWarning, safe EOF/keyboard cancellation, redacted missing/invalid
+database configuration and the actual Python module --help entrypoint. Integration
+cases reuse guarded database/migration fixtures and native repository/session APIs;
+getpass is patched with synthetic passwords rather than asking for real credentials.
+They require canonical admin creation for 15/128-character and unchanged Unicode/
+whitespace passwords, four invalid-input rejections, preservation of existing
+customer/admin accounts, rollback after a flushed insert followed by a native role
+check violation, engine disposal, and authentication through existing HTTP login.
+Per-case cleanup retains preexisting rows and removes synthetic additions.
+
+Focused result: 18 expected failures, one known warning in 1.60s. Complete suite:
+18 failed, 163 passed, one known warning in 11.36s, with no collection/setup errors
+or skips. Seventeen cases fail on a test-body import of missing app.create_admin;
+the subprocess --help case fails because that module entrypoint is absent. No
+provisioning or new rollback/login assertion is claimed passing during RED.
+Existing application code, tests, models, migrations and dependencies are unchanged.
+Cleanup restores the original database state; development is unchanged. Hidden
+terminal behavior still requires verification during GREEN; these input contracts
+use mocked getpass. Hosted CI is unverified; database timeout handling remains open.
 
 ## 7. Completion Criteria
 

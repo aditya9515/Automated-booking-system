@@ -404,6 +404,34 @@ the role-check dependency, preserving all existing authentication and database c
 Event-management routes will apply this dependency in Stage 4. The controlled
 administrator CLI remains Checkpoint 3.8.
 
+### Administrator Provisioning Contract — Checkpoint 3.8 RED
+
+Proposed module: app/create_admin.py with main(argv=None) -> int and a native
+python -m app.create_admin entrypoint. argparse accepts --email only; unknown
+arguments are rejected without echoing their values. getpass supplies one hidden
+password prompt. Treat GetPassWarning as an error before any echoed-input fallback;
+handle EOF/interruptions without a traceback. Help and argument rejection do not
+require configuration or a password prompt.
+
+The CLI reuses the existing pure-Pydantic RegistrationRequest for canonical email
+and password-policy validation, then passes strings to a new
+provision_admin(session_factory, *, email, password) -> None function appended to
+services/auth.py. This service hashes the unchanged password before its native
+session_factory.begin() scope, calls create_user with fixed role=admin and commits
+only on successful scope exit. Reuse DuplicateEmailError for uq_users_email and
+RegistrationError for other persistence failures, translating errors after rollback.
+Do not call register_user then promote: that would split administrator creation
+across transactions. Existing registration and shared validation code need no moves
+or refactoring.
+
+The standalone CLI loads DATABASE_URL, creates one engine/native session factory,
+and disposes its engine in finally; the API's application-lifespan ownership stays
+unchanged. It neither starts FastAPI nor requires JWT settings or applies migrations.
+Only trusted local operators with the intended database credentials run it. Errors
+produce safe stderr messages/nonzero exits, not raw validation/database exceptions;
+success prints only Administrator created. New RED tests exercise the CLI entrypoint,
+database persistence/rollback and existing login; no HTTP provisioning route is added.
+
 Administrators are provisioned through a controlled local CLI command. Frontend
 token storage remains a Stage 7 decision. Authentication settings must not make
 database-only migration commands or bootstrap endpoints require JWT secrets.
@@ -547,7 +575,7 @@ Production deployment is optional.
 
 - Frontend access-token storage strategy.
 - Exact event deletion policy.
-- Administrator CLI interface and usage details (Checkpoint 3.8).
+- Review the proposed administrator CLI contract (Checkpoint 3.8 RED).
 - Event-edit and deletion behavior when booking records exist.
 - Whether event listings require pagination.
 - Final request and response schemas.
