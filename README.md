@@ -25,8 +25,9 @@ with the named volume. The disposable persistence probe was removed. The existin
 backend suite still passes.
 
 Checkpoint 5.1 engine integration is GREEN verified against the isolated
-PostgreSQL test database using Read Committed. Session lifecycle and
-transaction-boundary verification follow as Checkpoints 5.2 and 5.3.
+PostgreSQL test database using Read Committed. Checkpoint 5.2 session-management
+tests are in RED review. Explicit commit/rollback verification remains in
+Checkpoint 5.3.
 
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
@@ -155,8 +156,10 @@ application/configuration checks without Docker:
 uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
 ```
 
-Checkpoint 5.1 GREEN result: all 14 tests passed, including the PostgreSQL engine
-integration test, with the existing Starlette/HTTPX deprecation warning.
+Checkpoint 5.2 RED result: 4 failed, 14 passed, with the existing Starlette/HTTPX
+deprecation warning. All four expected failures are due to the missing
+`create_session_factory` function; session lifecycle assertions have not yet
+been reached. The existing PostgreSQL engine integration test still passes.
 
 ## Screenshots
 
