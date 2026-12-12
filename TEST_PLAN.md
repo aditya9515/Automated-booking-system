@@ -171,12 +171,20 @@ authentication changes.
 Current local results and remaining foundation items are recorded in README.md
 and TASKS.md.
 
-Checkpoint 3.1 RED uses the shared guarded URL/engine fixtures. Constraint-test
+Checkpoint 3.1 uses the shared guarded URL/engine fixtures. Constraint-test
 rows roll back; the ORM persistence test cleans up its committed synthetic row.
 Migration tests require an empty users table, run serially and restore the
 starting revision. No development database fallback or create_all is used.
-Current result: 19 expected user-test failures, 22 existing tests passing and no
-setup errors. The User model and users migration are deliberately absent.
+RED baseline: 19 expected user-test failures and 22 existing tests passing.
+GREEN: the unchanged 19 user cases pass; the complete suite reports 41 passes
+and one existing Starlette/HTTPX warning. Explicit test-target Alembic upgrade,
+downgrade, re-upgrade and check commands also pass. Native metadata comparison
+with type/default checks reports no differences at head; constraint behavior is
+verified directly by the user tests. Cleanup restores the original base revision
+with only empty Alembic bookkeeping, and development remains unchanged.
+The CI-style starting state is also verified locally: with head already applied
+and DATABASE_URL absent, all 41 cases pass and fixture cleanup preserves head
+with no user rows. The outer verification then restores the original base state.
 
 ## 7. Completion Criteria
 
