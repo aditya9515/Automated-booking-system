@@ -258,14 +258,22 @@ before opening its short native write scope; the repository adds and flushes the
 customer without committing. Only uq_users_email violations become DuplicateEmailError,
 after rollback. Other persistence errors remain failures rather than conflicts.
 
-The proposed service contract is register_user(session_factory, *, email,
+The service contract is register_user(session_factory, *, email,
 password), returning a plain dictionary of the three public fields. Its concrete
 DuplicateEmailError is independent of HTTP. The repository contract is
 create_user(session, *, email, password_hash, role), returning User without
 committing. API dependencies provide database resources explicitly and preserve
-configuration-independent import, health and OpenAPI. These components remain
-unimplemented during RED. Email-validator is already approved but not installed
-until GREEN; no dependency is needed to execute the missing-route RED tests.
+configuration-independent import, health and OpenAPI. The request-scoped dependency
+creates the existing engine/session factory lazily and disposes the engine after
+the request. This keeps lifecycle handling explicit, at the cost of creating an
+engine per registration request.
+
+Checkpoint 3.3 GREEN implements these components with email-validator 2.4.0 locked.
+RegistrationError represents other persistence failures without exposing database
+exceptions to HTTP code. A concrete registration APIRoute hook allowlists validation
+error fields for this router only; global exception handlers are unchanged. The
+response schema exposes only id, canonical email and customer role. Password values
+are excluded from request-model repr and validation input/context are not returned.
 
 ## 8. Authentication Flow
 

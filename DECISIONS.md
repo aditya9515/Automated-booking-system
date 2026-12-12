@@ -184,6 +184,12 @@ is unnecessary. Return public field values captured before session closure to
 avoid leaking ORM state or accessing expired attributes. A concrete duplicate
 application error keeps HTTP status handling in the API layer.
 
+Checkpoint 3.3 uses a registration-specific APIRoute hook for validation-error
+redaction, preserving global/default handling for other routes. Request-scoped
+database dependency cleanup avoids import/startup configuration or cached engines;
+cross-request pooling can be reconsidered if required. The generic registration
+failure and its duplicate subtype keep SQLAlchemy exceptions out of HTTP mapping.
+
 ## ADR-008 — Local Infrastructure
 
 Alternatives:

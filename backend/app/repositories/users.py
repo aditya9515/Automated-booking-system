@@ -1,0 +1,12 @@
+from sqlalchemy.orm import Session
+
+from app.models import User
+
+
+def create_user(
+    session: Session, *, email: str, password_hash: str, role: str
+) -> User:
+    user = User(email=email, password_hash=password_hash, role=role)
+    session.add(user)
+    session.flush()
+    return user

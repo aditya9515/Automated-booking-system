@@ -6,9 +6,9 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.3 RED, awaiting review on
-feat/authentication. User persistence and password utilities are complete and
-committed by the user; registration remains unimplemented.
+Currently in Stage 3 — Authentication, Checkpoint 3.3 GREEN, awaiting review on
+feat/authentication. Public customer registration is implemented and verified
+locally. Login, JWT issuance and administrator provisioning remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -17,7 +17,7 @@ environment and locked foundational dependencies. Interpreter compatibility,
 dependency consistency, lockfile integrity and package imports have been verified.
 
 Checkpoint 2 GREEN is verified: the application exposes a public `/health`
-endpoint and its OpenAPI document. Business features have not yet been implemented.
+endpoint and its OpenAPI document independently of database configuration.
 
 Checkpoint 3 GREEN is verified: configuration explicitly loads and validates
 `DATABASE_URL` without establishing a database connection. Health and OpenAPI
@@ -172,10 +172,12 @@ cross-database rejection and persistence across container recreation. Container
 logs contained none of the configured passwords. SQLAlchemy engine/session and
 Alembic infrastructure are now available.
 
-Start the application from `backend/` after installing dependencies:
+Apply development migrations before using registration, then start the application
+from `backend/` after installing dependencies:
 
 ```powershell
 Set-Location backend
+uv run --locked --env-file ../.env alembic -x database=development upgrade head
 uv run --locked --env-file ../.env uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -268,24 +270,29 @@ uv run --locked python -m pytest tests/unit/test_passwords.py -v
 The helpers preserve passwords exactly. A separate validator checks
 the 15–128-character creation policy at registration/administrator boundaries;
 raw hashing and verification remain able to handle existing valid credentials.
-The caller boundaries will be implemented in their own checkpoints; registration,
-login, JWT and administrator provisioning remain unimplemented. Hashing uses the
+Registration now applies the validator at its request boundary; administrator
+provisioning, login and JWT remain later checkpoints. Hashing uses the
 library's supported Argon2id defaults and automatic random salts. Verification
 maps documented mismatch/invalid-hash failures to False without logging secrets.
 
-Checkpoint 3.3 RED adds 22 PostgreSQL-backed registration cases. The focused run
-reports **22 expected failures**; the full suite reports **22 failed, 67 passed,
-1 known warning**, without collection/setup errors. API requests return 404
-because the registration route is absent; repository/service tests fail on their
-missing modules. Shared migration setup is reused without changing existing test
-assertions. Application code, database models/migrations and dependencies are
-unchanged. Hosted CI has not been verified for this checkpoint.
+Checkpoint 3.3 RED established **22 expected failures and 67 passes**. GREEN
+implements registration without changing tests: the focused run reports
+**22 passed, 1 known warning in 8.83s**; the full suite reports
+**89 passed, 1 known warning in 12.01s**. The warning remains the existing
+Starlette/HTTPX deprecation. Email-validator 2.4.0 and required dnspython are locked,
+preserving earlier package versions; lockfile/dependency checks pass. Hosted CI
+has not been verified for this checkpoint.
 
-The proposed public contract is 201 with id/email/customer role, redacted 422
+The public contract is 201 with id/email/customer role, redacted 422
 validation errors, 409 for duplicate canonical email and a generic 500 for other
-persistence failures. The new tests specify transaction rollback and an observed
-PostgreSQL uniqueness lock wait; those assertions cannot execute until GREEN
-adds the missing components. Run the focused tests from backend/ with PostgreSQL:
+persistence failures. The tests verify rollback, repository non-commit and an
+actual PostgreSQL uniqueness lock wait resulting in exactly one customer.
+Validation redaction is local to the registration router; other validation and
+global exception handlers retain their existing behavior. Database engines are
+request-scoped and disposed after use. Models and migrations are unchanged.
+Verification cleanup restored the test database to its original base revision
+with no registration data remaining; development was not migrated.
+Run the focused tests from backend/ with PostgreSQL:
 
 ```powershell
 uv run --locked --env-file ../.env python -m pytest tests/integration/test_registration.py -v
@@ -317,7 +324,7 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 41-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 89-case suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
@@ -336,7 +343,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED tests, and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, password RED/GREEN implementation, registration RED/GREEN implementation, and local verification.
 
 ### Usage Approach
 
