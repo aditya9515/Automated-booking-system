@@ -24,6 +24,9 @@ and role isolation work, and committed test data survived container recreation
 with the named volume. The disposable persistence probe was removed. The existing
 backend suite still passes.
 
+Checkpoint 5.1 engine integration is in RED review. Session lifecycle and
+transaction-boundary verification follow as Checkpoints 5.2 and 5.3.
+
 Initial engineering work focuses on database transactions and constraints,
 atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
@@ -136,10 +139,24 @@ Planned prerequisites:
 
 ## Running Tests
 
-From `backend/`, run `uv run --locked pytest -v`.
+With PostgreSQL running and local `.env` configured, run the full suite from `backend/`:
 
-Checkpoint 4 regression result: the complete backend suite passed, with 13 tests
-and 1 dependency deprecation warning from Starlette's HTTPX test-client integration.
+```powershell
+uv run --locked --env-file ../.env python -m pytest -v
+```
+
+Integration tests explicitly require `TEST_DATABASE_URL` for `booking_test_user`
+on `booking_test`; they never fall back to the development URL. SQLAlchemy URL
+objects mask passwords in their representation. To run only the existing
+application/configuration checks without Docker:
+
+```powershell
+uv run --locked python -m pytest tests/test_application.py tests/test_config.py -v
+```
+
+Checkpoint 5.1 RED result: 1 failed, 13 passed, with the existing Starlette/HTTPX
+deprecation warning. The expected failure is the missing `app.core.database`
+module; the new test has not yet reached its PostgreSQL query.
 
 ## Screenshots
 
