@@ -6,12 +6,13 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Stage 3 authentication and authorization features, including Checkpoint 3.8, are
-complete and approved on feat/authentication. Registration, login, JWT handling,
-current-user/administrator dependencies and the local provisioning CLI are verified.
-The Stage 3 close-out signing-key response correction is implemented and verified
-locally. GREEN review, hosted CI verification and merge approval remain pending.
-Stage 4 has not begun; event/booking routes remain unimplemented.
+Stage 3 authentication and authorization, including Checkpoint 3.8 and the
+close-out signing-key response correction, are approved and merged into main at
+80dff45. Registration, login, JWT handling, authorization and the local
+administrator CLI are complete. Hosted [Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
+passed on that main commit, including migrations and the complete backend suite.
+Stage 4 contracts are approved; Checkpoint 4.1 is in RED on feat/event-management.
+Event models, migrations and endpoints, bookings and the frontend remain unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -54,6 +55,29 @@ atomic seat updates, Argon2 hashing, JWT validation, role and ownership checks,
 PostgreSQL concurrency tests and genuine TDD.
 
 Other feature-specific decisions remain tracked in TASKS.md.
+
+Approved event contracts use INR as the single currency, Decimal/NUMERIC(12,2)
+prices, case-sensitive trimmed codes and timezone-aware timestamps. Discovery
+is authenticated, upcoming-only and database-filtered; mutations are admin-only.
+Ordinary PUT cannot replace availability, and seat addition is atomic. Events
+with any booking history cannot be deleted or rescheduled; booking-dependent
+enforcement arrives in Stage 5 before booking is enabled. See SPEC.md and
+ARCHITECTURE.md for the approved contracts and TASKS.md for Checkpoints 4.1–4.7.
+
+Verification notes below retain historical checkpoint results. Earlier statements
+that hosted authentication CI was unverified are superseded by the merged Stage 3
+run linked above; complete AI conversation-history coverage remains separately open.
+
+Checkpoint 4.1 RED adds 26 PostgreSQL event-schema cases without an Event model
+or migration. The focused run records 26 intended missing-table/model/migration
+failures in 58.92s, with no collection/setup errors; the pre-change baseline is
+182 passes and the existing warning in 348.39s. The complete RED run records
+26 expected failures, 182 passes and one existing warning in 409.14s, with no
+collection/setup errors. All failures belong to the new event module. Final
+cleanup restores the original base revision and leaves no test users/events.
+Constraint and migration-preservation behavior is specified by these tests and
+will be verified only during approved GREEN. Stage 4 RED awaits review; no
+application, migration, existing-test or dependency change is included.
 
 ## Planned Features
 
@@ -281,8 +305,8 @@ The helpers preserve passwords exactly. A separate validator checks
 the 15–128-character creation policy at registration/administrator boundaries;
 raw hashing and verification remain able to handle existing valid credentials.
 Registration applies the validator at its request boundary; login verifies raw
-credentials without reapplying it. Administrator provisioning remains a later
-checkpoint. Hashing uses the
+credentials without reapplying it. Administrator provisioning was outside this
+checkpoint and is now complete in Checkpoint 3.8. Hashing uses the
 library's supported Argon2id defaults and automatic random salts. Verification
 maps documented mismatch/invalid-hash failures to False without logging secrets.
 
@@ -334,8 +358,9 @@ sessions and shutdown disposal. The lifecycle test and a concurrent-initializati
 probe pass, including fresh resources on a subsequent lifespan. Health/OpenAPI
 remain independent of database/JWT configuration. Test cleanup restores the original
 migration state; development is unchanged. Token validation is covered in
-Checkpoint 3.6 and administrator authorization in 3.7; provisioning remains later work. Hosted CI has
-not been verified for Checkpoint 3.4; the database-timeout follow-up remains open.
+Checkpoint 3.6 and administrator authorization in 3.7; provisioning is complete in 3.8.
+Hosted CI was not yet verified at Checkpoint 3.4; merged Stage 3 CI is now verified
+above. The database-timeout follow-up remains open.
 
 Run the focused tests from backend/ with PostgreSQL:
 
@@ -398,8 +423,8 @@ Connections are released before authorized handlers and after denied requests.
 All existing authentication, transaction and lifecycle regressions remain passing.
 Approved tests, dependencies, models and migrations are unchanged. No production
 endpoint or provisioning functionality was added. Test cleanup restores the original
-database state; development is unchanged. GREEN awaits review; hosted CI remains
-unverified, and database timeout handling remains tracked in TASKS.md.
+database state; development is unchanged. GREEN was subsequently approved;
+merged Stage 3 CI is now verified above. Database timeout handling remains tracked in TASKS.md.
 
 Run the focused tests from backend/ with PostgreSQL:
 
@@ -444,8 +469,9 @@ refused with exit 1. A Windows terminal/PTY check hides a synthetic password and
 returns invalid-email exit 2 before database work, creating no development account.
 Approved tests, dependencies, models and migrations remain unchanged. Database
 cleanup restores the original state; development is unchanged. These are local
-results for the observed Windows environment; hosted CI remains unverified and
-database timeout handling remains open in TASKS.md. Stage 4 has not begun.
+results for the observed Windows environment. Checkpoint 3.8 was subsequently
+approved and merged, with hosted Stage 3 CI verified above. Database timeout
+handling remains open in TASKS.md; current Stage 4 RED status appears above.
 
 Checkpoint 3.8 completion is approved. The 14 Stage 3 attribution corrections are
 also complete, with exactly two empty lines before each canonical Codex trailer;
@@ -462,9 +488,9 @@ import and extends the existing login server-error exception tuple. Focused resu
 in 13.61s**, including all 23 login cases. The unchanged regression verifies JSON 500,
 no Bearer challenge, password/hash/key redaction and connection cleanup. No broad
 exception handling, refactoring or new dependencies were introduced. Cleanup restores
-the original database state; development is unchanged. GREEN awaits review.
-Hosted CI and complete AI-history coverage remain pending, and the database-timeout
-follow-up stays open.
+the original database state; development is unchanged. GREEN was reviewed,
+approved and merged into main at 80dff45; its hosted CI passed as linked above.
+Complete AI-history coverage and the database-timeout follow-up remain open.
 
 Run the close-out regression from backend/ with PostgreSQL:
 
@@ -506,7 +532,7 @@ against the local development project unless its data may be discarded.
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
 | Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the complete backend suite, including PostgreSQL cleanup, visibility and rollback checks |
 | Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
-| CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
+| CI configuration | Foundation CI passed; merged authentication commit 80dff45 also passed hosted Backend tests run 49010572622, including migration checks and the full suite |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
 
 The local foundation exit criteria (application startup, migration execution and
@@ -528,6 +554,10 @@ Application screenshots will be added after frontend implementation.
 ### Usage Approach
 
 AI is used as a collaborative engineering tool. Architectural decisions and generated implementations are reviewed before acceptance.
+
+Stage 4 usage includes approved event-contract documentation, event schema/model/
+migration RED tests and the authorized targeted repair of a malformed local Codex
+Git reference.
 
 Implementation will follow genuine TDD, with user-approved commits and the assessment-required AI attribution.
 

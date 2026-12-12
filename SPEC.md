@@ -57,6 +57,26 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Ordinary event updates must not replace available-seat counts.
 - Unique event codes are enforced by the database on creation and update.
 
+Approved Stage 4 contracts:
+
+- Trim event-code input, preserve its case, and reject blank codes. Uniqueness is case-sensitive.
+- Name, venue and category are required nonblank text; category is not a closed enumeration.
+- INR is the single currency. Use Decimal and NUMERIC(12,2), with prices from 0.00 to 9999999999.99. Serialize prices as decimal strings; reject nonfinite, negative, excessive-precision and out-of-range inputs rather than silently rounding.
+- Initial availability is a non-negative INTEGER. Seat additions require positive integers, reject booleans/fractions, and must not overflow the stored integer.
+- Timestamp inputs require an explicit timezone offset and are stored as TIMESTAMPTZ. Administrator operations have no additional future-only restriction; booking a started event remains prohibited.
+- Listing and search return only upcoming events (starts_at strictly after database time), including sold-out events, ordered by starts_at then id. No pagination initially.
+- Search name/venue as case-insensitive literal substrings and category as a case-insensitive exact match. Combine supplied filters with AND; escape literal SQL wildcard characters. Price bounds are inclusive; date_from <= starts_at < date_to. Reject reversed ranges.
+- PUT replaces editable metadata: event_code, name, venue, category, starts_at and ticket_price. Reject seats_available and client-supplied identity fields.
+- Reject physical deletion or a changed start time with 409 once any booking record exists, including cancelled bookings. Enforce and test these booking-dependent rules in Stage 5 before enabling booking; do not introduce booking placeholders in Stage 4.
+- Event mutations reuse require_admin; discovery reuses get_current_user. Preserve independent authentication reads and service-owned write transactions.
+
+### Event Persistence — Checkpoint 4.1
+
+- PostgreSQL generates BIGINT identity primary keys; every event field is non-null.
+- The database enforces event-code uniqueness, finite non-negative prices and non-negative availability. Zero price and zero seats are valid.
+- A reversible events-only migration follows the users revision and preserves existing user records on upgrade, downgrade and re-upgrade.
+- Registered Event metadata must match the migrated schema. Input trimming, nonblank checks and excessive-precision rejection are boundary validation in later endpoint checkpoints, rather than silent database coercion.
+
 ### Booking
 
 - Ticket quantity must be a positive integer.
@@ -176,11 +196,11 @@ design work, not the required scope.
 
 ## 8. Proposed Assumptions
 
-- Events with existing booking records cannot be physically deleted.
+- Approved Stage 4 policy: events with any booking records cannot be physically deleted or rescheduled to a different start time.
 - Dates and times are stored using timezone-aware timestamps.
 - Payment processing is not part of booking.
 
-Assumptions require approval and must be checked against the original assessment.
+The Stage 4 event contracts above are approved. Other new assumptions require approval and must be checked against the original assessment.
 
 Approved authentication decision: administrators are provisioned through a
 controlled local CLI command, never through public registration.

@@ -92,6 +92,16 @@ Verify functional correctness, business rules, authorization, database consisten
 | EVT-09 | NFR-07 | Concurrent duplicate event creation/update preserves uniqueness |
 | EVT-10 | NFR-03 | Concurrent seat additions preserve every increment |
 | EVT-11 | NFR-03 | Ordinary event updates cannot overwrite seat availability |
+| EVS-01 | FR-03, DB-01 | PostgreSQL generates distinct BIGINT identity event keys |
+| EVS-02 | FR-03, NFR-11 | A committed Event persists across independent sessions/PostgreSQL backends |
+| EVS-03 | NFR-07 | Named database uniqueness rejects duplicate event codes; differently cased codes remain distinct |
+| EVS-04 | FR-03, DB-01 | All seven required event attributes reject explicit NULL |
+| EVS-05 | FR-03, DB-01 | INR prices round-trip as Decimal with NUMERIC(12,2), including zero, positive and maximum values |
+| EVS-06 | FR-03, DB-01 | Negative, NaN, infinite and out-of-range prices are rejected |
+| EVS-07 | FR-03, DB-01 | Zero/positive availability is accepted; negative availability is rejected |
+| EVS-08 | FR-03, DB-01 | TIMESTAMPTZ preserves the instant when read in a different database timezone |
+| EVS-09 | Stage 4, NFR-11 | Upgrade creates events; event-only downgrade/re-upgrade preserves users and every existing user record |
+| EVS-10 | Stage 4, NFR-11 | Registered Event metadata matches migrated columns, types, defaults and indexes |
 | DB-01 | FR-01, FR-03, FR-09, FR-11 | Database rejects invalid required values, references, roles, statuses and numeric invariants |
 | USR-01 | FR-01, DB-01 | PostgreSQL generates distinct BIGINT identity primary keys |
 | USR-02 | FR-01, NFR-11 | A committed User can be loaded through an independent ORM session/connection |
@@ -142,7 +152,10 @@ Rollback tests inject failure between seat deduction and booking insertion,
 and between cancellation status change and seat restoration. Neither operation
 may leave a partial result.
 
-Add event-edit/deletion interleavings when those feature policies are approved.
+Stage 4 policies are approved in SPEC.md. Test duplicate-code creation/update
+races and atomic seat additions during their owning checkpoints. Add coordinated
+booking/edit/delete interleavings in Stage 5 before enabling bookings, enforcing
+the prohibition on deleting/rescheduling an event with any booking history.
 
 ### BOOK-07 — Prevent Overselling
 
@@ -423,8 +436,38 @@ warning in 13.61s. The regression now verifies the full JSON body as well as sta
 redaction and cleanup; configuration failures remain 500 rather than 401. All existing
 authentication, authorization, registration, provisioning and transaction cases pass.
 Database cleanup restores the starting state; development is unchanged. Dependencies
-and migrations are unchanged, hosted CI remains unverified, and the timeout follow-up
-stays open. Stop for GREEN review before staging or committing.
+and migrations were unchanged. GREEN was approved and merged into main at 80dff45.
+Hosted [Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
+is independently verified successful for that main commit, including migration
+checks and the full suite. Earlier CI-unverified notes record checkpoint-time
+evidence and are superseded by this merged Stage 3 result. Timeouts remain open.
+
+Checkpoint 4.1 RED adds event persistence, constraints and migration tests in
+test_events.py. Reuse the existing guarded database_engine/test_database_url and
+user_migrations fixtures without renaming or refactoring them. Missing event
+objects are checked/imported inside test bodies, not during collection/setup.
+Constraint probes use rolled-back transactions/savepoints; committed ORM data
+is explicitly deleted. The migration test inserts a synthetic user at the users
+revision, compares all user records across event upgrade/downgrade/re-upgrade,
+and restores head before fixture teardown restores the original revision.
+PostgreSQL may reject infinity through NUMERIC precision itself (22003); NaN
+must also be excluded, since a non-negative check alone is insufficient.
+Baseline before adding the event cases: 182 passed, one known warning in
+348.39s. Focused RED: 26 failed in 58.92s, with no collection/setup errors or
+warnings. Twenty-three cases fail on the explicit missing-events-table check;
+one fails importing the missing Event model, one requires a revision following
+users, and one requires registered Event metadata. The constraint, persistence
+and preservation assertions remain unverified until GREEN supplies those objects.
+Focused cleanup restores base with only empty Alembic bookkeeping, no users/events
+and zero checked-out probe connections. Complete RED: 26 failed, 182 passed and
+one existing Starlette/HTTPX warning in 409.14s, with no collection/setup errors
+or skips. All failures are the same 26 event cases; all earlier authentication,
+authorization, provisioning, transaction and migration tests pass unchanged.
+Final inspection again matches the original base revision, table list and user
+record fingerprint; no test users/events remain. Application code, existing
+tests, migration files and dependency configuration are unchanged. Hosted Stage 3
+CI is verified above; this uncommitted Stage 4 RED work has not run on hosted CI.
+Stop for RED review before Event/migration implementation, staging or committing.
 
 ## 7. Completion Criteria
 

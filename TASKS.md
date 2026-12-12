@@ -99,24 +99,21 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] Stage 3 close-out RED — Add unsupported signing-key response regression (one expected failure; all 181 earlier tests pass)
 - [x] Stage 3 close-out — Review RED and approve the minimal GREEN InvalidKeyError mapping in the login API
 - [x] Stage 3 close-out GREEN — Preserve JSON 500, credential redaction and cleanup for unsupported signing keys (regression and all 182 cases pass)
-- [ ] Stage 3 close-out — Review GREEN and obtain separate approval for commits, push, merge and proceeding to Stage 4
+- [x] Stage 3 close-out — Review GREEN and approve commits, push, merge and Stage 4 planning (completed and merge confirmed by the user)
+- [x] Verify merged Stage 3 main commit 80dff45 on hosted CI (Backend tests run 49010572622: success, migration and complete-suite steps passed)
 
 Checkpoint 3.8 is complete and approved. The former separate 3.5 login scope was
 included in 3.4; later checkpoint identifiers remain unchanged. Commit references
 above follow the corrected history. Attribution correction is approved and complete;
 all 14 commit trees, subjects/descriptions and seven RED/GREEN pairs were preserved.
 
-Current work: Stage 3 close-out GREEN, ready for review. RED recorded one expected
-text/plain-versus-JSON failure and 181 existing passes. Approved GREEN changes only
-the login API: import InvalidKeyError and include it in the existing server-error
-exception tuple. The regression passes in 0.96s; all 182 backend cases pass with
-the known warning in 13.61s. JSON 500, no Bearer challenge, credential redaction and
-released read connections are verified. Existing authentication behavior passes,
-and no broad handler, refactoring, dependency, migration or test change was needed.
-Cleanup restores the original database state; development is unchanged. Hosted CI
-for the final HEAD and complete AI-history coverage remain pending. Stage 4 has
-not begun.
-The database-timeout follow-up above remains open.
+Stage 3 is complete and merged into main at 80dff45. The close-out pair is
+fa2b4f8 (RED) / 80dff45 (GREEN); the approved message-only correction preserved
+all 16 commit trees and eight RED/GREEN pairs. The close-out local suite recorded
+182 passes and the known warning. Hosted main CI is now independently verified:
+[run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
+passed migration checks and the complete backend suite. Complete AI-history
+coverage remains a separate open requirement; the database-timeout task remains open.
 
 Exit criteria:
 Protected endpoints can reliably identify users and enforce roles.
@@ -125,22 +122,31 @@ Protected endpoints can reliably identify users and enforce roles.
 
 Dependencies: Authentication and authorization; event model and migration are included in this stage.
 
-- [ ] Create event model/migration with identity, unique-code and numeric constraints
-- [ ] Finalize each event endpoint's contract and acceptance criteria before RED tests
-- [ ] Define date/price range filters, matching, combined filters, timezone boundaries and ordering
-- [ ] Decide pagination, currency, numeric limits and precision handling
-- [ ] Finalize event deletion/rescheduling policies and related error responses
+- [x] Approve Stage 4 plan and contracts in SPEC.md / ARCHITECTURE.md / ADR-013
+- [x] Select INR-only Decimal/NUMERIC(12,2) prices, case-sensitive trimmed codes, aware timestamps and no initial pagination
+- [x] Approve matching, AND filters, inclusive price bounds, half-open date range and deterministic upcoming ordering
+- [x] Approve metadata-only PUT and no deletion/rescheduling once any booking history exists; enforce booking-dependent rules in Stage 5 before enabling booking
+- [x] Repair only the approved malformed Codex reference: preserve original bytes outside refs, quarantine that file, verify traversal/fetch and unchanged project branch heads/other Codex references
+- [x] 4.1 RED — Execute 26 schema/model/migration cases: focused 26 expected failures; complete suite 26 failed, 182 passed and one known warning, with no collection/setup errors
+- [ ] 4.1 — Review RED before creating Event or its migration; review GREEN and approve commits separately
+- [ ] 4.1 GREEN — Add Event and one reversible events-only migration with identity, unique-code, finite-price and availability constraints; preserve users and verify metadata/cleanup
+- [ ] 4.2 — Administrator creation: validate inputs, enforce database code uniqueness, verify rollback and coordinated duplicate races
+- [ ] 4.3 — Authenticated upcoming listing: database-time boundary, sold-out events, stable ordering and cleanup
+- [ ] 4.4 — Authenticated database-side search: all approved filters, literal wildcard handling, combined/boundary/invalid-range tests
+- [ ] 4.5 — Administrator metadata replacement: reject seat/identity fields, preserve availability, verify duplicate update conflicts and rollback
+- [ ] 4.6 — Administrator deletion: eligible 204, missing 404, denied permissions and rollback; booking-history enforcement belongs to Stage 5
+- [ ] 4.7 — Administrator atomic seat addition: positive integers, overflow protection, concurrent increments and metadata-update interleavings
+- [ ] Verify each real event endpoint's authentication/admin requirements, session cleanup and service-owned transactions
 
-- [ ] Create event
-- [ ] Enforce unique event codes
-- [ ] List upcoming events
-- [ ] Search and filter events
-- [ ] Update event
-- [ ] Delete eligible event
-- [ ] Add available seats
-- [ ] Verify event management permissions
-- [ ] Verify atomic seat increments, update-field restrictions and duplicate-code races
-- [ ] Verify every event endpoint's authentication and administrator requirements
+Current checkpoint: 4.1 RED on feat/event-management. No Event model, migration,
+event endpoint or booking placeholder is implemented. Stop for RED review before
+GREEN, staging or committing. Reuse the existing guarded PostgreSQL fixtures.
+
+Verified RED results: focused 26 expected failures in 58.92s; full suite 26 failed,
+182 passed, one known warning in 409.14s. Failures are confined to the missing
+event table/model/metadata/migration. Post-run inspection restores the original
+base revision with only empty Alembic bookkeeping and no user/event data.
+Application code, existing tests, migrations and dependencies are unchanged.
 
 Exit criteria:
 Administrators manage events and customers discover them.
@@ -150,6 +156,7 @@ Administrators manage events and customers discover them.
 Dependencies: Authentication and event management; booking model and migration are included in this stage.
 
 - [ ] Create booking model/migration with required foreign keys, quantity and status constraints
+- [ ] Before enabling bookings, enforce 409 deletion/rescheduling conflicts for any booking history (including cancellations), restrictive event foreign keys and event-row coordination; verify booking/edit/delete races
 - [ ] Finalize booking contract, strict quantity validation and numeric bounds before RED tests
 
 - [ ] Successful booking

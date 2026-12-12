@@ -249,7 +249,13 @@ PostgreSQL setup avoids a second provisioning path. A unique project and generat
 masked credentials isolate each run; test-target migration checks precede the
 full suite. A version matrix or separate CI database setup would add maintenance
 without a current requirement. Foundation CI passed and was merged into main,
-as confirmed by the user; authentication changes require their own verification.
+as confirmed by the user. Authentication required its own verification, now
+confirmed below for the merged Stage 3 commit.
+
+Stage 3 verification is now confirmed for merged main commit 80dff45:
+[Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
+completed successfully, including test-target migration checks and the complete
+backend suite. Earlier checkpoint-time CI notes are historical evidence.
 
 ## ADR-010 — Frontend
 
@@ -301,3 +307,32 @@ small initialization lock protects first creation only. Shutdown disposes and
 clears the resources. The unchanged lifecycle test verifies reuse and disposal;
 an additional local probe confirms concurrent initialization and fresh resources
 across successive lifespans. No custom session or transaction wrapper is introduced.
+
+## ADR-013 — Stage 4 Event Contracts
+
+Status: Approved by the user; implementation follows Checkpoints 4.1–4.7.
+
+Context: Event discovery and administrator mutations must preserve seat integrity
+and remain compatible with future bookings, using the existing stack and layers.
+
+Alternatives: case-insensitive codes, enumerated categories, multiple currencies,
+in-memory filtering, direct seat replacement, cascading deletion, or rescheduling
+events with existing bookings.
+
+Decision: Use the contracts in SPEC.md: trimmed case-sensitive codes, free-text
+categories, INR-only Decimal/NUMERIC(12,2) prices, offset-aware timestamps and
+database-side upcoming/search predicates. Start without pagination. PUT changes
+metadata only; seat additions use atomic bounded increments. Reject deletion or
+a changed start time when any booking history exists, including cancellations.
+
+Justification: Native database uniqueness, constraints and transactions provide
+the required integrity without new dependencies, currency infrastructure or
+permission frameworks. Preserving booked event identity/time avoids invalidating
+history and cancellation eligibility. The existing users migration remains intact.
+
+Trade-offs: Codes differing only in case remain distinct; unpaginated discovery
+is an initial assessment-scale choice. NUMERIC stores two fractional digits,
+so endpoint validation must reject excess precision before storage can round it.
+Booking-dependent restrictions and race tests arrive in Stage 5 before booking
+is enabled; no speculative relationships or booking queries are added now.
+Connection, lock and statement timeout handling remains an open follow-up.
