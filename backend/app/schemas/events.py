@@ -91,3 +91,27 @@ class EventSearchRequest(BaseModel):
         if self.min_price is not None and self.max_price is not None and self.min_price > self.max_price:
             raise ValueError("min_price must not exceed max_price.")
         return self
+
+
+class EventUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    event_code: str = Field(strict=True)
+    name: str = Field(strict=True)
+    venue: str = Field(strict=True)
+    category: str = Field(strict=True)
+    starts_at: AwareDatetime
+    ticket_price: Decimal = Field(
+        ge=Decimal("0"), le=Decimal("9999999999.99"),
+        max_digits=12, decimal_places=2, allow_inf_nan=False,
+    )
+
+    @field_validator("event_code", "name", "venue", "category")
+    @classmethod
+    def validate_text(cls, value: str, info: ValidationInfo) -> str:
+        return EventCreationRequest.validate_text(value, info)
+
+    @field_validator("starts_at", mode="before")
+    @classmethod
+    def validate_timestamp(cls, value: Any) -> datetime:
+        return EventCreationRequest.validate_timestamp(value)

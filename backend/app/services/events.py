@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.repositories.events import create_event as persist_event
 from app.repositories.events import get_upcoming_events as find_upcoming_events
 from app.repositories.events import search_events as find_events
+from app.repositories.events import update_event as replace_event
 
 
 class EventCreationError(Exception):
@@ -72,3 +73,30 @@ def search_events(session_factory: sessionmaker[Session], **filters) -> list[dic
             return [_event_data(event) for event in find_events(session, **filters)]
     except SQLAlchemyError:
         raise EventReadError from None
+
+
+class EventNotFoundError(Exception):
+    pass
+
+
+class EventUpdateError(Exception):
+    pass
+
+
+def update_event(session_factory: sessionmaker[Session], event_id: int, **metadata) -> dict:
+    try:
+        with session_factory.begin() as session:
+            event = replace_event(session, event_id, **metadata)
+            if event is None:
+                raise EventNotFoundError
+            result = _event_data(event)
+    except IntegrityError as error:
+        if (
+            error.orig.sqlstate == "23505"
+            and error.orig.diag.constraint_name == "uq_events_event_code"
+        ):
+            raise DuplicateEventCodeError from None
+        raise EventUpdateError from None
+    except SQLAlchemyError:
+        raise EventUpdateError from None
+    return result
