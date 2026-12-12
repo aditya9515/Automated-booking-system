@@ -20,6 +20,10 @@ Verify functional correctness, business rules, authorization, database consisten
 |---|---|---|
 | BOOT-01 | Stage 2, NFR-09, NFR-11 | Public GET /health returns 200 with {"status": "ok"} |
 | BOOT-02 | Stage 2, NFR-11 | Public GET /openapi.json returns 200 with an OpenAPI 3 document containing GET /health |
+| CFG-01 | Stage 2, NFR-11 | Load a valid DATABASE_URL from the environment |
+| CFG-02 | Stage 2, NFR-09 | Reject missing, empty, blank, malformed or non-PostgreSQL DATABASE_URL values with a meaningful error |
+| CFG-03 | Stage 2, NFR-09 | Invalid database URL error messages do not expose credentials |
+| CFG-04 | Stage 2, NFR-11 | Application import, health and OpenAPI work with missing or invalid database configuration |
 | AUTH-01 | FR-01 | Successful registration |
 | AUTH-02 | FR-01 | Duplicate email rejected |
 | AUTH-03 | NFR-01 | Argon2 hash verifies the correct password and rejects an incorrect password |

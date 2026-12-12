@@ -328,6 +328,13 @@ Local development:
 - Environment variables provide configuration.
 - Alembic manages database migrations.
 
+Checkpoint 3 configuration reads a required `DATABASE_URL` from the environment.
+It must be a valid PostgreSQL URL compatible with the approved Psycopg driver.
+Missing, empty or invalid values raise `ValueError` identifying `DATABASE_URL`
+without exposing credentials. Configuration is loaded explicitly; application
+import, `/health` and `/openapi.json` do not require valid database configuration.
+This checkpoint does not establish a database connection or add dependencies.
+
 Production deployment is optional.
 
 ## 13. Open Architectural Questions
