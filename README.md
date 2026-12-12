@@ -6,7 +6,8 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Currently in Stage 3 — Authentication, Checkpoint 3.1 RED, on feat/authentication.
+Currently in Stage 3 — Authentication, Checkpoint 3.1 GREEN, awaiting review on
+feat/authentication. The User model and users-only migration are verified locally.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -35,8 +36,9 @@ scopes. These transaction tests passed with the existing implementation; no
 application changes were required.
 
 Checkpoint 6 migration infrastructure is verified against development and test
-PostgreSQL. Shared declarative metadata and revision history are empty; only
-Alembic's empty version table was introduced. Business tables remain unimplemented.
+PostgreSQL. It initially introduced only Alembic bookkeeping. Checkpoint 3.1 adds
+the User model and first users migration; event and booking tables remain
+unimplemented. This checkpoint leaves development at its original migration state.
 
 Checkpoint 7 adds a backend GitHub Actions workflow and reproducible setup
 instructions. Local verification passed; hosted foundation CI subsequently
@@ -199,15 +201,18 @@ Development selects `DATABASE_URL`; test selects `TEST_DATABASE_URL` and require
 `booking_test_user` on `booking_test`. There is no implicit default target or
 development fallback. `alembic.ini` contains no database URL or credentials.
 
-The initialized infrastructure includes `migrations/env.py`, the revision template
-and an empty `versions/` directory. `heads` and `history` are empty. Upgrade and
-downgrade commands were verified against this empty history; no business-schema
-migration has been applied. `check` reports no differences from the empty metadata.
+The migration infrastructure includes `migrations/env.py`, the revision template
+and one revision: `bf9ca0d07a7f_create_users.py`. It creates only users; downgrade
+drops that table. Upgrade, downgrade and re-upgrade were verified on the isolated
+test database. At head, `check` reports no differences from registered metadata.
 Offline SQL generation is available with `upgrade head --sql` for an explicit target.
 
-Feature models will inherit `app.models.Base` and be registered in `app.models`
-before generating and reviewing their feature-specific migrations. Do not use
+User inherits `app.models.Base` and is registered in `app.models`; future models
+follow the same approach before migration generation and review. Do not use
 application startup or `Base.metadata.create_all()` to provision application tables.
+Tests temporarily migrate the isolated database and restore its starting revision.
+Checkpoint 3.1 cleanup restored it to base; development was not migrated. Run
+`upgrade head` before checking a database that is still at base.
 
 ## Running Tests
 
@@ -235,11 +240,16 @@ rollback after application/database errors. Migration infrastructure was verifie
 separately through Alembic CLI commands; no artificial RED failures were introduced.
 
 Checkpoint 3.1 RED: **19 expected failures, 22 passes and 1 existing warning**.
-The isolated PostgreSQL database and Alembic are reachable. New tests fail because
-the User model and users migration have not been implemented. No setup errors
-occurred, and no authentication dependencies or application behavior were added.
-Shared integration fixtures retain the existing test-database guards. The model
-and migration will be implemented only after RED review and approval.
+These failures established the missing model/migration behavior without setup
+errors. After approved GREEN implementation, the unchanged user tests report
+**19 passed in 2.61s**; the complete suite reports **41 passed, 1 warning in 3.24s**.
+The warning is the existing Starlette/HTTPX deprecation. Explicit Alembic
+upgrade/downgrade/re-upgrade, check and metadata comparison passed against the
+isolated PostgreSQL test database. No dependencies were added. Password hashing,
+registration, login, JWT and administrator provisioning remain unimplemented.
+The CI-style local run, starting at head without DATABASE_URL, also passed all
+41 cases with the existing warning and preserved head without test rows. Outer
+cleanup then restored base. This is local evidence, not a hosted Actions result.
 
 ## Backend CI
 
@@ -267,8 +277,8 @@ against the local development project unless its data may be discarded.
 | Python environment and locked dependencies | Fresh Python 3.12.15 installation, imports, lockfile and dependency checks passed locally |
 | Application starts; health and OpenAPI respond | Real Uvicorn HTTP smoke checks passed locally |
 | Configuration and database isolation | Configuration tests pass; separate-role login, cross-database denial and volume persistence were verified in Checkpoint 4 |
-| Engine, independent sessions and transaction boundaries | All 22 backend tests passed against PostgreSQL, including cleanup, visibility and rollback cases |
-| Migrations execute | Test-target upgrade/check/current passed locally; metadata and revision history remain empty; both targets were verified in Checkpoint 6 |
+| Engine, independent sessions and transaction boundaries | The original 22 tests remain passing within the 41-case suite, including PostgreSQL cleanup, visibility and rollback checks |
+| Migrations execute | Both empty-history targets were verified in Checkpoint 6; the first users migration and metadata consistency were verified on the test target in Checkpoint 3.1 |
 | CI configuration | Local checks passed; hosted foundation CI and merge into main were confirmed by the user; authentication changes are not covered by that run |
 | Database connection, lock and statement timeouts | Pending in TASKS.md; application-specific limits are not configured |
 
@@ -286,7 +296,7 @@ Application screenshots will be added after frontend implementation.
 ### Tools Used
 
 - ChatGPT — Requirements analysis, architectural planning and technical explanations.
-- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI and local verification.
+- Codex — Architecture review, documentation revisions, backend foundations, PostgreSQL infrastructure, integration tests, Alembic setup, backend CI, User model/migration RED and GREEN, and local verification.
 
 ### Usage Approach
 

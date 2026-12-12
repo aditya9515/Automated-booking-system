@@ -63,9 +63,10 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [x] Approve email trim/lowercase normalization and EmailStr/email-validator validation
 - [x] Approve unchanged 15–128 character passwords, Argon2id/argon2-cffi, PyJWT HS256, 30-minute lifetime and environment signing secret with at least 256 bits of randomness
 - [x] Approve customer-only public registration and controlled local administrator CLI
-- [ ] 3.1 — Create user model/migration with generated identity, canonical email uniqueness, role constraints and database creation timestamp
+- [x] 3.1 — Create user model/migration with generated identity, canonical email uniqueness, role constraints and database creation timestamp
 - [x] 3.1 RED — Write and execute PostgreSQL schema/model/migration tests (19 expected failures; 22 existing tests pass; no setup errors)
-- [ ] 3.1 — Review RED, approve GREEN, implement the user model/migration and verify regressions
+- [x] 3.1 — Review RED, approve GREEN, implement the user model/migration and verify regressions (19 user cases and all 41 regression cases pass)
+- [ ] 3.1 — Review GREEN and approve committing before proceeding to 3.2
 - [ ] 3.2 — Password hashing and verification, including wrong-password and malformed-hash cases
 - [ ] 3.3 — Registration and duplicate-email handling; finalize remaining schemas/errors before RED
 - [ ] 3.3 — Verify customer-only registration, rollback and coordinated duplicate-email races using independent PostgreSQL connections
@@ -75,11 +76,15 @@ Dependencies: Foundation; user model and migration are included in this stage.
 - [ ] 3.7 — Administrator authorization using the current database role; test dependencies without implementing event endpoints
 - [ ] 3.8 — Controlled local administrator CLI without public role assignment, default passwords or silent promotion of existing customers
 
-Current checkpoint: 3.1 RED is ready for review. No User model or revision has
-been added. Tests reject direct noncanonical email writes; application input
-normalization is implemented in later authentication checkpoints. Migration
-round-trips run serially against the guarded test database, require an empty
-users table and restore the starting revision. No dependencies were added.
+Current checkpoint: 3.1 GREEN is verified and awaiting review. The approved tests
+are unchanged: all 19 user cases pass; the full suite passes all 41 cases with one
+existing Starlette/HTTPX warning. Explicit Alembic upgrade/downgrade/re-upgrade and
+check commands pass, including metadata comparison with types/defaults. Cleanup
+restored the test database to its original base revision; development is unchanged.
+The CI-style pre-migrated starting state also passes all 41 cases and preserves
+head without test rows before outer cleanup restores base.
+Application input normalization belongs to later authentication checkpoints.
+No dependencies were added. The database-timeout follow-up above remains open.
 
 Exit criteria:
 Protected endpoints can reliably identify users and enforce roles.
