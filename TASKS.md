@@ -285,7 +285,8 @@ Dependencies: Completed backend and frontend.
 - [x] Complete README
 - [x] Review and refresh Stage 7 screenshots from the actual browser
 - [x] Record actual test results
-- [ ] Verify AI attribution in Git history
+- [x] Verify all known AI-assisted declarations on the rewritten branch
+- [ ] Confirm AI provenance of the two uncertain commits
 - [ ] Verify complete prompt histories
 - [x] Reconcile README claims with actual implementation, test and AI-history evidence
 - [x] Verify submission route: public repository anonymously cloneable
@@ -296,20 +297,26 @@ Exit criteria:
 The project is reproducible, tested and ready for assessment.
 
 Functional verification and compliance evidence: docs/SUBMISSION_READINESS.md.
-Attribution audit completed for 78 commits; correction still requires approval.
+The historical 78-commit attribution audit is retained. The approved 15-message
+repair is verified across all 83 pre-rewrite commits; 32 RED/GREEN pairs and every
+tree/identity/date/description are preserved. The two uncertain messages remain
+unattributed. Only publication requires separate approval.
 Recovered ChatGPT records and exact remaining history gaps: prompts/README.md.
-Complete histories and attribution compliance remain unchecked above. The
+Complete history review and uncertain-commit provenance remain open above; known
+AI-assisted attribution formatting is verified. The
 database-timeout follow-up remains open. Final-verification changes are not pushed;
 the stage exit criterion is not met until submission compliance is resolved.
 
 Final remediation: both capped Research responses are recovered from the owner's
-original files; five newer native Research turns and 1,838 user-visible Codex
+original files; five newer native Research turns and 1,871 user-visible Codex
 records are preserved with explicit provenance, cutoffs and omissions. Controlled
 attribution repair is prepared in docs/FINAL_GIT_OPERATIONS.md, with a verified
 recovery bundle, 11 backup refs and a proposed 81-commit mapping preserving all
-32 RED/GREEN pairs. No history rewrite is authorized or executed. Final evidence
-files remain uncommitted; active-tail capture and owner history/provenance
-confirmation remain pending. The database-timeout follow-up stays open.
+32 RED/GREEN pairs. The owner subsequently approved all 15 corrections, including `1adad9b`, and
+the local rewrite is verified in docs/ATTRIBUTION_REPAIR_VERIFICATION.json. The
+prepared evidence and a native continuation were committed before refreshed
+backups and repair. Owner history/provenance confirmation and final-tail capture
+remain pending; publication is not authorized. The database-timeout follow-up stays open.
 
 ## Implementation Rules
 

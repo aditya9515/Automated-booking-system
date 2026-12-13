@@ -1,72 +1,75 @@
-# Final Git operations — prepared, not executed
+# Final Git operations — local repair verified, publication withheld
 
-Baseline: `chore/final-verification` at `2c1da0cf869370730b45bfdf8e7699f736cb0fe4`.
-The application remains unchanged. Recovery and preparation files are deliberately
-left for review before the final evidence commit and authorized history repair.
+The owner explicitly authorized all 15 historical message corrections, including
+`1adad9b`, superseding the earlier instruction to leave it unchanged. Only
+`chore/final-verification` was rewritten locally. No push, merge or submission occurred.
 
-## Recovery protection already verified
+## Completed local operations
 
-- All 11 local branch heads were copied to
-  `refs/backups/attribution-20261213T071950Z/<original-branch>` atomically.
-  Original branch heads were compared before/after and are unchanged.
-- A complete `pre-attribution.bundle` was created under the owner's private
-  `.codex/backups/incubyte-attribution/20261213T071950Z/` directory, outside the
-  repository. SHA-256:
-  `a1223362885be95154004598ffafdde76d7e4c1c8602109849c95ec0be25aebc`.
-- `git bundle verify` passed. A separate mirror clone restored the current HEAD
-  and all 11 branch heads exactly. The bundle and restore-check mirror are retained.
-  This is a pre-repair recovery bundle, not the final submission bundle: it does
-  not contain currently uncommitted recovery/evidence files.
+1. Prepared evidence and recovered histories were committed at original
+   `0beb84d96fd78e868b20055c75df5e36fa14b8b4`; an authorized conversation continuation
+   was committed at original `dda859f455f9c39e36b6f7eab237487f03d1d7ba`.
+   Both raw messages were verified with the canonical Codex declaration and exactly
+   two preceding empty lines. Their rewritten IDs are in the executed mapping.
+2. All 11 branch heads were backed up under `refs/backups/attribution-20261213T073749Z/`.
+   The refreshed private bundle and a mirror restore verified HEAD and all 11 heads.
+   Bundle: `%USERPROFILE%\.codex\backups\incubyte-attribution\20261213T073749Z\pre-attribution.bundle`.
+   SHA-256: `b5d191711c6594616b51f920674320410b88978a1540a768c309f2e79b6f97ad`. Earlier backup refs/bundles remain intact.
+3. Git commit objects were written from exact verified payload bytes. An atomic
+   expected-old-value ref update moved only the approved branch from
+   `dda859f455f9c39e36b6f7eab237487f03d1d7ba` to `b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7`.
+   The full HEAD tree was identical immediately before and after the ref update.
+4. All 83 old/new commits were read back and verified.
+   Every tree, author/committer identity and date, other non-parent header, subject
+   and non-attribution message byte is unchanged. Parent order and all 32 RED/GREEN
+   pairs are intact. Exactly 15 messages changed. All 81 known AI-assisted commits
+   have canonical declarations with exactly two preceding empty lines (82 declarations
+   because one commit retains both actual AI tools). The two uncertain messages
+   received no attribution. Ten other project branch heads stayed unchanged.
+5. The executed mappings and this receipt are recorded in a subsequent documentation
+   commit; that adds evidence after the verified 83-commit rewrite and is not a
+   modification of any mapped commit tree. Application source/tests are unchanged.
 
-## One controlled message-only repair
+[Executed JSON mapping](ATTRIBUTION_REPAIR_EXECUTED_MAP.json),
+[executed CSV mapping](ATTRIBUTION_REPAIR_EXECUTED_MAP.csv), and
+[verification results](ATTRIBUTION_REPAIR_VERIFICATION.json) contain actual IDs.
+The earlier 81-commit proposal is retained as preparation evidence; it is not the
+executed mapping. Historical CI SHAs and native conversation text are not rewritten.
 
-[JSON mapping](ATTRIBUTION_REPAIR_MAP.json) and [CSV mapping](ATTRIBUTION_REPAIR_MAP.csv)
-cover all 81 baseline commits. Candidate IDs were computed in memory from exact
-Git commit bytes; candidate payloads remain in private files. No rewritten commit
-objects were inserted into the project object database and no project branch ref
-was moved. Proposed baseline HEAD: `5d8e80286e21dd2c997f333e13dbb07064f855bb`.
+## Publication commands — do not run without separate approval
 
-Only these 15 messages change: `1df4e15`, `0032c20`, `d4a116f`, `6cdd56c`,
-`cf7beca`, `0505381`, `7284bb6`, `9e8bfe0`, `8a608f5`, `6cecf23`, `91c64aa`,
-`c0d861b`, `fed8b78`, `6205243`, `1adad9b`.
+Read-only remote inspection found no `refs/heads/chore/final-verification` and
+found `main` at `4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec`. Recheck immediately
+before publication. Run from the repository root in PowerShell.
 
-The repair closes the malformed email bracket in `6cdd56c` and inserts exactly
-two empty lines before each existing co-author declaration in the selected
-messages. Both actual tool declarations in `1df4e15` are retained. No subject or
-description text is changed. The two uncertain messages, `1d3acd2` and `806d767`,
-receive no attribution; a descendant ID may still change with its parent ID.
+First publish the new verification branch only, after approval:
 
-For every mapped candidate, the tree ID, author/committer headers, dates and other
-non-parent headers are byte-identical. Parent ordering and topological ordering
-are preserved. All 32 original RED/GREEN pairs map in the same order. No affected
-signed commit was encountered. Raw-message spacing was verified programmatically
-on the proposed payloads, without Git's default message cleanup.
+```powershell
+git switch chore/final-verification
+git status --short
+$finalSubmissionHead = git rev-parse HEAD
+git ls-remote --heads origin refs/heads/chore/final-verification refs/heads/main
+git push --set-upstream origin chore/final-verification
+git ls-remote --heads origin refs/heads/chore/final-verification
+```
 
-## Proposed final operations
+The remote branch SHA must equal `$finalSubmissionHead`. If the verification
+branch has appeared or remote main changed, stop and review the new remote state;
+do not substitute an unguarded force push. Check the
+[Backend tests workflow](https://github.com/aditya9515/Automated-booking-system/actions/workflows/backend.yml)
+for that exact final SHA and wait for success. No hosted result is claimed before
+the approved push. GitHub CLI is not installed locally; no new tool is required.
 
-1. Finish the active conversation's final history snapshot and review the privacy
-   disclosures. Commit only the prepared histories/documentation with the canonical
-   Codex declaration and exactly two preceding empty lines, using
-   `git commit --cleanup=verbatim -F <message-file>`. Verify its raw stored message.
-2. Refresh the backup refs and verified bundle at the resulting HEAD. Extend the
-   mapping for new evidence commits; do not apply a stale-baseline plan. Keep the
-   final mapping outside the commits it maps to avoid a self-referential artifact.
-3. **Only after explicit authorization:** verify the expected HEAD, branch, clean
-   index/worktree and absence of active Git writers/locks; write the verified
-   candidate commit payloads as commit objects; atomically compare-and-swap only
-   the approved branch ref from its expected old HEAD to the mapped new HEAD.
-   Do not run interactive rebase, squash, recreate trees or change identity/date
-   environment variables. Abort on any mismatch.
-4. Verify every old/new tree, unchanged headers/descriptions, complete parent
-   order, all 32 RED/GREEN pairs and every raw attribution declaration. Confirm
-   the two uncertain messages are untouched and the working tree is unchanged.
-   Retain old-to-new mapping and backups. Historical CI SHA references and native
-   conversation contents remain historical evidence; do not rewrite those records.
-5. Publishing is a separate approval. Only if explicitly authorized, publish the
-   approved corrected branch with an exact expected-remote-SHA lease, verify hosted
-   CI at the final submitted SHA, and obtain any required merge/submission approval.
-   Do not force-push main or another branch as an incidental part of repair.
+Only after a separate explicit approval to replace default-branch history and
+successful final-SHA CI, the exact currently expected-main lease command is:
 
-The requested repair includes `1adad9b`; execution approval must explicitly
-supersede the earlier instruction to leave it unchanged. No rewrite, force-push,
-merge or submission has been performed.
+```powershell
+git push --force-with-lease=refs/heads/main:4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec origin chore/final-verification:refs/heads/main
+git ls-remote --heads origin refs/heads/main
+```
+
+This main update has not been authorized or executed. A normal merge with old
+main would retain the old defective ancestry; it does not publish a solely
+corrected history. Keep all recovery refs and bundles, and never use `--force`,
+`--mirror` or deletion commands as substitutes. Submit only after the owner has
+reviewed the final history/privacy disclosures and the final public SHA/CI result.

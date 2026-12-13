@@ -4,7 +4,17 @@ Snapshot: `4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec`; all 78 reachable commits, 
 
 61 commits conform; 15 have spacing departures; 2 have no declaration. The two missing declarations require provenance confirmation rather than invented AI attribution.
 
-## Findings
+## Current resolution
+
+The table below is the retained historical audit, not the state of rewritten HEAD.
+The owner authorized all 15 formatting corrections, explicitly including `1adad9b`.
+All are repaired locally and verified across an 83-commit old/new mapping; every
+tree, identity/date, description and all 32 RED/GREEN pairs are preserved. All 81
+known AI-assisted commits pass exact raw formatting. The two uncertain messages
+remain unchanged and unattributed. See [executed mapping](ATTRIBUTION_REPAIR_EXECUTED_MAP.json)
+and [verification](ATTRIBUTION_REPAIR_VERIFICATION.json). No publication occurred.
+
+## Historical findings
 
 - `6cdd56c`: the Codex email declaration lacks its closing `>` and has one preceding empty line.
 - Spacing departures: `1df4e15`, `0032c20`, `d4a116f`, `6cdd56c`, `cf7beca`, `0505381`, `7284bb6`, `9e8bfe0`, `8a608f5`, `6cecf23`, `91c64aa`, `c0d861b`, `fed8b78`, `6205243`, `1adad9b`.
@@ -13,7 +23,7 @@ Snapshot: `4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec`; all 78 reachable commits, 
 - `1d3acd2` (first commit) and `806d767` ("file structure got missed") contain no declaration. The first adds only the one-line repository heading `# Automated-booking-system`. The latter adds four empty application/test package files, with zero lines of code. The recovered records do not conclusively establish AI involvement in those exact changes; do not infer it solely from adjacent commits. Confirmation from the author or original session evidence remains necessary before adding attribution.
 - The earlier 16 authentication commits retain compliant formatting. Existing TDD inspection found 32 ordered RED/GREEN pairs; no GREEN commit changed its corresponding approved tests. Historical execution spot-check: four intended RED failures at `54cf8d7`, then the same four passing tests at `18957bb`.
 
-## Smallest safe correction (not executed)
+## Historical preparation strategy (subsequently authorized and executed locally)
 
 After explicit authorization, create a backup ref and inventory each old commit's tree, parent order, author, committer, timestamps and full message. Recreate Git commit objects in existing topological order, altering only malformed declarations and required blank lines, using verbatim message bytes. Retain subjects, descriptions, identities, dates and every tree ID. Recreate descendant parent links as necessary, then programmatically compare all old/new trees and metadata, verify every raw message and all RED/GREEN pair order before updating the intended branch. No source edits, squash or test changes are required.
 
@@ -24,7 +34,7 @@ Preparation is now complete in [Final Git operations](FINAL_GIT_OPERATIONS.md):
 The proposed [81-commit mapping](ATTRIBUTION_REPAIR_MAP.json) changes only the
 15 selected messages and preserves all trees, identities, dates, descriptions and
 32 RED/GREEN pairs. Candidate IDs are previews, not written Git commit objects;
-the two uncertain messages remain unchanged. Execution still requires approval.
+the two uncertain messages remain unchanged. Execution was subsequently approved and verified; publication still requires separate approval.
 
 ## Every commit
 

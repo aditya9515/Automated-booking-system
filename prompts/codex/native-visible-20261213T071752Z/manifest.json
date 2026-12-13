@@ -2032,8 +2032,54 @@
         "world_state:": 1
       },
       "scope": "Append-only original user-visible native records after the earlier frozen snapshot; no synthetic records inserted"
+    },
+    {
+      "filename": "rollout-2026-12-12T15-53-46-01a268f2-e4a6-7233-9a8c-46cbef45cca6_01a269c7-b935-7eb1-a7c9-fd889afde39a-continuation-20261213T074249Z.jsonl",
+      "sourceFilename": "rollout-2026-12-12T15-53-46-01a268f2-e4a6-7233-9a8c-46cbef45cca6_01a269c7-b935-7eb1-a7c9-fd889afde39a.jsonl",
+      "sourcePrefixBytes": 40520620,
+      "sourcePrefixSha256": "2a381378e2995582e2a6e05b5273fd0a44956bce7ff8f43071a0395ca05c2c63",
+      "sourceEndBytes": 40787887,
+      "sourceFullSha256AtCutoff": "4f4e9e6c7bece5361ad230eecab4f97f514889703132adc3acb4d3544c8bd5a8",
+      "originalTailSha256": "3c4905710e5ca6a1e16e7282169a151cca6b62cdb4f561292839fd6f14d89f42",
+      "storedSha256": "8c3d20192ef6fcaf3cd77fc7b80aa4eef83e067c2206f2ac14b31dc9d385f435",
+      "retainedRecordCount": 14,
+      "originalLineNumbers": [
+        8160,
+        8164,
+        8170,
+        8183,
+        8184,
+        8187,
+        8194,
+        8196,
+        8208,
+        8211,
+        8220,
+        8221,
+        8225,
+        8231
+      ],
+      "firstRetainedTimestamp": "2026-12-13T07:37:31.807Z",
+      "lastRetainedTimestamp": "2026-12-13T07:42:48.243Z",
+      "privacyRedactions": {
+        "localUserPaths": 14,
+        "personalNames": 0,
+        "personalEmails": 0,
+        "credentialTokens": 0,
+        "credentialHashes": 0,
+        "databaseCredentials": 0
+      },
+      "omittedRecordTypes": {
+        "event_msg:item_completed": 29,
+        "event_msg:token_count": 6,
+        "response_item:reasoning": 16,
+        "token_usage_record:": 6,
+        "response_item:message": 2,
+        "world_state:": 2
+      },
+      "scope": "Append-only original user-visible native records after the earlier frozen snapshot; no synthetic records inserted"
     }
   ],
-  "finalRetainedTimestamp": "2026-12-13T07:37:31.105Z",
-  "totalRetainedRecords": 1857
+  "finalRetainedTimestamp": "2026-12-13T07:42:48.243Z",
+  "totalRetainedRecords": 1871
 }

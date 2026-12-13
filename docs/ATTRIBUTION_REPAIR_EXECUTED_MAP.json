@@ -1,0 +1,1569 @@
+{
+  "status": "EXECUTED LOCALLY AND VERIFIED; not published",
+  "baselineHead": "dda859f455f9c39e36b6f7eab237487f03d1d7ba",
+  "branch": "refs/heads/chore/final-verification",
+  "backupNamespace": "refs/backups/attribution-20261213T073749Z/",
+  "bundleFileName": "pre-attribution.bundle",
+  "bundleSha256": "b5d191711c6594616b51f920674320410b88978a1540a768c309f2e79b6f97ad",
+  "bundleVerifyPassed": true,
+  "mirrorRestorePassed": true,
+  "backedUpBranchHeads": 11,
+  "messageCorrections": 15,
+  "uncertainMessagesUntouched": [
+    "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43",
+    "806d7672ff7ca6557d779607e6f5c0720885cd5e"
+  ],
+  "commitCount": 83,
+  "proposedHead": "b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7",
+  "redGreenPairCount": 32,
+  "commits": [
+    {
+      "old": "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43",
+      "new": "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43",
+      "tree": "9a69e0db2921278311fe3dbe48189cb82f664158",
+      "subject": "first commit",
+      "messageChanged": false,
+      "parentChanged": false,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [],
+      "newParents": []
+    },
+    {
+      "old": "1df4e158d906b942ce907ad26c6f229770493356",
+      "new": "aa69c22c0216f0cbe8bbe55fa3481a36c28c1c40",
+      "tree": "fc64ed299f702fa188a0ea348750be422b8c526c",
+      "subject": "docs: establish initial architecture and project design",
+      "messageChanged": true,
+      "parentChanged": false,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43"
+      ],
+      "newParents": [
+        "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43"
+      ]
+    },
+    {
+      "old": "0032c2057499a60fe84fe054fc990df22be2556a",
+      "new": "395951edb5252429f5d6f81278eca2d2a6b6952b",
+      "tree": "6fe9e2d323c6fd391c04ca8628909e250244ff5f",
+      "subject": "chore: initialize Python backend environment",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "1df4e158d906b942ce907ad26c6f229770493356"
+      ],
+      "newParents": [
+        "aa69c22c0216f0cbe8bbe55fa3481a36c28c1c40"
+      ]
+    },
+    {
+      "old": "806d7672ff7ca6557d779607e6f5c0720885cd5e",
+      "new": "6ef6a5c2366360236f11c8b93624c279adc3ac06",
+      "tree": "1a6bf22dc507ee9b51ecde754c98324596e1fd12",
+      "subject": "file structure got missed",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0032c2057499a60fe84fe054fc990df22be2556a"
+      ],
+      "newParents": [
+        "395951edb5252429f5d6f81278eca2d2a6b6952b"
+      ]
+    },
+    {
+      "old": "d4a116f821d597ac939f6175ca4653a2d65ae3b9",
+      "new": "01af2d2e3633c825556c0065fc1d203b05170ef7",
+      "tree": "c435fac216340980cef32abfb80cbc147677502e",
+      "subject": "test: define FastAPI bootstrap behavior",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "806d7672ff7ca6557d779607e6f5c0720885cd5e"
+      ],
+      "newParents": [
+        "6ef6a5c2366360236f11c8b93624c279adc3ac06"
+      ]
+    },
+    {
+      "old": "6cdd56caf733c0353c973e41bd95f27cea9e9545",
+      "new": "93973f684c521f44430ecb5f4d1a4d215d5925a0",
+      "tree": "8098821cfe48be66d87b00798ce90a2bedb7e83d",
+      "subject": "feat: bootstrap FastAPI application with health endpoint",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "d4a116f821d597ac939f6175ca4653a2d65ae3b9"
+      ],
+      "newParents": [
+        "01af2d2e3633c825556c0065fc1d203b05170ef7"
+      ]
+    },
+    {
+      "old": "cf7becadf47935900fabf5438144e06bcbdf546c",
+      "new": "9a925e82715f6e3deab9465d30526e97e534f7e2",
+      "tree": "69504dac7be498335ce1791a6070ad075172180f",
+      "subject": "test: define database environment configuration behavior",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6cdd56caf733c0353c973e41bd95f27cea9e9545"
+      ],
+      "newParents": [
+        "93973f684c521f44430ecb5f4d1a4d215d5925a0"
+      ]
+    },
+    {
+      "old": "05053819607f2fb8ec254e431b66c19a8cd77e51",
+      "new": "c2f96fdf2ddb9cb03065878dd45e2d5573a72195",
+      "tree": "a05c30ae75feef24ec3ffb17ab33f5ec74438a20",
+      "subject": "feat: implement database environment configuration",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "cf7becadf47935900fabf5438144e06bcbdf546c"
+      ],
+      "newParents": [
+        "9a925e82715f6e3deab9465d30526e97e534f7e2"
+      ]
+    },
+    {
+      "old": "7284bb6775a726b509a779a472d070598b34448c",
+      "new": "14f01d6053081799215c55eba45f56a34720cb07",
+      "tree": "5112aef49aa37c3a56b6d65131e057d1a9f18100",
+      "subject": "chore: provision PostgreSQL development and test infrastructure",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "05053819607f2fb8ec254e431b66c19a8cd77e51"
+      ],
+      "newParents": [
+        "c2f96fdf2ddb9cb03065878dd45e2d5573a72195"
+      ]
+    },
+    {
+      "old": "9e8bfe0a62a9f9dd4ee1c63e36835b6eb8ef2313",
+      "new": "de75237b02c6215dd367d46bd2e9eaa62348f832",
+      "tree": "4f73febdf0b0df816d8015b2bdea2690228facf4",
+      "subject": "test: define PostgreSQL engine and connectivity requirements",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "7284bb6775a726b509a779a472d070598b34448c"
+      ],
+      "newParents": [
+        "14f01d6053081799215c55eba45f56a34720cb07"
+      ]
+    },
+    {
+      "old": "8a608f5ec37f5b93254c0bbf527f2fdee29805a8",
+      "new": "db888d12ef188b7965f83ad500ed887ca20a630a",
+      "tree": "f2d256af5e7ac765ec42a64940154b49856d7a9b",
+      "subject": "feat: implement PostgreSQL database engine",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "9e8bfe0a62a9f9dd4ee1c63e36835b6eb8ef2313"
+      ],
+      "newParents": [
+        "de75237b02c6215dd367d46bd2e9eaa62348f832"
+      ]
+    },
+    {
+      "old": "6cecf2319f017f5766d5f08ec5974dfdb0e9f4ff",
+      "new": "83557930796b3d7f2cd7856946ad17557393b55a",
+      "tree": "d3978802c3e135c1875df9f75ee8ba9fbbbc5b87",
+      "subject": "test: define database session lifecycle requirements",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "8a608f5ec37f5b93254c0bbf527f2fdee29805a8"
+      ],
+      "newParents": [
+        "db888d12ef188b7965f83ad500ed887ca20a630a"
+      ]
+    },
+    {
+      "old": "91c64aa4e46905d9f985b73f459446da1299e22c",
+      "new": "992444f7412fea12a8359c3b7b814572a52259d9",
+      "tree": "eeb58be0f0ff4674c9ca00a33da3db1107052c50",
+      "subject": "feat: implement SQLAlchemy session management",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6cecf2319f017f5766d5f08ec5974dfdb0e9f4ff"
+      ],
+      "newParents": [
+        "83557930796b3d7f2cd7856946ad17557393b55a"
+      ]
+    },
+    {
+      "old": "c0d861b38bf8795940563a494312815314c04219",
+      "new": "54c3c8ded2d7cbd1003722c0eaa779f67f8e5711",
+      "tree": "6e6c4fc56a065c3f97e57b18c8cedfc0d84b40c8",
+      "subject": "test: verify PostgreSQL transaction boundaries",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "91c64aa4e46905d9f985b73f459446da1299e22c"
+      ],
+      "newParents": [
+        "992444f7412fea12a8359c3b7b814572a52259d9"
+      ]
+    },
+    {
+      "old": "fed8b789208cb489f4be4561030027553a89bf2c",
+      "new": "63066790919b5465476b6ad18bd3f40039abd5a4",
+      "tree": "e86c120a45c08d15aef2b1e963be9691b29cff1d",
+      "subject": "chore: initialize Alembic migration infrastructure",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "c0d861b38bf8795940563a494312815314c04219"
+      ],
+      "newParents": [
+        "54c3c8ded2d7cbd1003722c0eaa779f67f8e5711"
+      ]
+    },
+    {
+      "old": "620524373601704e36939d5250d0a95a98a53a47",
+      "new": "2cf2d65bd0546ca82fe0b8b2364c30b94aaaabc9",
+      "tree": "b51111fa9b86beba2abf2d52332980b03e07aeab",
+      "subject": "ci: configure backend continuous integration",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "fed8b789208cb489f4be4561030027553a89bf2c"
+      ],
+      "newParents": [
+        "63066790919b5465476b6ad18bd3f40039abd5a4"
+      ]
+    },
+    {
+      "old": "16e634a47022b05fc40f7beb87d4f92e82dff086",
+      "new": "6272c4293aaff9816314731a37a78a0529710fb7",
+      "tree": "0d5595405c3af21a294f2e45b8a4e6a1d0f1e601",
+      "subject": "test(auth): define user model and migration integration tests",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "620524373601704e36939d5250d0a95a98a53a47"
+      ],
+      "newParents": [
+        "2cf2d65bd0546ca82fe0b8b2364c30b94aaaabc9"
+      ]
+    },
+    {
+      "old": "6bdfa8a2daf2199c8070b09f368da2a6318d156e",
+      "new": "1fe9763c7f7d661190a4ec30beabfb179ebae152",
+      "tree": "43094b4c46873ed3406803c9cfb2e4990500bbb2",
+      "subject": "feat(auth): implement user model and database migration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "16e634a47022b05fc40f7beb87d4f92e82dff086"
+      ],
+      "newParents": [
+        "6272c4293aaff9816314731a37a78a0529710fb7"
+      ]
+    },
+    {
+      "old": "468d460c88696d50faf46e0adfcc2e676365c3f3",
+      "new": "e756e9925a8663d47aa14f987903642ceb072e1f",
+      "tree": "2b52d83bdba73fada5804951326cdf43e77c4fb4",
+      "subject": "test(auth): define password hashing and verification requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6bdfa8a2daf2199c8070b09f368da2a6318d156e"
+      ],
+      "newParents": [
+        "1fe9763c7f7d661190a4ec30beabfb179ebae152"
+      ]
+    },
+    {
+      "old": "4995999961c4ff520d1df346d85bf85cbc9392b5",
+      "new": "40589f655fdfcd4e707ae8d370f924725cb1b969",
+      "tree": "f64794b73b0f7628b301bf8167a8c965ac7e7c62",
+      "subject": "feat(auth): implement secure password hashing and verification",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "468d460c88696d50faf46e0adfcc2e676365c3f3"
+      ],
+      "newParents": [
+        "e756e9925a8663d47aa14f987903642ceb072e1f"
+      ]
+    },
+    {
+      "old": "43474ba1c2b00a66a483ca870da4d90f6958c211",
+      "new": "34af8f8e92cf4176e535556e75eb73410d4faf41",
+      "tree": "7e3e6fb9550e6d924db245b0d285d0b5e3fd6550",
+      "subject": "test(auth): define user registration requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "4995999961c4ff520d1df346d85bf85cbc9392b5"
+      ],
+      "newParents": [
+        "40589f655fdfcd4e707ae8d370f924725cb1b969"
+      ]
+    },
+    {
+      "old": "93789edb6640da7c1e998a0a14b65b006af78fef",
+      "new": "0e77e97b60bdc6811d35130bbda5230029a9b387",
+      "tree": "93b136bdf88fa416a7f61235324318e5da4972f7",
+      "subject": "feat(auth): implement secure user registration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "43474ba1c2b00a66a483ca870da4d90f6958c211"
+      ],
+      "newParents": [
+        "34af8f8e92cf4176e535556e75eb73410d4faf41"
+      ]
+    },
+    {
+      "old": "79143dfb076b69581d866c87e990380b91c152c4",
+      "new": "0aa78a288377bda08aafb95f122744ce91e107b0",
+      "tree": "9b1c800042d51d73d1b1f2a838c867931c63ab65",
+      "subject": "test(auth): define login and JWT issuance requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "93789edb6640da7c1e998a0a14b65b006af78fef"
+      ],
+      "newParents": [
+        "0e77e97b60bdc6811d35130bbda5230029a9b387"
+      ]
+    },
+    {
+      "old": "7c42439e645f51e091aab502b03200f1f30789a7",
+      "new": "a1a1bfe83f2dee6352181746c06c36e2486c5969",
+      "tree": "678e24c9b5436f6b11fd9a2b196d1cba624be723",
+      "subject": "feat(auth): implement login and JWT issuance",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "79143dfb076b69581d866c87e990380b91c152c4"
+      ],
+      "newParents": [
+        "0aa78a288377bda08aafb95f122744ce91e107b0"
+      ]
+    },
+    {
+      "old": "c160fbcaf87f554f0799ee6511815bcb13a06358",
+      "new": "cae833fb2f33f9abe433b2fed8a2849776050f89",
+      "tree": "8bb626a1adc850bb2195c271a4b52eca464cec92",
+      "subject": "test(auth): define JWT validation and current-user requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "7c42439e645f51e091aab502b03200f1f30789a7"
+      ],
+      "newParents": [
+        "a1a1bfe83f2dee6352181746c06c36e2486c5969"
+      ]
+    },
+    {
+      "old": "bf94951271eb59896b2bf91f3bce34ef36f3f684",
+      "new": "fd16ed080d1b404e074a1e0a5f9f34850f14f73a",
+      "tree": "7ad91bb74ef5c41da2627bc7a5b309a8f502f7bd",
+      "subject": "feat(auth): implement JWT validation and current-user identification",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "c160fbcaf87f554f0799ee6511815bcb13a06358"
+      ],
+      "newParents": [
+        "cae833fb2f33f9abe433b2fed8a2849776050f89"
+      ]
+    },
+    {
+      "old": "e851092643f4dc3293d7e669cb61cdf5ebe0724d",
+      "new": "e1e3e072f8e25aebf7c454c2dc041e1e5448ca5c",
+      "tree": "fb225edf36f5ff56301b859703769bd060e8e429",
+      "subject": "test(auth): define administrator authorization requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "bf94951271eb59896b2bf91f3bce34ef36f3f684"
+      ],
+      "newParents": [
+        "fd16ed080d1b404e074a1e0a5f9f34850f14f73a"
+      ]
+    },
+    {
+      "old": "a9bb96dd5807abed54a9c947b7de6c35215e094f",
+      "new": "ddde5d29b7f9753509e02f6e3d5b2b26df4ecc0f",
+      "tree": "40e6aac329531667d3305b0eb5c4fe406f25ed02",
+      "subject": "feat(auth): implement administrator authorization",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "e851092643f4dc3293d7e669cb61cdf5ebe0724d"
+      ],
+      "newParents": [
+        "e1e3e072f8e25aebf7c454c2dc041e1e5448ca5c"
+      ]
+    },
+    {
+      "old": "36a38cbeada6f1949a2992729656d7bc79bced6b",
+      "new": "aad53f119e47b700e010a8ae9cb750b6c8dfd1d3",
+      "tree": "fd7a8e4ebda43b2760c1a47aa1ce06380eca8454",
+      "subject": "test(auth): define secure administrator provisioning requirements",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "a9bb96dd5807abed54a9c947b7de6c35215e094f"
+      ],
+      "newParents": [
+        "ddde5d29b7f9753509e02f6e3d5b2b26df4ecc0f"
+      ]
+    },
+    {
+      "old": "d2de6bfff7442817c556edb6de9c06a13a72cd13",
+      "new": "bc120ccee15268ce4b6d3186c46f1e29de2d415a",
+      "tree": "58f622049d87d2271bf6d171e4b86b3aa7fe73bb",
+      "subject": "feat(auth): implement secure administrator provisioning CLI",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "36a38cbeada6f1949a2992729656d7bc79bced6b"
+      ],
+      "newParents": [
+        "aad53f119e47b700e010a8ae9cb750b6c8dfd1d3"
+      ]
+    },
+    {
+      "old": "fa2b4f807f0929dee53b34107423a1d3fbf7cca0",
+      "new": "668070b2a1a399dfea9247da8b81ac6e00c1ee2b",
+      "tree": "54327ebd5b7ca5ffd31e1c27b7de43a2ebca7881",
+      "subject": "test(auth): define JWT signing-key error response regression",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "d2de6bfff7442817c556edb6de9c06a13a72cd13"
+      ],
+      "newParents": [
+        "bc120ccee15268ce4b6d3186c46f1e29de2d415a"
+      ]
+    },
+    {
+      "old": "80dff45665b69f49404ad9d96ad892562649df99",
+      "new": "ac20b790c716703818e6ca63b633e8848a468265",
+      "tree": "cec82cdf0fe03da6ea21f73fbfd3a99f6a72659f",
+      "subject": "fix(auth): handle unsupported JWT signing-key errors",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "fa2b4f807f0929dee53b34107423a1d3fbf7cca0"
+      ],
+      "newParents": [
+        "668070b2a1a399dfea9247da8b81ac6e00c1ee2b"
+      ]
+    },
+    {
+      "old": "1adad9bd31379eb496cd1368cb4ffe02a8242155",
+      "new": "a3401067a05a2129b1be4e564b7fae9f7ebc1d31",
+      "tree": "06c327ca2617c76d221359858e4f769637b96ee8",
+      "subject": "test(events): define event model and migration requirements",
+      "messageChanged": true,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "80dff45665b69f49404ad9d96ad892562649df99"
+      ],
+      "newParents": [
+        "ac20b790c716703818e6ca63b633e8848a468265"
+      ]
+    },
+    {
+      "old": "e4026bc785e3e9834b1fd395b037eda7da3b189a",
+      "new": "e27a8943b1e61223338196490f803f342768a625",
+      "tree": "d5b2c3fc981fba760a44a134add43578818fd120",
+      "subject": "feat(events): implement event model and database migration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "1adad9bd31379eb496cd1368cb4ffe02a8242155"
+      ],
+      "newParents": [
+        "a3401067a05a2129b1be4e564b7fae9f7ebc1d31"
+      ]
+    },
+    {
+      "old": "54cf8d73f10aabf2bea4567b5c71fd56e78f18b7",
+      "new": "0f10f251e0fbf230d61b1ab1e11d005638ad2c91",
+      "tree": "e6b49cdc2d6caa9cc42650749e6b48ef2aa03c6a",
+      "subject": "test(events): define administrator event creation contract",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "e4026bc785e3e9834b1fd395b037eda7da3b189a"
+      ],
+      "newParents": [
+        "e27a8943b1e61223338196490f803f342768a625"
+      ]
+    },
+    {
+      "old": "18957bb8b55e888e80c511d42004261e23586dc5",
+      "new": "80fae1c5f89be245a30a388fb6cd16a08fe8ff29",
+      "tree": "f8ebc37e3a89900b14d84991937f079ab2ecbde0",
+      "subject": "feat(events): implement administrator event creation",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "54cf8d73f10aabf2bea4567b5c71fd56e78f18b7"
+      ],
+      "newParents": [
+        "0f10f251e0fbf230d61b1ab1e11d005638ad2c91"
+      ]
+    },
+    {
+      "old": "e942abf11789a3ecdca45f3e77004509e3c6e328",
+      "new": "9065ad19d70f29b981bf4367459bd2fd97705921",
+      "tree": "9e177c68ddc21ca7b3464fa45f32cdce89a5900c",
+      "subject": "test(events): define authenticated upcoming event listing",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "18957bb8b55e888e80c511d42004261e23586dc5"
+      ],
+      "newParents": [
+        "80fae1c5f89be245a30a388fb6cd16a08fe8ff29"
+      ]
+    },
+    {
+      "old": "dde1cb93752e901fa8acbf7141b760f8186c4ac2",
+      "new": "577c34faf1a04d0decbe202000849a8c18b3b075",
+      "tree": "ff9909bc06d04f50a354f15aea429bb0127d1826",
+      "subject": "feat(events): list upcoming events for authenticated users",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "e942abf11789a3ecdca45f3e77004509e3c6e328"
+      ],
+      "newParents": [
+        "9065ad19d70f29b981bf4367459bd2fd97705921"
+      ]
+    },
+    {
+      "old": "6f01e258edbc5eaf76978919edb7b9ac175b1ee5",
+      "new": "93b5148f5625423b7b3b043e05b17ce3f5130e95",
+      "tree": "43e0cd3bd6f326e2acfeccf96ba499eff32a9953",
+      "subject": "test(events): define authenticated event search and filters",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "dde1cb93752e901fa8acbf7141b760f8186c4ac2"
+      ],
+      "newParents": [
+        "577c34faf1a04d0decbe202000849a8c18b3b075"
+      ]
+    },
+    {
+      "old": "5729203fee4c9c1736d7d5665883b26ca289de05",
+      "new": "14c15e537b9687d17b26757d601d30f04ccda4a3",
+      "tree": "615872363bc6bb942335f9441e493d09b770757b",
+      "subject": "feat(events): search upcoming events with database filters",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6f01e258edbc5eaf76978919edb7b9ac175b1ee5"
+      ],
+      "newParents": [
+        "93b5148f5625423b7b3b043e05b17ce3f5130e95"
+      ]
+    },
+    {
+      "old": "4c1000e5d20c8f64eabd5c7102ee137fd24dd485",
+      "new": "d9d18969637ac7754b685de6bc583d36b3930313",
+      "tree": "887e5c769ee0345a28ddf1dcfc71d4af0baad577",
+      "subject": "test(events): define administrator metadata updates",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "5729203fee4c9c1736d7d5665883b26ca289de05"
+      ],
+      "newParents": [
+        "14c15e537b9687d17b26757d601d30f04ccda4a3"
+      ]
+    },
+    {
+      "old": "0db694b735d82392d26ccf3ab0bd36e6042de3a7",
+      "new": "49265fd7eed1063e427eedcb890429c8b999baa7",
+      "tree": "5b8ae2dd1efd6a54de2162a82539a2ee2b20e389",
+      "subject": "feat(events): update event metadata without replacing seats",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "4c1000e5d20c8f64eabd5c7102ee137fd24dd485"
+      ],
+      "newParents": [
+        "d9d18969637ac7754b685de6bc583d36b3930313"
+      ]
+    },
+    {
+      "old": "0ef406dff4c21a4192115f64bca29c5544f24efb",
+      "new": "2d8c3b7a49cb75c52a7f0085fb18585d8846b948",
+      "tree": "7e31d76c26248e6f93e72fa48d8bbd89edf2d7be",
+      "subject": "test(events): define administrator event deletion",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0db694b735d82392d26ccf3ab0bd36e6042de3a7"
+      ],
+      "newParents": [
+        "49265fd7eed1063e427eedcb890429c8b999baa7"
+      ]
+    },
+    {
+      "old": "a52447ee4840e82da6fe459ab68e469e9de358a3",
+      "new": "c8f823828f2a1d53b2bfce566c22824b6590e6cf",
+      "tree": "e860df50d3cb2a3d796f9ba9ed9d3884a217682c",
+      "subject": "feat(events): delete eligible events through administrator access",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0ef406dff4c21a4192115f64bca29c5544f24efb"
+      ],
+      "newParents": [
+        "2d8c3b7a49cb75c52a7f0085fb18585d8846b948"
+      ]
+    },
+    {
+      "old": "176573f93ab690165104ef857f02b2fb89d2343e",
+      "new": "28ae1810a79a2a6c14e757a1abe72e6bf8796d71",
+      "tree": "4205276801dde99e0b0721a2f3d1b7f0a5422926",
+      "subject": "test(events): define atomic administrator seat additions",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "a52447ee4840e82da6fe459ab68e469e9de358a3"
+      ],
+      "newParents": [
+        "c8f823828f2a1d53b2bfce566c22824b6590e6cf"
+      ]
+    },
+    {
+      "old": "8763d1556c49d42b871c3cd0088b51def647ccc0",
+      "new": "5ffb3750324025b895e0443c8b431c710e860db6",
+      "tree": "96fe7509286bd6623004c7f761a45580fad0be89",
+      "subject": "feat(events): add seats with bounded atomic database updates",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "176573f93ab690165104ef857f02b2fb89d2343e"
+      ],
+      "newParents": [
+        "28ae1810a79a2a6c14e757a1abe72e6bf8796d71"
+      ]
+    },
+    {
+      "old": "57dbc67ca1204308ac1e73b94bb0c3d451abd76e",
+      "new": "ec886e8729b331db6da5b45986917ad225452e55",
+      "tree": "341cfb56c1359530e86fd9426d24eb8cfd418ae5",
+      "subject": "docs: record Stage 4 completion and verified deadline workflow",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "8763d1556c49d42b871c3cd0088b51def647ccc0"
+      ],
+      "newParents": [
+        "5ffb3750324025b895e0443c8b431c710e860db6"
+      ]
+    },
+    {
+      "old": "a6d2af75295197a05f6704d035d0121eb897e4ce",
+      "new": "e9ad6f3220603ed07d6ad0d409b29d2fb9753594",
+      "tree": "effbf6f276fe6aae9248aeaa6f76b80c928dc690",
+      "subject": "test(bookings): define booking persistence and migration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "57dbc67ca1204308ac1e73b94bb0c3d451abd76e"
+      ],
+      "newParents": [
+        "ec886e8729b331db6da5b45986917ad225452e55"
+      ]
+    },
+    {
+      "old": "5da3b1e3e6938a5af231ed9b51134a7dfa9ccd5c",
+      "new": "3a0fc749bd634eb919c4d8ed6a653d62477f769a",
+      "tree": "784e24cae578542cdaf00ef93823c12538266f56",
+      "subject": "feat(bookings): add constrained booking model and migration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "a6d2af75295197a05f6704d035d0121eb897e4ce"
+      ],
+      "newParents": [
+        "e9ad6f3220603ed07d6ad0d409b29d2fb9753594"
+      ]
+    },
+    {
+      "old": "50c0c5e9b7ea4b0b2af04e3e17f5b425c63462cd",
+      "new": "7acc2e9dc00414a6e30efa366c7531f675e36be9",
+      "tree": "dde695c9d3dfca00fb567c7b995790f430212b05",
+      "subject": "test(bookings): define atomic booking and overselling protection",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "5da3b1e3e6938a5af231ed9b51134a7dfa9ccd5c"
+      ],
+      "newParents": [
+        "3a0fc749bd634eb919c4d8ed6a653d62477f769a"
+      ]
+    },
+    {
+      "old": "b8f2cbc0459e86bfb0a9a772f37cb9395e3e833b",
+      "new": "2cfc3bfe003fd9d88ec77b73b687c0d6517bc9c9",
+      "tree": "c2beb1e34feb99a78d7bd9c6e106657de31c2fcb",
+      "subject": "feat(bookings): reserve tickets atomically with price snapshots",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "50c0c5e9b7ea4b0b2af04e3e17f5b425c63462cd"
+      ],
+      "newParents": [
+        "7acc2e9dc00414a6e30efa366c7531f675e36be9"
+      ]
+    },
+    {
+      "old": "6bafd772f0b990b570898a08e21c8634efddd884",
+      "new": "cba497c9753333eede6e6bc26accab789801fb7d",
+      "tree": "88eff7c12532749aba81b3378e4987d4c9d48f24",
+      "subject": "test(bookings): define private booking history",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "b8f2cbc0459e86bfb0a9a772f37cb9395e3e833b"
+      ],
+      "newParents": [
+        "2cfc3bfe003fd9d88ec77b73b687c0d6517bc9c9"
+      ]
+    },
+    {
+      "old": "9b754508e95facfe26883e7a6bd6f0a4b6702b30",
+      "new": "bb0d9a35113083ea41a57890691d9ea08d63cb0e",
+      "tree": "a2cc4dd62624050c29ca8c18b1a4dbc100826b3c",
+      "subject": "feat(bookings): return owner-filtered booking history",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6bafd772f0b990b570898a08e21c8634efddd884"
+      ],
+      "newParents": [
+        "cba497c9753333eede6e6bc26accab789801fb7d"
+      ]
+    },
+    {
+      "old": "cad9deec2503f49e29d9bf76ff1ba7e51d664d7b",
+      "new": "ddea7bb98137948d81a8c1a6dbd621c966657960",
+      "tree": "03dec3e40b167ac6934b44a79c0da8f7ef895284",
+      "subject": "test(bookings): define cancellation and booked-event integrity",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "9b754508e95facfe26883e7a6bd6f0a4b6702b30"
+      ],
+      "newParents": [
+        "bb0d9a35113083ea41a57890691d9ea08d63cb0e"
+      ]
+    },
+    {
+      "old": "2602574e56c92a39199a9d0949f545e640a881c0",
+      "new": "823dab5abbb6e15c757ea12e3fd531cf489d081a",
+      "tree": "7b835426c43ed3c152399b4736a2d7f4860204a5",
+      "subject": "feat(bookings): cancel atomically and protect booked events",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "cad9deec2503f49e29d9bf76ff1ba7e51d664d7b"
+      ],
+      "newParents": [
+        "ddea7bb98137948d81a8c1a6dbd621c966657960"
+      ]
+    },
+    {
+      "old": "af6ccc4d2bb206a059294b419a04d8402c4e1466",
+      "new": "7e1d66bf36c95b485a60fe7ffb285972e91a7d16",
+      "tree": "b557820b759659f8282bc95ade9d1d50129e9917",
+      "subject": "test(bookings): verify lock-wait event mutation races",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "2602574e56c92a39199a9d0949f545e640a881c0"
+      ],
+      "newParents": [
+        "823dab5abbb6e15c757ea12e3fd531cf489d081a"
+      ]
+    },
+    {
+      "old": "358b6bec891de6e29dc0f82ea3c3f4ba3a4264cd",
+      "new": "3971908972a4d3e8e81d4ccab06dd59ceb92a0c5",
+      "tree": "14eece8bb81f07f81c92977955c2fffdfbe2248b",
+      "subject": "docs: record verified booking and cancellation completion",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "af6ccc4d2bb206a059294b419a04d8402c4e1466"
+      ],
+      "newParents": [
+        "7e1d66bf36c95b485a60fe7ffb285972e91a7d16"
+      ]
+    },
+    {
+      "old": "60930943b5d664bae619014bb1851adedc2b288a",
+      "new": "69a344e7d4c6ac1fb37710778b48324dd26d3d1e",
+      "tree": "cebd054e85d0b4b4b0fa2b018533343669bf2cf1",
+      "subject": "test(auth): define safe current-user API for frontend identity",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "358b6bec891de6e29dc0f82ea3c3f4ba3a4264cd"
+      ],
+      "newParents": [
+        "3971908972a4d3e8e81d4ccab06dd59ceb92a0c5"
+      ]
+    },
+    {
+      "old": "dbcbfd0ee223980ea2eb8d00da53514469c1a966",
+      "new": "daa28d66232b010610389f848eb9505e704ebe4b",
+      "tree": "0ce2e5255d053f79a4e07545424c00e54671f1c3",
+      "subject": "feat(auth): expose existing verified identity for frontend navigation",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "60930943b5d664bae619014bb1851adedc2b288a"
+      ],
+      "newParents": [
+        "69a344e7d4c6ac1fb37710778b48324dd26d3d1e"
+      ]
+    },
+    {
+      "old": "0c15eb30029b5422b012841f600888c4cfff20dc",
+      "new": "70cebe8481b551b714c2b0b6dad9c8c0c2917db6",
+      "tree": "b639fc93bb87f308a744a48bbfb3ebb574f69414",
+      "subject": "test(frontend): define API client and authentication journeys",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "dbcbfd0ee223980ea2eb8d00da53514469c1a966"
+      ],
+      "newParents": [
+        "daa28d66232b010610389f848eb9505e704ebe4b"
+      ]
+    },
+    {
+      "old": "bd3232151dbc8cb94279042f6c677802b33f12f6",
+      "new": "2ea70d1bc721c0c4523992b3801edc903d8eccaa",
+      "tree": "52ac1898ebc4e2cdb0e2dc3634fd3353ee483ebc",
+      "subject": "feat(frontend): implement secure in-memory authentication and app shell",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0c15eb30029b5422b012841f600888c4cfff20dc"
+      ],
+      "newParents": [
+        "70cebe8481b551b714c2b0b6dad9c8c0c2917db6"
+      ]
+    },
+    {
+      "old": "0132fe95458b23be83cc2da118d8efec59ab42a7",
+      "new": "8c63c006766f3833d3da03e6605606c72252e604",
+      "tree": "3529568b6090951910bd247ac4cced7a6d749f1b",
+      "subject": "test(frontend): define authenticated event discovery and filters",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "bd3232151dbc8cb94279042f6c677802b33f12f6"
+      ],
+      "newParents": [
+        "2ea70d1bc721c0c4523992b3801edc903d8eccaa"
+      ]
+    },
+    {
+      "old": "f285443e3169f9cf199f00bc644d9f923a57eadf",
+      "new": "51128be3bdad648533b4fcf2f771022a87355641",
+      "tree": "71c2e91176aaabf333bd9b13d858abb438b35b50",
+      "subject": "feat(frontend): add responsive event discovery and backend search",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0132fe95458b23be83cc2da118d8efec59ab42a7"
+      ],
+      "newParents": [
+        "8c63c006766f3833d3da03e6605606c72252e604"
+      ]
+    },
+    {
+      "old": "e4cbfd726b0045f3e13e2c0df84b0f8e4cfa6ddd",
+      "new": "a58c017659ddfb2710e4025c4eb52a180e2583d2",
+      "tree": "b85ffaf5a6c641b19b5fbad8b405bef7ef9fa33c",
+      "subject": "test(frontend): define ticket selection and booking integration",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "f285443e3169f9cf199f00bc644d9f923a57eadf"
+      ],
+      "newParents": [
+        "51128be3bdad648533b4fcf2f771022a87355641"
+      ]
+    },
+    {
+      "old": "1f87995ba240976ffe014e7acced21789115c304",
+      "new": "aa6682eba5af3245c4d5f44ea53b6255f4ef6aef",
+      "tree": "bbe8f390f6599f29d105588afbecb775c8e059f0",
+      "subject": "feat(frontend): book tickets with exact totals and authoritative feedback",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "e4cbfd726b0045f3e13e2c0df84b0f8e4cfa6ddd"
+      ],
+      "newParents": [
+        "a58c017659ddfb2710e4025c4eb52a180e2583d2"
+      ]
+    },
+    {
+      "old": "fb554c6d9fe18cb629f2cb388137b28fca10d09d",
+      "new": "200bd397c859739235a0d77a26017993e7045b9a",
+      "tree": "4223906cf7fb44dd37a59402348de9729ad8426e",
+      "subject": "test(frontend): define booking history and eligible cancellation",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "1f87995ba240976ffe014e7acced21789115c304"
+      ],
+      "newParents": [
+        "aa6682eba5af3245c4d5f44ea53b6255f4ef6aef"
+      ]
+    },
+    {
+      "old": "b1cf504233a8f43e6a7371d901917e0763d0ad35",
+      "new": "530661e51d682cc8c6e52214e94145d3f3a6bf01",
+      "tree": "17584387aebd6a76096b6811924d9aa65040f022",
+      "subject": "feat(frontend): show purchase history and safely cancel eligible bookings",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "fb554c6d9fe18cb629f2cb388137b28fca10d09d"
+      ],
+      "newParents": [
+        "200bd397c859739235a0d77a26017993e7045b9a"
+      ]
+    },
+    {
+      "old": "6683e6041f68d0aa4af9692be882c32a6064f993",
+      "new": "62d6ea676f512e97e5b01ff622c3662a95f56f6d",
+      "tree": "88aa6ecd730a0a97c9333be0a602e317f37b380c",
+      "subject": "test(frontend): define administrator event operations and conflict handling",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "b1cf504233a8f43e6a7371d901917e0763d0ad35"
+      ],
+      "newParents": [
+        "530661e51d682cc8c6e52214e94145d3f3a6bf01"
+      ]
+    },
+    {
+      "old": "a754b7ec7fe9153d8512664c84af613b1efaf85e",
+      "new": "baba482d807757cee7e70501183390b517587c6d",
+      "tree": "faac88e7a75947a22eb4a9ca240ad621bf501e68",
+      "subject": "feat(frontend): implement administrator event dashboard",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "6683e6041f68d0aa4af9692be882c32a6064f993"
+      ],
+      "newParents": [
+        "62d6ea676f512e97e5b01ff622c3662a95f56f6d"
+      ]
+    },
+    {
+      "old": "a126f8848ed6e3cf8bcc77e8eee3f55e3d9b37a6",
+      "new": "8c656d9abb6fda208f8299bd52dca5e767297ae9",
+      "tree": "901fdf159199850345f1bc0fb1939864c0f3f739",
+      "subject": "test(frontend): catch precise timestamp changes during metadata editing",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "a754b7ec7fe9153d8512664c84af613b1efaf85e"
+      ],
+      "newParents": [
+        "baba482d807757cee7e70501183390b517587c6d"
+      ]
+    },
+    {
+      "old": "05defa90d73515023d92e544ea7d8ee4f41785c1",
+      "new": "28c3ebbda08d32b2c5f33f3cff7ba13b67dc7128",
+      "tree": "19d4ebb7250e096223c6083083fd551561465b31",
+      "subject": "fix(frontend): preserve precise event times during metadata editing",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "a126f8848ed6e3cf8bcc77e8eee3f55e3d9b37a6"
+      ],
+      "newParents": [
+        "8c656d9abb6fda208f8299bd52dca5e767297ae9"
+      ]
+    },
+    {
+      "old": "23fb49eece7fdc83f774caf6815c063e06c9e8d9",
+      "new": "626f115ee58e110a08c02a13497591ea0bba013f",
+      "tree": "fc0016b926f89d676fb6faed9c75236431542cb2",
+      "subject": "test(frontend): require the homepage to open the real event dashboard",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "05defa90d73515023d92e544ea7d8ee4f41785c1"
+      ],
+      "newParents": [
+        "28c3ebbda08d32b2c5f33f3cff7ba13b67dc7128"
+      ]
+    },
+    {
+      "old": "90df7aef1e44c5fae98f7516ff8d8070759fad2c",
+      "new": "cdb28926cc67cc94fc2dd1d753d448222b60c6f0",
+      "tree": "83831650a24e8fa6ab82be9a98c9babcff445d23",
+      "subject": "feat(frontend): route the homepage to the completed event dashboard",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "23fb49eece7fdc83f774caf6815c063e06c9e8d9"
+      ],
+      "newParents": [
+        "626f115ee58e110a08c02a13497591ea0bba013f"
+      ]
+    },
+    {
+      "old": "668c05e6320016cd764c506408d064c5037f21b2",
+      "new": "e489974e2b2fa01e19191f613a49f4b6fc73d8ea",
+      "tree": "f53a1df1bda9f3cc7bce9bb168265f34604803e6",
+      "subject": "test(frontend): reproduce mobile overflow against the real backend",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "90df7aef1e44c5fae98f7516ff8d8070759fad2c"
+      ],
+      "newParents": [
+        "cdb28926cc67cc94fc2dd1d753d448222b60c6f0"
+      ]
+    },
+    {
+      "old": "239d07a9761d022ef22657f91bbda724ba4d0338",
+      "new": "790c5c16bcaa35479eefd7f4d1ae7f33dd03e54d",
+      "tree": "d9b1f3913a2e316d3eca60397b63c5d1d011aea2",
+      "subject": "fix(frontend): keep mobile filter controls within the viewport",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "668c05e6320016cd764c506408d064c5037f21b2"
+      ],
+      "newParents": [
+        "e489974e2b2fa01e19191f613a49f4b6fc73d8ea"
+      ]
+    },
+    {
+      "old": "f0cf4fc64481a22594f9f12cc2c0f803cb61ceb9",
+      "new": "7baa30b47c7ac441816ed21b7de16c50ed0b56cf",
+      "tree": "4e8e2c16091593efc2e7e346fd11439f5df5d4ef",
+      "subject": "style(frontend): format readable sources and keep the toolchain minimal",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "239d07a9761d022ef22657f91bbda724ba4d0338"
+      ],
+      "newParents": [
+        "790c5c16bcaa35479eefd7f4d1ae7f33dd03e54d"
+      ]
+    },
+    {
+      "old": "428d8661b757388e58bedc44803b4755bd2e4163",
+      "new": "efc96772854466d9961c5715002bd24efaa674ed",
+      "tree": "94e5e5a8077fc44962dbcbec6f40d666486608ea",
+      "subject": "chore(frontend): align supported Node engines with locked dependencies",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "f0cf4fc64481a22594f9f12cc2c0f803cb61ceb9"
+      ],
+      "newParents": [
+        "7baa30b47c7ac441816ed21b7de16c50ed0b56cf"
+      ]
+    },
+    {
+      "old": "4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec",
+      "new": "08e82346460c1fe9a233272905a3bd017ad11e3c",
+      "tree": "7944bf697fcee7880e43873a033b8fc5a35d1370",
+      "subject": "docs: record verified Stage 7 frontend completion and setup",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "428d8661b757388e58bedc44803b4755bd2e4163"
+      ],
+      "newParents": [
+        "efc96772854466d9961c5715002bd24efaa674ed"
+      ]
+    },
+    {
+      "old": "b10d635204cd47fca5c9f56944f4544287cd3601",
+      "new": "a6683d1311acbd27857890a2d7e8f780bf88bc48",
+      "tree": "8558a27652a379d837ab5384f6580b291d8db9a3",
+      "subject": "fix(frontend): improve secondary text contrast",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec"
+      ],
+      "newParents": [
+        "08e82346460c1fe9a233272905a3bd017ad11e3c"
+      ]
+    },
+    {
+      "old": "daec2da59ef08188370b91570ea89bd1555107d3",
+      "new": "6c995d4aef9a7b9fa4f9edb6a82a5e712e7ee85e",
+      "tree": "eba7596b465ef275d82b756b791175df80a09cdb",
+      "subject": "docs: preserve recovered AI records and submission audit",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "b10d635204cd47fca5c9f56944f4544287cd3601"
+      ],
+      "newParents": [
+        "a6683d1311acbd27857890a2d7e8f780bf88bc48"
+      ]
+    },
+    {
+      "old": "2c1da0cf869370730b45bfdf8e7699f736cb0fe4",
+      "new": "5d8e80286e21dd2c997f333e13dbb07064f855bb",
+      "tree": "306240793c0415d397dc4614c83da708dd347cfb",
+      "subject": "docs: record additional ChatGPT shares and verified coverage",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "daec2da59ef08188370b91570ea89bd1555107d3"
+      ],
+      "newParents": [
+        "6c995d4aef9a7b9fa4f9edb6a82a5e712e7ee85e"
+      ]
+    },
+    {
+      "old": "0beb84d96fd78e868b20055c75df5e36fa14b8b4",
+      "new": "196eeef3d20944ef52a0323894e90aef3ecb8995",
+      "tree": "7a4d552f9200195e709ff4a5c6bf2a2a6a69d38e",
+      "subject": "docs: preserve recovered histories and controlled repair evidence",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "2c1da0cf869370730b45bfdf8e7699f736cb0fe4"
+      ],
+      "newParents": [
+        "5d8e80286e21dd2c997f333e13dbb07064f855bb"
+      ]
+    },
+    {
+      "old": "dda859f455f9c39e36b6f7eab237487f03d1d7ba",
+      "new": "b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7",
+      "tree": "1934f84427bd8175513b20bf031be40fce033c6a",
+      "subject": "docs: capture authorized remediation conversation continuation",
+      "messageChanged": false,
+      "parentChanged": true,
+      "authorCommitterDatesAndOtherHeadersUnchanged": true,
+      "descriptionUnchangedExceptAttributionFormatting": true,
+      "oldParents": [
+        "0beb84d96fd78e868b20055c75df5e36fa14b8b4"
+      ],
+      "newParents": [
+        "196eeef3d20944ef52a0323894e90aef3ecb8995"
+      ]
+    }
+  ],
+  "redGreenPairs": [
+    {
+      "oldRed": "d4a116f821d597ac939f6175ca4653a2d65ae3b9",
+      "oldGreen": "6cdd56caf733c0353c973e41bd95f27cea9e9545",
+      "newRed": "01af2d2e3633c825556c0065fc1d203b05170ef7",
+      "newGreen": "93973f684c521f44430ecb5f4d1a4d215d5925a0"
+    },
+    {
+      "oldRed": "cf7becadf47935900fabf5438144e06bcbdf546c",
+      "oldGreen": "05053819607f2fb8ec254e431b66c19a8cd77e51",
+      "newRed": "9a925e82715f6e3deab9465d30526e97e534f7e2",
+      "newGreen": "c2f96fdf2ddb9cb03065878dd45e2d5573a72195"
+    },
+    {
+      "oldRed": "9e8bfe0a62a9f9dd4ee1c63e36835b6eb8ef2313",
+      "oldGreen": "8a608f5ec37f5b93254c0bbf527f2fdee29805a8",
+      "newRed": "de75237b02c6215dd367d46bd2e9eaa62348f832",
+      "newGreen": "db888d12ef188b7965f83ad500ed887ca20a630a"
+    },
+    {
+      "oldRed": "6cecf2319f017f5766d5f08ec5974dfdb0e9f4ff",
+      "oldGreen": "91c64aa4e46905d9f985b73f459446da1299e22c",
+      "newRed": "83557930796b3d7f2cd7856946ad17557393b55a",
+      "newGreen": "992444f7412fea12a8359c3b7b814572a52259d9"
+    },
+    {
+      "oldRed": "16e634a47022b05fc40f7beb87d4f92e82dff086",
+      "oldGreen": "6bdfa8a2daf2199c8070b09f368da2a6318d156e",
+      "newRed": "6272c4293aaff9816314731a37a78a0529710fb7",
+      "newGreen": "1fe9763c7f7d661190a4ec30beabfb179ebae152"
+    },
+    {
+      "oldRed": "468d460c88696d50faf46e0adfcc2e676365c3f3",
+      "oldGreen": "4995999961c4ff520d1df346d85bf85cbc9392b5",
+      "newRed": "e756e9925a8663d47aa14f987903642ceb072e1f",
+      "newGreen": "40589f655fdfcd4e707ae8d370f924725cb1b969"
+    },
+    {
+      "oldRed": "43474ba1c2b00a66a483ca870da4d90f6958c211",
+      "oldGreen": "93789edb6640da7c1e998a0a14b65b006af78fef",
+      "newRed": "34af8f8e92cf4176e535556e75eb73410d4faf41",
+      "newGreen": "0e77e97b60bdc6811d35130bbda5230029a9b387"
+    },
+    {
+      "oldRed": "79143dfb076b69581d866c87e990380b91c152c4",
+      "oldGreen": "7c42439e645f51e091aab502b03200f1f30789a7",
+      "newRed": "0aa78a288377bda08aafb95f122744ce91e107b0",
+      "newGreen": "a1a1bfe83f2dee6352181746c06c36e2486c5969"
+    },
+    {
+      "oldRed": "c160fbcaf87f554f0799ee6511815bcb13a06358",
+      "oldGreen": "bf94951271eb59896b2bf91f3bce34ef36f3f684",
+      "newRed": "cae833fb2f33f9abe433b2fed8a2849776050f89",
+      "newGreen": "fd16ed080d1b404e074a1e0a5f9f34850f14f73a"
+    },
+    {
+      "oldRed": "e851092643f4dc3293d7e669cb61cdf5ebe0724d",
+      "oldGreen": "a9bb96dd5807abed54a9c947b7de6c35215e094f",
+      "newRed": "e1e3e072f8e25aebf7c454c2dc041e1e5448ca5c",
+      "newGreen": "ddde5d29b7f9753509e02f6e3d5b2b26df4ecc0f"
+    },
+    {
+      "oldRed": "36a38cbeada6f1949a2992729656d7bc79bced6b",
+      "oldGreen": "d2de6bfff7442817c556edb6de9c06a13a72cd13",
+      "newRed": "aad53f119e47b700e010a8ae9cb750b6c8dfd1d3",
+      "newGreen": "bc120ccee15268ce4b6d3186c46f1e29de2d415a"
+    },
+    {
+      "oldRed": "fa2b4f807f0929dee53b34107423a1d3fbf7cca0",
+      "oldGreen": "80dff45665b69f49404ad9d96ad892562649df99",
+      "newRed": "668070b2a1a399dfea9247da8b81ac6e00c1ee2b",
+      "newGreen": "ac20b790c716703818e6ca63b633e8848a468265"
+    },
+    {
+      "oldRed": "1adad9bd31379eb496cd1368cb4ffe02a8242155",
+      "oldGreen": "e4026bc785e3e9834b1fd395b037eda7da3b189a",
+      "newRed": "a3401067a05a2129b1be4e564b7fae9f7ebc1d31",
+      "newGreen": "e27a8943b1e61223338196490f803f342768a625"
+    },
+    {
+      "oldRed": "54cf8d73f10aabf2bea4567b5c71fd56e78f18b7",
+      "oldGreen": "18957bb8b55e888e80c511d42004261e23586dc5",
+      "newRed": "0f10f251e0fbf230d61b1ab1e11d005638ad2c91",
+      "newGreen": "80fae1c5f89be245a30a388fb6cd16a08fe8ff29"
+    },
+    {
+      "oldRed": "e942abf11789a3ecdca45f3e77004509e3c6e328",
+      "oldGreen": "dde1cb93752e901fa8acbf7141b760f8186c4ac2",
+      "newRed": "9065ad19d70f29b981bf4367459bd2fd97705921",
+      "newGreen": "577c34faf1a04d0decbe202000849a8c18b3b075"
+    },
+    {
+      "oldRed": "6f01e258edbc5eaf76978919edb7b9ac175b1ee5",
+      "oldGreen": "5729203fee4c9c1736d7d5665883b26ca289de05",
+      "newRed": "93b5148f5625423b7b3b043e05b17ce3f5130e95",
+      "newGreen": "14c15e537b9687d17b26757d601d30f04ccda4a3"
+    },
+    {
+      "oldRed": "4c1000e5d20c8f64eabd5c7102ee137fd24dd485",
+      "oldGreen": "0db694b735d82392d26ccf3ab0bd36e6042de3a7",
+      "newRed": "d9d18969637ac7754b685de6bc583d36b3930313",
+      "newGreen": "49265fd7eed1063e427eedcb890429c8b999baa7"
+    },
+    {
+      "oldRed": "0ef406dff4c21a4192115f64bca29c5544f24efb",
+      "oldGreen": "a52447ee4840e82da6fe459ab68e469e9de358a3",
+      "newRed": "2d8c3b7a49cb75c52a7f0085fb18585d8846b948",
+      "newGreen": "c8f823828f2a1d53b2bfce566c22824b6590e6cf"
+    },
+    {
+      "oldRed": "176573f93ab690165104ef857f02b2fb89d2343e",
+      "oldGreen": "8763d1556c49d42b871c3cd0088b51def647ccc0",
+      "newRed": "28ae1810a79a2a6c14e757a1abe72e6bf8796d71",
+      "newGreen": "5ffb3750324025b895e0443c8b431c710e860db6"
+    },
+    {
+      "oldRed": "a6d2af75295197a05f6704d035d0121eb897e4ce",
+      "oldGreen": "5da3b1e3e6938a5af231ed9b51134a7dfa9ccd5c",
+      "newRed": "e9ad6f3220603ed07d6ad0d409b29d2fb9753594",
+      "newGreen": "3a0fc749bd634eb919c4d8ed6a653d62477f769a"
+    },
+    {
+      "oldRed": "50c0c5e9b7ea4b0b2af04e3e17f5b425c63462cd",
+      "oldGreen": "b8f2cbc0459e86bfb0a9a772f37cb9395e3e833b",
+      "newRed": "7acc2e9dc00414a6e30efa366c7531f675e36be9",
+      "newGreen": "2cfc3bfe003fd9d88ec77b73b687c0d6517bc9c9"
+    },
+    {
+      "oldRed": "6bafd772f0b990b570898a08e21c8634efddd884",
+      "oldGreen": "9b754508e95facfe26883e7a6bd6f0a4b6702b30",
+      "newRed": "cba497c9753333eede6e6bc26accab789801fb7d",
+      "newGreen": "bb0d9a35113083ea41a57890691d9ea08d63cb0e"
+    },
+    {
+      "oldRed": "cad9deec2503f49e29d9bf76ff1ba7e51d664d7b",
+      "oldGreen": "2602574e56c92a39199a9d0949f545e640a881c0",
+      "newRed": "ddea7bb98137948d81a8c1a6dbd621c966657960",
+      "newGreen": "823dab5abbb6e15c757ea12e3fd531cf489d081a"
+    },
+    {
+      "oldRed": "60930943b5d664bae619014bb1851adedc2b288a",
+      "oldGreen": "dbcbfd0ee223980ea2eb8d00da53514469c1a966",
+      "newRed": "69a344e7d4c6ac1fb37710778b48324dd26d3d1e",
+      "newGreen": "daa28d66232b010610389f848eb9505e704ebe4b"
+    },
+    {
+      "oldRed": "0c15eb30029b5422b012841f600888c4cfff20dc",
+      "oldGreen": "bd3232151dbc8cb94279042f6c677802b33f12f6",
+      "newRed": "70cebe8481b551b714c2b0b6dad9c8c0c2917db6",
+      "newGreen": "2ea70d1bc721c0c4523992b3801edc903d8eccaa"
+    },
+    {
+      "oldRed": "0132fe95458b23be83cc2da118d8efec59ab42a7",
+      "oldGreen": "f285443e3169f9cf199f00bc644d9f923a57eadf",
+      "newRed": "8c63c006766f3833d3da03e6605606c72252e604",
+      "newGreen": "51128be3bdad648533b4fcf2f771022a87355641"
+    },
+    {
+      "oldRed": "e4cbfd726b0045f3e13e2c0df84b0f8e4cfa6ddd",
+      "oldGreen": "1f87995ba240976ffe014e7acced21789115c304",
+      "newRed": "a58c017659ddfb2710e4025c4eb52a180e2583d2",
+      "newGreen": "aa6682eba5af3245c4d5f44ea53b6255f4ef6aef"
+    },
+    {
+      "oldRed": "fb554c6d9fe18cb629f2cb388137b28fca10d09d",
+      "oldGreen": "b1cf504233a8f43e6a7371d901917e0763d0ad35",
+      "newRed": "200bd397c859739235a0d77a26017993e7045b9a",
+      "newGreen": "530661e51d682cc8c6e52214e94145d3f3a6bf01"
+    },
+    {
+      "oldRed": "6683e6041f68d0aa4af9692be882c32a6064f993",
+      "oldGreen": "a754b7ec7fe9153d8512664c84af613b1efaf85e",
+      "newRed": "62d6ea676f512e97e5b01ff622c3662a95f56f6d",
+      "newGreen": "baba482d807757cee7e70501183390b517587c6d"
+    },
+    {
+      "oldRed": "a126f8848ed6e3cf8bcc77e8eee3f55e3d9b37a6",
+      "oldGreen": "05defa90d73515023d92e544ea7d8ee4f41785c1",
+      "newRed": "8c656d9abb6fda208f8299bd52dca5e767297ae9",
+      "newGreen": "28c3ebbda08d32b2c5f33f3cff7ba13b67dc7128"
+    },
+    {
+      "oldRed": "23fb49eece7fdc83f774caf6815c063e06c9e8d9",
+      "oldGreen": "90df7aef1e44c5fae98f7516ff8d8070759fad2c",
+      "newRed": "626f115ee58e110a08c02a13497591ea0bba013f",
+      "newGreen": "cdb28926cc67cc94fc2dd1d753d448222b60c6f0"
+    },
+    {
+      "oldRed": "668c05e6320016cd764c506408d064c5037f21b2",
+      "oldGreen": "239d07a9761d022ef22657f91bbda724ba4d0338",
+      "newRed": "e489974e2b2fa01e19191f613a49f4b6fc73d8ea",
+      "newGreen": "790c5c16bcaa35479eefd7f4d1ae7f33dd03e54d"
+    }
+  ],
+  "verification": {
+    "executedAtUtc": "2026-12-13T07:39:48.193426+00:00",
+    "branch": "refs/heads/chore/final-verification",
+    "oldHead": "dda859f455f9c39e36b6f7eab237487f03d1d7ba",
+    "rewrittenHead": "b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7",
+    "mappedCommitCount": 83,
+    "messageCorrections": 15,
+    "everyCommitTreeVerified": true,
+    "everyAuthorCommitterIdentityAndDateByteIdentical": true,
+    "everyNonParentHeaderByteIdentical": true,
+    "exactNonAttributionMessagesUnchanged": true,
+    "parentAndCommitOrderVerified": true,
+    "redGreenPairsVerified": 32,
+    "knownAiAssistedCommitsVerified": 81,
+    "canonicalDeclarationsVerified": 82,
+    "exactlyTwoEmptyLinesBeforeEveryDeclaration": true,
+    "uncertainMessagesUnchanged": [
+      "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43",
+      "806d7672ff7ca6557d779607e6f5c0720885cd5e"
+    ],
+    "applicationAndTestsChangedByRewrite": false,
+    "headTreeByteIdentical": true,
+    "otherBranchHeadsUnchanged": 10,
+    "allBackupRefsRetained": true,
+    "workingTreeCleanImmediatelyAfterRewrite": true,
+    "bundleSha256": "b5d191711c6594616b51f920674320410b88978a1540a768c309f2e79b6f97ad",
+    "backupNamespace": "refs/backups/attribution-20261213T073749Z/",
+    "publicationPerformed": false
+  },
+  "newHead": "b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7"
+}

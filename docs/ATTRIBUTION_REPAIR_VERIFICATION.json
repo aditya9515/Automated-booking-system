@@ -1,0 +1,29 @@
+{
+  "executedAtUtc": "2026-12-13T07:39:48.193426+00:00",
+  "branch": "refs/heads/chore/final-verification",
+  "oldHead": "dda859f455f9c39e36b6f7eab237487f03d1d7ba",
+  "rewrittenHead": "b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7",
+  "mappedCommitCount": 83,
+  "messageCorrections": 15,
+  "everyCommitTreeVerified": true,
+  "everyAuthorCommitterIdentityAndDateByteIdentical": true,
+  "everyNonParentHeaderByteIdentical": true,
+  "exactNonAttributionMessagesUnchanged": true,
+  "parentAndCommitOrderVerified": true,
+  "redGreenPairsVerified": 32,
+  "knownAiAssistedCommitsVerified": 81,
+  "canonicalDeclarationsVerified": 82,
+  "exactlyTwoEmptyLinesBeforeEveryDeclaration": true,
+  "uncertainMessagesUnchanged": [
+    "1d3acd2ebf347b74c6a4e357a1a3b3f5a7cf0a43",
+    "806d7672ff7ca6557d779607e6f5c0720885cd5e"
+  ],
+  "applicationAndTestsChangedByRewrite": false,
+  "headTreeByteIdentical": true,
+  "otherBranchHeadsUnchanged": 10,
+  "allBackupRefsRetained": true,
+  "workingTreeCleanImmediatelyAfterRewrite": true,
+  "bundleSha256": "b5d191711c6594616b51f920674320410b88978a1540a768c309f2e79b6f97ad",
+  "backupNamespace": "refs/backups/attribution-20261213T073749Z/",
+  "publicationPerformed": false
+}

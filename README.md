@@ -20,8 +20,9 @@ job. Earlier checkpoint results below are historical, including statements that
 CI was unverified at those checkpoints; this paragraph supersedes their current
 status. No push or merge of final-verification changes is claimed.
 
-Submission remains blocked by incomplete native AI-history coverage and historical
-attribution formatting. See [conversation coverage](prompts/README.md),
+All 15 known historical attribution-formatting defects are repaired and verified
+locally. Final publication is withheld pending separate approval and the disclosed
+history/privacy review; no hosted CI is claimed for the unpublished rewritten SHA. See [conversation coverage](prompts/README.md),
 [commit audit](docs/COMMIT_ATTRIBUTION_AUDIT.md) and
 [submission readiness](docs/SUBMISSION_READINESS.md). Database timeouts remain an
 open follow-up in TASKS.md. No additional functionality was added during the audit.

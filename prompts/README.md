@@ -163,3 +163,14 @@ explicit authorization and the prepared-evidence commit, bringing the total to
 Previous JSONL files remain unchanged; the manifest appends a new source-byte
 range and stored hash. The repair operation itself will be recorded separately
 after its verification.
+
+## Local repair capture and final cutoff
+
+The post-repair continuation adds 14 original records containing
+the approved local rewrite and its verification, for **1,871 total
+records through 07:42:48.243 UTC (13:12:48.243 IST)** on December 13.
+Earlier history files remain unchanged. The final documentation-commit result and
+this turn's later exchanges fall after this cutoff and require a subsequent
+record before final submission; they are not represented as already captured.
+Existing privacy/internal-runtime omissions remain disclosed above. No original
+runtime source file was edited by the Git repair.

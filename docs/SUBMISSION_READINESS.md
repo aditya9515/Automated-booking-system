@@ -1,13 +1,15 @@
 # Submission readiness — December 13, 2026
 
-**Application verified; submission compliance remains blocked by incomplete AI
-histories and historical attribution formatting.** Deadline: 22:00 IST.
+**Application verified; all 15 known attribution-formatting defects are repaired
+locally. Publication remains withheld pending separate approval and final history
+review.** Deadline: 22:00 IST.
 
 The implementation audit used committed main at
 `4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec`. Final-verification changes are limited
 to evidence/documentation, recovered conversations, four text colors and refreshed
 real-browser screenshots. No backend code, tests, dependencies or migrations were
-changed. No history rewrite, push, merge, deployment or submission was performed.
+changed. The approved message-only history rewrite is now verified locally; no
+push, merge, deployment or submission was performed.
 
 ## Verified evidence
 
@@ -40,7 +42,7 @@ probe measured the same PostgreSQL target at 2.071s via localhost versus 0.020s 
 127.0.0.1. Database connection/statement/lock timeout configuration is still an
 open follow-up; no optimization or timeout changes were introduced.
 
-## Blocking submission gaps
+## Remaining submission actions and resolved attribution findings
 
 - [AI-history inventory](../prompts/README.md): both previously capped Research
   responses are now recovered from the owner's original supplied files, preserved
@@ -51,26 +53,30 @@ open follow-up; no optimization or timeout changes were introduced.
   The alternative `cx_6b1e43cca200819185aa358fc44351d2` share is accessible but is
   the Codex conversation, not Research; it ends after the `2c1da0c` completion.
   Two source runtime files for the same logical Codex session were found. Their
-  full raw snapshots remain private; 1,838 native user-visible message/tool records
-  are preserved under prompts/codex, including an append-only continuation through
-  07:32:20.769 UTC (13:02:20.769 IST), extending beyond that share. Internal
+  full raw snapshots remain private; 1,871 native user-visible message/tool records
+  are preserved under prompts/codex, including append-only continuations through
+  07:42:48.243 UTC (13:12:48.243 IST), including the approved repair and verification
+  and extending beyond that share. Internal
   instructions/reasoning/runtime bookkeeping and one tool result
   embedding internal material are excluded; privacy redactions are disclosed.
   These are not falsely described as complete unmodified internal runtime files.
   Remaining history actions: capture the ongoing conversation's final tail before
   submission, confirm no other assessment sessions exist, and review the disclosed
   withholding of the original private Research screenshot `image(10).webp`.
-- [Full 78-commit audit](COMMIT_ATTRIBUTION_AUDIT.md): 61 compliant; 15 spacing
-  deviations, including malformed `6cdd56c`; two missing declarations with
-  unconfirmed AI provenance. `1adad9b` remains unchanged as instructed. Repair
-  requires explicit history-rewrite authorization; no correction was performed.
-- [Controlled repair preparation](FINAL_GIT_OPERATIONS.md): 11 branch-head backup
-  refs created, recovery bundle verified and mirror-restored. Proposed mappings
-  cover all 81 current commits, preserving every tree/identity/date/description
-  and all 32 RED/GREEN pairs. Exactly 15 messages are proposed for correction;
-  the two uncertain messages receive no declaration. No rewritten objects or
-  branch history were written. Final evidence files remain uncommitted for review;
-  refresh/extend backups and mapping after their eventual commit.
+- [Historical 78-commit audit](COMMIT_ATTRIBUTION_AUDIT.md) remains original
+  evidence. All 15 formatting departures, including `6cdd56c` and `1adad9b`, are
+  now resolved on the rewritten branch. The [executed mapping](ATTRIBUTION_REPAIR_EXECUTED_MAP.json)
+  covers all 83 pre-rewrite commits. Every tree, identity, date, non-attribution
+  message and commit/parent order matches; all 32 RED/GREEN pairs are preserved.
+  All 81 known AI-assisted commits pass exact raw-declaration verification.
+  Original `1d3acd2` and `806d767` remain unattributed because AI involvement is
+  unconfirmed; no unsupported attribution was added.
+- [Recovery and publication operations](FINAL_GIT_OPERATIONS.md): refreshed
+  11-head backup refs and bundle were verified and mirror-restored before repair.
+  Only the approved local branch moved from `dda859f455f9c39e36b6f7eab237487f03d1d7ba` to
+  `b4f8e4206ba656f9d5c3f00d7f8a5722e91fcac7`. Ten other local branch heads and all backup refs
+  remain intact. A new documentation receipt follows the verified rewrite;
+  application and test content remain unchanged. Publication requires approval.
 - Final-verification evidence changes have not been pushed. Hosted verification
   covers the audited main implementation, not an unpublished compliance commit.
 
@@ -106,6 +112,6 @@ This checks the existing package, without rerunning functional audits or tests.
 | Limitations | History provenance/cutoffs, private-image withholding, database timeout and administrator/session behavior disclosed | No additional feature work proposed |
 
 The two missing Research text tails are resolved. The remaining actions are
-history finalization, explicit attribution-rewrite approval, then the final Git
-operations in FINAL_GIT_OPERATIONS.md. Do not publish the private raw runtime
+final history/privacy review, provenance confirmation for the two uncertain commits,
+and separately approved publication/CI verification in FINAL_GIT_OPERATIONS.md. Do not publish the private raw runtime
 backups or mistake the pre-repair recovery bundle for the final submission bundle.
