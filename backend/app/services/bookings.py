@@ -32,3 +32,22 @@ def my_bookings(factory,user_id):
             return [booking_data(booking)|{"event":_event_data(event)} for booking,event in repository.list_bookings(session,user_id)]
     except SQLAlchemyError:
         raise BookingError from None
+
+
+def cancel_booking(factory,user_id,booking_id):
+    try:
+        with factory.begin() as session:
+            booking=repository.get_booking(session,booking_id)
+            if booking is None: raise BookingNotFound
+            if booking.user_id!=user_id: raise BookingForbidden
+            event=repository.lock_event(session,booking.event_id)
+            booking=repository.get_booking(session,booking_id,lock=True)
+            if booking.user_id!=user_id: raise BookingForbidden
+            if booking.status!="confirmed" or event.starts_at<=repository.database_now(session): raise BookingConflict
+            if repository.restore_seats(session,event.id,booking.ticket_count) is None: raise BookingConflict
+            booking.status="cancelled"
+            session.flush()
+            result=booking_data(booking)
+        return result
+    except SQLAlchemyError:
+        raise BookingError from None

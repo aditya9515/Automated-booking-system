@@ -23,3 +23,13 @@ from app.services.bookings import my_bookings
 def mine(identity:Annotated[dict,Depends(get_current_user)],factory:Annotated[object,Depends(get_session_factory)]):
     try: return my_bookings(factory,identity["id"])
     except BookingError: raise HTTPException(500,"Unable to retrieve bookings.") from None
+
+
+from app.services.bookings import cancel_booking
+@router.post("/bookings/{booking_id}/cancel",response_model=BookingResponse)
+def cancel(booking_id:Annotated[int,Path(gt=0,le=9223372036854775807)],identity:Annotated[dict,Depends(get_current_user)],factory:Annotated[object,Depends(get_session_factory)]):
+    try: return cancel_booking(factory,identity["id"],booking_id)
+    except BookingNotFound: raise HTTPException(404,"Booking not found.") from None
+    except BookingForbidden: raise HTTPException(403,"Booking belongs to another user.") from None
+    except BookingConflict: raise HTTPException(409,"Booking cannot be cancelled.") from None
+    except BookingError: raise HTTPException(500,"Unable to cancel booking.") from None
