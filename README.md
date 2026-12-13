@@ -17,8 +17,12 @@ stage-end backend suite reports **323 passed, 1 known warning in 939.96s** again
 isolated PostgreSQL. Separate RED/GREEN commits are retained for every checkpoint.
 The branch has not been pushed or merged; hosted Stage 4 CI is unverified.
 Stages 5–6 booking and cancellation are implemented on feat/booking-management;
-verification passed: 350 backend tests and isolated Alembic checks. Frontend
-functionality remains unimplemented.
+verification passed: 350 backend tests and isolated Alembic checks. Stage 7 is
+implemented on feat/frontend: 36 frontend tests, TypeScript, ESLint, production
+build and actual Edge/FastAPI/PostgreSQL journeys pass. The approved /api/auth/me
+endpoint adds database-derived frontend identity without changing JWT claims.
+The complete backend regression passes: **353 tests, one known warning in
+1156.20s (19m 16s)**. All 350 preexisting tests remain unchanged and passing.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -103,7 +107,7 @@ Invalid inputs return 422; missing mutation targets return 404; duplicate codes
 and seat-capacity overflow return 409. Persistence failures roll back and return
 safe JSON errors. Booking-dependent deletion/rescheduling restrictions are now enforced. See TASKS.md for commit pairs and follow-ups.
 
-## Planned Features
+## Implemented Features
 
 ### Customer
 
@@ -159,7 +163,7 @@ PostgreSQL transactions and conditional updates protect booking consistency.
 
 Prerequisites: Git, uv (verified with 0.13.5), Python 3.12 and Docker Desktop
 with its Linux engine running. uv can install Python using the command below.
-Node.js is needed later for the frontend, which is not initialized yet.
+Node.js is required for the implemented frontend; see Frontend Setup and Integration below.
 
 From the repository root, install the locked backend environment:
 
@@ -568,7 +572,111 @@ job timeout bounds CI execution only.
 
 ## Screenshots
 
-Application screenshots will be added after frontend implementation.
+Screenshots below come from the real production-build browser verification with
+disposable synthetic PostgreSQL fixtures. Those records were removed afterward.
+
+![Desktop event discovery](docs/images/frontend-events-desktop.png)
+
+[Mobile discovery](docs/images/frontend-events-mobile.png) ·
+[My Bookings](docs/images/frontend-bookings.png) ·
+[Administrator dashboard](docs/images/frontend-admin.png)
+
+## Frontend Setup and Integration
+
+Use Node **22.22.2+ (22.x), 24.15+ (24.x), or 26+**. Vitest verified the local
+runtime as Node **24.23.0**; npm **12.2.3** was used. These supported ranges
+match the locked Vite/Vitest/ESLint/jsdom engines. All
+application dependencies are pinned in frontend/package-lock.json. The UI uses
+React, TypeScript, Vite, Tailwind, React Router, native Fetch and Context/hooks.
+
+From the repository root, start the existing database:
+
+```powershell
+docker compose up -d --wait --wait-timeout 60 db
+```
+
+In a backend terminal (after completing the existing .env setup above):
+
+```powershell
+cd backend
+uv sync --locked
+uv run --locked --env-file ../.env alembic -x database=development upgrade head
+uv run --locked --env-file ../.env uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+In a frontend terminal from the repository root:
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The example API_PROXY_TARGET defaults to
+http://127.0.0.1:8000; change frontend/.env.local for a different backend and
+restart Vite. The dev/preview proxy forwards same-origin /api requests; no broad
+backend CORS rule or browser secret is needed. Never put database credentials or
+a JWT signing secret in frontend environment files. Production hosting needs
+/api forwarding to FastAPI and SPA fallback; deployment is outside Stage 7.
+
+Create a customer in the registration UI. Administrator accounts are provisioned
+only from a backend terminal with the existing controlled CLI:
+
+```powershell
+uv run --locked --env-file ../.env python -m app.create_admin --email admin@example.com
+```
+
+Enter the password at the hidden prompt. No public role selector or administrator
+registration endpoint exists. Login loads ID/role from /api/auth/me; all backend
+operations independently enforce authentication and authorization.
+
+Frontend routes: /login, /register, /events, /bookings and /admin. Tokens stay in
+memory, expire after the backend's 30-minute lifetime and are cleared by logout,
+reload or protected-request 401. Reload requires signing in again. No token is
+written to localStorage/sessionStorage. Active-session XSS remains a risk; this
+choice reduces persistence exposure and does not replace backend validation.
+
+Run checks from frontend/:
+
+```powershell
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
+
+Preview serves the production build at http://127.0.0.1:4173 and uses the same API
+proxy configuration. It is for local verification, not a production deployment.
+
+Optional reproducible real-browser verification, after building, from backend/:
+
+```powershell
+uv run --locked --env-file ../.env --with playwright python ../scripts/verify_frontend.py
+```
+
+This uses installed Microsoft Edge and temporary Playwright tooling without
+changing application dependencies. It requires an **empty isolated test database
+at the base revision**
+and no concurrent database test run. The harness migrates only booking_test as
+booking_test_user, starts temporary FastAPI/preview servers, creates disposable
+customer/admin/event/booking fixtures, exercises every required endpoint and
+checks mobile overflow. It restores the original migration/data state and closes
+its servers. Never point it at development data. Screenshots go to docs/images/.
+
+Current evidence: **36 frontend tests passed in 9.41s** across eight files; TypeScript,
+ESLint and production build passed. Actual Edge verification covers all required
+backend operations, both roles, seven search filters, booking/cancellation,
+409 booking-history restrictions, reload/logout and a 390px layout. No hosted
+frontend CI, cross-browser or formal accessibility audit is claimed.
+
+Known limits: memory sessions require re-login after reload; role navigation is a
+UX check, with the server enforcing current permissions. Admin event listing is
+upcoming-only after reload because that is the implemented backend contract.
+Past events created/edited in the current session remain manageable until reload.
+The database-timeout follow-up and complete native AI-history coverage remain open.
+The confirmed submission deadline is **December 13, 2026 at 10 PM IST**.
 
 ## My AI Usage
 
@@ -584,6 +692,10 @@ AI is used as a collaborative engineering tool. Architectural decisions and gene
 Stage 4 usage includes event schema/model/migration and endpoint RED/GREEN work,
 real PostgreSQL concurrency/rollback verification, documentation, raw attribution
 checks and the authorized targeted repair of a malformed local Codex Git reference.
+
+Stage 7 AI assistance includes the approved identity endpoint, genuine frontend
+RED/GREEN work, responsive styling, actual browser/backend verification, source
+formatting and setup documentation. No unrelated application source was copied.
 
 Stages 5–6 AI assistance includes booking/cancellation RED/GREEN development,
 PostgreSQL race and rollback verification, migration checks and completion docs.
@@ -604,7 +716,12 @@ verification in TASKS.md. Later exchanges require an updated history record.
 
 ### Reflection
 
-To be completed after implementation, based on actual development experience.
+AI accelerated repetitive setup and UI implementation while the backend contracts
+and test results constrained its output. Real-browser verification found a mobile
+grid overflow that DOM tests could not detect, and a focused regression caught
+precise timestamp loss during editing. These failures reinforced the need to check
+generated behavior against persisted data and an actual browser. I remain
+responsible for reviewing the implementation, limitations and submission evidence.
 
 ## Technical Trade-offs
 
@@ -614,12 +731,13 @@ Additional infrastructure will be introduced only when justified by the requirem
 
 ## Test Report
 
-Latest backend verification: **350 passed, 1 known Starlette/HTTPX warning in
-1073.09s (17m 53s)**, using isolated PostgreSQL. All 323 existing tests remain
-passing. Alembic upgrade, downgrade, re-upgrade and metadata checks pass at
+Latest backend verification: **353 passed, 1 known Starlette/HTTPX warning in
+1156.20s (19m 16s)**, using isolated PostgreSQL. All 350 preexisting tests remain
+unchanged and passing. Alembic upgrade, downgrade, re-upgrade and metadata checks pass at
 93c03a9f2841; cleanup restores base with empty Alembic bookkeeping and no data.
-No frontend test results are claimed; final submission verification follows
-the remaining stages.
+Frontend verification: **36 passed across eight files**; TypeScript, ESLint and
+production build pass. Real Edge/FastAPI/PostgreSQL integration and the 390px
+layout check pass. Final submission verification remains Stage 8.
 
 ## Booking and Cancellation — Stages 5–6
 

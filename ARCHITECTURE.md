@@ -227,6 +227,7 @@ The application entry point is `app.main:app`.
 |---|---|---|---|
 | POST | /api/auth/register | Public | 201 |
 | POST | /api/auth/login | Public | 200 |
+| GET | /api/auth/me | Authenticated; verified ID/role only | 200 |
 | POST | /api/events | Admin | 201 |
 | GET | /api/events | Authenticated | 200 |
 | GET | /api/events/search | Authenticated | 200 |
@@ -498,7 +499,7 @@ echoing unknown values or ArgumentError details. Existing code is preserved;
 GREEN adds this module and appends the fixed-admin service only.
 
 Administrators are provisioned through a controlled local CLI command. Frontend
-token storage remains a Stage 7 decision. Authentication settings must not make
+token storage uses the Stage 7 memory-only strategy. Authentication settings must not make
 database-only migration commands or bootstrap endpoints require JWT secrets.
 
 Checkpoint 3.2 defines three framework-independent functions in core/security.py:
@@ -640,8 +641,8 @@ Production deployment is optional.
 
 ## 13. Open Architectural Questions
 
-- Frontend access-token storage strategy.
-- Booking/cancellation contracts are implemented as recorded in SPEC.md; frontend integration remains pending.
+- Frontend uses memory-only access tokens; reload requires sign-in (see Stage 7 below).
+- Booking/cancellation contracts and frontend integration are implemented as recorded in SPEC.md.
 
 Stage 4 approves no initial pagination, INR-only money, NUMERIC(12,2) bounds,
 event contracts and booking-history deletion/rescheduling policies above.
@@ -671,3 +672,51 @@ Event metadata UPDATE returns the previous starts_at using PostgreSQL 18's nativ
 RETURNING old.starts_at. A changed start time with any booking history causes
 rollback. Unchanged timestamps remain editable. Restrictive event foreign-key
 violations are mapped specifically to 409; unrelated errors retain safe 500s.
+
+## Implemented Frontend — Stage 7
+
+The frontend is a separate Vite application under frontend/ with React Router,
+TypeScript, Tailwind, Context/hooks and native Fetch. No state/query framework,
+UI component platform, payment integration or external asset service is added.
+
+| Component | Responsibility |
+|---|---|
+| src/api.ts | Relative /api Fetch requests, bearer headers, JSON/204 handling and safe error translation |
+| src/auth.tsx | In-memory session, login plus /auth/me identity resolution, expiry, logout and authenticated request hook |
+| src/App.tsx | Protected navigation, public authentication routes and page composition |
+| src/pages/ | Authentication, discovery/filtering, personal bookings and administrator workflows |
+| src/components/ | Reusable event cards, booking form, metadata editor and feedback controls |
+| src/format.ts | INR formatting, exact BigInt paise previews and local date display |
+| vite.config.ts | React/Tailwind plugins, Vitest setup and development/preview /api proxy |
+| scripts/verify_frontend.py | Optional real-browser verification using disposable isolated PostgreSQL data |
+
+```mermaid
+flowchart LR
+    Page[Pages and forms] --> Auth[Context and authenticated request hook]
+    Auth --> Fetch[Native Fetch /api]
+    Fetch --> Proxy[Same-origin API proxy]
+    Proxy --> API[Existing FastAPI routes]
+    API --> Identity[get_current_user / require_admin]
+    API --> Services[Existing services and repositories]
+    Services --> PG[(PostgreSQL)]
+```
+
+Login retains the actual access_token only in memory, calls GET /api/auth/me for
+{id, role}, then enables protected navigation. Local exp decoding is only a UX
+hint; PostgreSQL-derived identity and server JWT validation remain authoritative.
+The new endpoint returns the existing dependency result without extra queries or
+JWT changes. Server-side role changes continue to be enforced on every operation,
+even if navigation is stale until the next login.
+
+API calls use same-origin /api. Vite development and preview load API_PROXY_TARGET
+from frontend/.env.local (or the process environment), defaulting to
+http://127.0.0.1:8000. This avoids adding backend CORS policy. A future production
+host must route /api to FastAPI and serve index.html for SPA routes; Vite preview
+is a local verification server, not the production deployment architecture.
+
+No response cache is introduced. Discovery reloads after bookings; booking history
+reloads after cancellations, including current nested event availability.
+Revisiting discovery always refetches it. Mutations disable their submit control
+while pending, retain server errors, and are never blindly retried. Past events
+returned immediately from administrator creation/editing stay manageable in that
+session; the existing listing API exposes upcoming events only after reload.

@@ -373,3 +373,33 @@ History is retained indefinitely; totals snapshot purchase cost while nested eve
 metadata reflects current values. Uncertain network responses need history
 inspection rather than blind automatic retries. No retry/idempotency platform is
 added. Application database timeouts remain an open follow-up.
+
+## ADR-015 — Frontend Sessions, Identity and API Origin
+
+Status: Implemented in the approved Stage 7 scope. The user explicitly approved
+the auxiliary /api/auth/me endpoint after reviewing the missing role contract.
+
+Context: Login returns access_token/token_type and JWT claims contain only subject
+and expiration. The SPA needs verified role information and must integrate with
+the actual backend without inventing fields or persisting credentials needlessly.
+
+Alternatives: localStorage/sessionStorage tokens, cookie sessions requiring new
+backend behavior, client-provided role claims, or exposing administrator controls
+to every authenticated user and relying solely on later 403 feedback.
+
+Decision: Use React Context/hooks with memory-only access tokens. Resolve ID/role
+through the existing get_current_user dependency at GET /api/auth/me. Keep existing
+JWT claims and server authorization unchanged. Use native Fetch and a same-origin
+Vite /api proxy. Keep the selected React/TypeScript/Tailwind stack and avoid extra
+state libraries, generic form frameworks and query caches.
+
+Justification: This is the smallest contract addition that supplies trusted role
+information without extra database queries, secret exposure or a new identity
+system. Memory storage reduces persistence exposure; React escapes displayed text.
+
+Trade-offs: Reload signs out, no refresh tokens exist, and XSS can still compromise
+an active browser session. Role navigation can be stale until login, while backend
+checks remain current. A production host needs an API reverse proxy and SPA
+fallback. Browser preview totals use exact integer paise; purchase totals remain
+server-authoritative. Listing-based admin management inherits upcoming-only API
+visibility after reload. Application database timeouts remain an open follow-up.
