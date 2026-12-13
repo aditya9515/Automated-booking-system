@@ -1977,8 +1977,63 @@
         "token_usage_record:": 17
       },
       "scope": "Append-only original user-visible native records after the earlier frozen snapshot; no synthetic records inserted"
+    },
+    {
+      "filename": "rollout-2026-12-12T15-53-46-01a268f2-e4a6-7233-9a8c-46cbef45cca6_01a269c7-b935-7eb1-a7c9-fd889afde39a-continuation-20261213T073731Z.jsonl",
+      "sourceFilename": "rollout-2026-12-12T15-53-46-01a268f2-e4a6-7233-9a8c-46cbef45cca6_01a269c7-b935-7eb1-a7c9-fd889afde39a.jsonl",
+      "sourcePrefixBytes": 40292939,
+      "sourcePrefixSha256": "44d96dc0695eb1e72692b9a923f83edf68529a1e96497dfdafa7855530d215a6",
+      "sourceEndBytes": 40520620,
+      "sourceFullSha256AtCutoff": "2a381378e2995582e2a6e05b5273fd0a44956bce7ff8f43071a0395ca05c2c63",
+      "originalTailSha256": "1b3dfeb8f2dfa2b9a0be55c0cfdec933a04f3e677d253677942627f29c9cac66",
+      "storedSha256": "bd2931829ef6e2b991fc4a78fbdde0a7e35d0fb9fd83aad9c27d13b897c3314d",
+      "retainedRecordCount": 19,
+      "originalLineNumbers": [
+        8082,
+        8086,
+        8088,
+        8092,
+        8095,
+        8101,
+        8105,
+        8111,
+        8114,
+        8119,
+        8128,
+        8131,
+        8132,
+        8135,
+        8141,
+        8144,
+        8148,
+        8152,
+        8156
+      ],
+      "firstRetainedTimestamp": "2026-12-13T07:32:21.506Z",
+      "lastRetainedTimestamp": "2026-12-13T07:37:31.105Z",
+      "privacyRedactions": {
+        "localUserPaths": 22,
+        "personalNames": 0,
+        "personalEmails": 0,
+        "credentialTokens": 0,
+        "credentialHashes": 0,
+        "databaseCredentials": 0
+      },
+      "omittedRecordTypes": {
+        "event_msg:item_completed": 24,
+        "event_msg:token_count": 9,
+        "response_item:reasoning": 11,
+        "token_usage_record:": 9,
+        "event_msg:task_complete": 1,
+        "event_msg:thread_settings_applied": 1,
+        "event_msg:task_started": 1,
+        "turn_context:": 1,
+        "response_item:message": 1,
+        "world_state:": 1
+      },
+      "scope": "Append-only original user-visible native records after the earlier frozen snapshot; no synthetic records inserted"
     }
   ],
-  "finalRetainedTimestamp": "2026-12-13T07:32:20.769Z",
-  "totalRetainedRecords": 1838
+  "finalRetainedTimestamp": "2026-12-13T07:37:31.105Z",
+  "totalRetainedRecords": 1857
 }

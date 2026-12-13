@@ -156,3 +156,10 @@ runtime omissions are disclosed above; an active conversation's exchanges after
 the recorded cutoff still require a final append-only snapshot before submission.
 The owner must confirm whether any other assessment sessions exist. Complete
 assessment-wide coverage is therefore not asserted without qualification.
+
+The approved-repair continuation adds 19 original records, including the owner's
+explicit authorization and the prepared-evidence commit, bringing the total to
+**1,857 records through 07:37:31.105 UTC (13:07:31.105 IST)** on December 13.
+Previous JSONL files remain unchanged; the manifest appends a new source-byte
+range and stored hash. The repair operation itself will be recorded separately
+after its verification.
