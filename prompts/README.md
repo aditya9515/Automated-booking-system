@@ -75,3 +75,28 @@ See `chatgpt/share-links-2026-12-13.txt` and
 anonymously in Edge; their accessibility and limited snapshot coverage were verified.
 The three `/c/` links require account access and remain provenance links only.
 Do not invent histories or replace missing text with summaries.
+
+## Additional shares — December 13, 2026
+
+All three additional URLs are retained in
+[a separate append-only record](chatgpt/share-links-2026-12-13-additional.txt).
+Each was opened in a new unsigned-in Edge context without an existing browser
+profile or stored cookies. The first URL was retried; the other two were compared
+against the earlier verified shares' complete captured visible text.
+
+| Additional public share | Anonymous result | Coverage finding |
+|---|---|---|
+| [First supplied link](https://chatgpt.com/share/6b1e41e0-8bb0-83ec-b503-f1e65c0a4e98) | HTTP 503 on both attempts; “Details could not be loaded.” | Conversation identity and content cannot be verified. It does not provide verified Research coverage. |
+| [Explain database tests](https://chatgpt.com/share/6b1e41e8-912c-83ec-8a9c-4a90fac923e0) | HTTP 200; correct title; 40,687 visible characters. | Captured visible content is identical to the earlier `6b1e3fb0` share; no additional coverage established. |
+| [Format Commit Text](https://chatgpt.com/share/6b1e41ef-0290-83e8-907c-c6a9c4f9eefc) | HTTP 200; correct title; 32,001 visible characters. | Captured visible content is identical to the earlier `6b1e3fa3` share; no additional coverage established. |
+
+[Supplemental verification metadata](share-verification-2026-12-13-additional.json)
+records HTTP attempts, titles, content hashes and comparisons. This metadata is an
+audit record, not a replacement conversation transcript. A successful HTTP status
+alone is not treated as proof of complete native branch or attachment coverage.
+
+**The additional links do not resolve the remaining Research/history gaps.** The
+two capped Research responses, withheld original screenshot and Codex exchanges
+after its verified snapshot remain outstanding as detailed above. The previously
+verified Codex snapshot continues to cover Stages 4–8 through its recorded cutoff.
+All earlier native exports, attachments and share-link files remain unchanged.

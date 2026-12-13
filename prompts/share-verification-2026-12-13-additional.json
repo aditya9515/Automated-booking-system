@@ -1,0 +1,71 @@
+{
+  "verifiedAtUtc": "2026-12-13T07:01:09.009340+00:00",
+  "verificationMethod": "Fresh unsigned-in headless Microsoft Edge context per URL, no stored browser profile or pre-existing cookies; browser body text and titles inspected; failed first URL retried",
+  "completeAssessmentWideCoverage": false,
+  "researchGapResolved": false,
+  "checks": [
+    {
+      "url": "https://chatgpt.com/share/6b1e41e0-8bb0-83ec-b503-f1e65c0a4e98",
+      "anonymous": true,
+      "finalUrl": "https://chatgpt.com/share/6b1e41e0-8bb0-83ec-b503-f1e65c0a4e98",
+      "attempts": [
+        {
+          "httpStatus": 503,
+          "title": "Details could not be loaded.",
+          "characters": 6020
+        },
+        {
+          "httpStatus": 503,
+          "title": "Details could not be loaded.",
+          "characters": 6020
+        }
+      ],
+      "visibleTextSha256": "ca066bf825cda7ea525fdc9cc6a32ef87632b5a5cda27f2662f253623b70e923",
+      "verifiedContent": false,
+      "conversationIdentity": "Unverified",
+      "coverage": "HTTP 503 on both attempts; no Research content verified"
+    },
+    {
+      "url": "https://chatgpt.com/share/6b1e41e8-912c-83ec-8a9c-4a90fac923e0",
+      "anonymous": true,
+      "finalUrl": "https://chatgpt.com/share/6b1e41e8-912c-83ec-8a9c-4a90fac923e0",
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "title": "Explain database tests",
+          "characters": 40687
+        }
+      ],
+      "visibleTextSha256": "b70d133fdf1b2227eb411acd21cc8ba76ee989d770640c334b8186bc81521a9b",
+      "verifiedContent": true,
+      "conversationIdentity": "Explain database tests",
+      "capturedVisibleContentIdenticalToPreviousShare": true,
+      "previousShare": "https://chatgpt.com/share/6b1e3fb0-2700-83e8-981c-a65392c716f9",
+      "coverage": "No additional coverage established; native branch and attachment completeness not inferred from visible-text equivalence"
+    },
+    {
+      "url": "https://chatgpt.com/share/6b1e41ef-0290-83e8-907c-c6a9c4f9eefc",
+      "anonymous": true,
+      "finalUrl": "https://chatgpt.com/share/6b1e41ef-0290-83e8-907c-c6a9c4f9eefc",
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "title": "Format Commit Text",
+          "characters": 32001
+        }
+      ],
+      "visibleTextSha256": "cd33bb10071c6fa8cd8bb98138443a54d368a353de1cc74a1148271f9ad9942e",
+      "verifiedContent": true,
+      "conversationIdentity": "Format Commit Text",
+      "capturedVisibleContentIdenticalToPreviousShare": true,
+      "previousShare": "https://chatgpt.com/share/6b1e3fa3-5fd4-83e8-be1c-1106b5fdb876",
+      "coverage": "No additional coverage established; native branch and attachment completeness not inferred from visible-text equivalence"
+    }
+  ],
+  "remainingGaps": [
+    "Research assistant turn 2c0c4a66-d3da-426a-a86b-996aaa940aa2 remains capped at 20000 characters in the native record",
+    "Research assistant turn 5712215a-6384-42f2-85d4-bbed26802f5d remains capped at 20000 characters in the native record",
+    "Original Research image(10).webp withheld for privacy",
+    "Codex exchanges after the previously verified cx_6b1e3fcb982c8191940d04c7a5702936 snapshot need a subsequent record; unlisted sessions remain unconfirmed"
+  ]
+}

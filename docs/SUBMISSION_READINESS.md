@@ -51,6 +51,14 @@ open follow-up; no optimization or timeout changes were introduced.
   need a subsequent record. The new Research public share returned HTTP 503 on
   two anonymous checks, so it does not yet resolve the two capped messages.
   Private `/c/` links are not public shares.
+  Three additional ChatGPT shares were checked anonymously on December 13:
+  `6b1e41e0` returned HTTP 503 twice, with conversation identity/content unverified;
+  `6b1e41e8` and `6b1e41ef` returned HTTP 200 and match the earlier Explain
+  database tests and Format Commit Text shares' captured visible content exactly.
+  They establish no additional Research coverage. The two capped Research
+  responses, withheld screenshot and post-snapshot Codex exchanges remain open.
+  [Supplemental verification](../prompts/share-verification-2026-12-13-additional.json)
+  records these checks; all prior native records and links were preserved.
 - [Full 78-commit audit](COMMIT_ATTRIBUTION_AUDIT.md): 61 compliant; 15 spacing
   deviations, including malformed `6cdd56c`; two missing declarations with
   unconfirmed AI provenance. `1adad9b` remains unchanged as instructed. Repair
