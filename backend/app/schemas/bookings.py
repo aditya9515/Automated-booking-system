@@ -16,3 +16,8 @@ class BookingResponse(BaseModel):
     @field_serializer("total_price")
     def price(self,value:Decimal)->str:
         return format(value,".2f")
+
+
+from app.schemas.events import EventResponse
+class BookingHistoryResponse(BookingResponse):
+    event:EventResponse

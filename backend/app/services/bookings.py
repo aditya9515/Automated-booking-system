@@ -23,3 +23,12 @@ def book_tickets(factory,user_id,event_id,*,tickets):
         return result
     except SQLAlchemyError:
         raise BookingError from None
+
+
+def my_bookings(factory,user_id):
+    from app.services.events import _event_data
+    try:
+        with factory() as session:
+            return [booking_data(booking)|{"event":_event_data(event)} for booking,event in repository.list_bookings(session,user_id)]
+    except SQLAlchemyError:
+        raise BookingError from None
