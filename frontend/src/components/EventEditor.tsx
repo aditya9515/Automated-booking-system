@@ -12,7 +12,9 @@ export default function EventEditor({ event, onSaved, onClose }: { event?: Event
   async function submit(submission: FormEvent<HTMLFormElement>) {
     submission.preventDefault(); setBusy(true); setError('')
     const data = new FormData(submission.currentTarget)
-    const body: Record<string, string | number> = { event_code: String(data.get('event_code')), name: String(data.get('name')), venue: String(data.get('venue')), category: String(data.get('category')), starts_at: new Date(String(data.get('starts_at'))).toISOString(), ticket_price: String(data.get('ticket_price')) }
+    const suppliedStart = String(data.get('starts_at'))
+    const unchangedStart = event && new Date(suppliedStart).getTime() === new Date(localDateTime(event.starts_at)).getTime()
+    const body: Record<string, string | number> = { event_code: String(data.get('event_code')), name: String(data.get('name')), venue: String(data.get('venue')), category: String(data.get('category')), starts_at: unchangedStart ? event.starts_at : new Date(suppliedStart).toISOString(), ticket_price: String(data.get('ticket_price')) }
     if (!event) body.seats_available = Number(data.get('seats_available'))
     try { onSaved(await api<EventRecord>(event ? `/events/${event.id}` : '/events', { method: event ? 'PUT' : 'POST', body })) }
     catch (failure) { setError(errorMessage(failure)) }
