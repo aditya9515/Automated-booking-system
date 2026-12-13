@@ -219,28 +219,56 @@ cancellation restores seats once, atomically with the status transition.
 
 ## Stage 7 — Frontend
 
-Dependencies: Stable API contracts.
+Dependencies: Implemented authentication, event and booking APIs. Current branch:
+feat/frontend. Deadline corrected by the user to December 13, 2026 at 22:00 IST.
 
-- [ ] Decide token storage, reload/expiry behavior and API origin/CORS configuration before integration
+- [x] Memory-only session, reload/expiry behavior and same-origin API proxy
+- [x] React/TypeScript/Vite/Tailwind foundation, locked dependencies and testing environment
+- [x] Fetch client and safe backend error handling
+- [x] Registration/login, protected routes, logout and administrator navigation
+- [x] Approved GET /api/auth/me extension with real RED/GREEN tests; no additional authentication query or JWT changes
+- [x] Upcoming dashboard and all seven server-side search filters
+- [x] Quantity selection, exact INR previews, booking feedback and availability refresh
+- [x] Stored-total personal history, cancellation and status/availability refresh
+- [x] Administrator creation, metadata-only editing, confirmed deletion and seat addition
+- [x] Loading/empty/error states, accessible labels and responsive desktop/mobile layouts
+- [x] Sold-out/started booking disabling, cancellation eligibility and expiry feedback
+- [x] Correct precise timestamp handling in metadata edits and root dashboard navigation
+- [x] Full frontend suite: 36 passed; TypeScript, ESLint and production build passed
+- [x] Real Edge/FastAPI/PostgreSQL verification of all required API journeys and mobile overflow
+- [x] Capture actual frontend screenshots using disposable isolated data; restore database state
+- [x] Complete backend regression: 353 passed, one known warning in 1156.20s; all 350 prior tests unchanged; migration round-trips/metadata checks pass and cleanup restores base
+- [ ] Before submission, preserve this session's latest complete native export/share and verify cross-session coverage
 
-- [ ] Initialize React, TypeScript and Tailwind
-- [ ] Configure API client
-- [ ] Implement registration and login
-- [ ] Implement authentication state
-- [ ] Implement event dashboard
-- [ ] Implement search and filters
-- [ ] Implement booking interface
-- [ ] Implement personal bookings
-- [ ] Implement cancellation interface
-- [ ] Implement administrator interface
-- [ ] Add loading, empty and error states
-- [ ] Verify responsive layout
-- [ ] Verify Book is disabled for sold-out or started events
-- [ ] Verify cancellation controls reflect eligibility
-- [ ] Verify stale availability, expired sessions and server-error feedback
+| Checkpoint | RED | GREEN |
+|---|---|---|
+| Approved current-user endpoint | 6093094 | dbcbfd0 |
+| 7.1 Authentication/client | 0c15eb3 | bd32321 |
+| 7.2 Discovery | 0132fe9 | f285443 |
+| 7.3 Booking | e4cbfd7 | 1f87995 |
+| 7.4 My Bookings | fb554c6 | b1cf504 |
+| 7.5 Administrator | 6683e60 | a754b7e |
+| 7.6 Precise timestamps | a126f88 | 05defa9 |
+| 7.6 Actual homepage | 23fb49e | 90df7ae |
+| 7.6 Real-browser mobile regression | 668c05e | 239d07a |
 
-Exit criteria:
-All required user journeys work through the frontend.
+Readability/toolchain cleanup is f0cf4fc; engine-range alignment is 428d866.
+Neither changes application behavior. Frontend final verification is 36 passed in
+9.41s, with successful TypeScript, lint and build. Final backend verification is
+353 passed in 1156.20s with the existing warning and verified database cleanup.
+Every new raw commit trailer is verified with two preceding empty lines. No
+historical attribution repair, push, merge or Stage 8 work is authorized here.
+The existing 1adad9b formatting discrepancy remains unchanged. Backend database
+connection/lock/statement timeouts remain open. Hosted CI is not claimed.
+
+Limitations: memory sessions sign out on reload; backend authorization remains
+current even if role navigation is stale. Admin reload inherits upcoming-only
+listing, while past events just created/edited remain manageable in the current
+session. No new past-event browsing API, refresh tokens, payment or deployment
+infrastructure was introduced.
+
+Exit criteria: all required customer and administrator frontend journeys work
+against the real backend, with verified production build and responsive layout.
 
 ## Stage 8 — Final Verification
 
@@ -253,7 +281,7 @@ Dependencies: Completed backend and frontend.
 - [ ] Verify database migrations
 - [ ] Verify the complete CI suite
 - [ ] Complete README
-- [ ] Capture screenshots
+- [ ] Review Stage 7 screenshots and confirm final submission selection
 - [ ] Record actual test results
 - [ ] Verify AI attribution in Git history
 - [ ] Verify complete prompt histories

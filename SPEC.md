@@ -44,7 +44,7 @@ The system prioritizes correctness, security, data consistency, maintainability 
 - Passwords are hashed using Argon2id through argon2-cffi.
 - JWTs use PyJWT and HS256, expire after 30 minutes, and use an environment-supplied signing secret generated with at least 256 bits of randomness.
 - JWT validation verifies the signature using the configured allowed algorithm, requires a valid subject and expiration, and resolves the current user.
-- Authorization uses the authenticated user's current database role.
+- Authorization uses the authenticated user's current database role. GET /api/auth/me returns only the verified ID and current database role for frontend navigation; it reuses the existing authentication query.
 - Event listing and search require authentication; event mutations require administrator privileges.
 
 ### Events
@@ -234,3 +234,15 @@ controlled local CLI command, never through public registration.
 - Authentication failures retain 401/Bearer; invalid request input returns 422; persistence failures return safe JSON 500 responses without raw database errors.
 - Available seats plus outstanding confirmed tickets must fit PostgreSQL INTEGER capacity. Seat additions reserve room for future cancellation restoration.
 - Clients must not automatically retry booking or cancellation after an uncertain network response; first inspect booking history. No idempotency-key feature is introduced.
+
+## Implemented Frontend — Stage 7
+
+- React/TypeScript SPA routes: /login, /register, /events, /bookings and /admin. The homepage redirects to discovery; private routes require a session.
+- Registration creates customers only. Passwords remain unchanged; the browser applies the creation-length policy only during registration, never login.
+- Access tokens stay in React memory, expire with the backend JWT and are cleared on logout, reload or protected-request 401. No token is stored in localStorage/sessionStorage. Administrator navigation uses the verified /auth/me role; every backend operation still enforces authorization independently.
+- Discovery displays the actual upcoming-event fields and supports all seven backend search parameters. Date/time inputs use the browser's timezone and are sent with an explicit UTC offset.
+- Booking validates whole positive quantities against displayed availability and disables sold-out/started events. Purchase previews use integer paise arithmetic; successful totals come from the backend. No mutation is automatically retried after an uncertain response.
+- My Bookings displays server-filtered history, stored purchase totals and both statuses; eligible cancellation refetches history and discovery refetches availability when revisited.
+- Administrator forms create events, edit metadata, confirm deletion and add seats through the dedicated endpoint. Editing never submits availability and preserves the original precise timestamp when the displayed start field is unchanged.
+- Forms have labels, keyboard focus states, loading/error/empty feedback and responsive layouts. Browser verification covers desktop and a 390px mobile viewport.
+- Submission deadline confirmed by the user: December 13, 2026 at 22:00 IST. Stage 8, deployment, push and merge remain outside this stage's authorization.

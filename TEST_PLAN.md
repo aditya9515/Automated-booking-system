@@ -575,3 +575,48 @@ No infrastructure optimization or dependency changes were introduced.
 - Actual test results are recorded in the final test report.
 
 Do not claim tests pass until they have been executed.
+
+## Stage 7 — Frontend Verification
+
+| Area | Cases | Evidence |
+|---|---|---|
+| API and authentication | 9 | Headers, JSON/204, safe validation/network errors, exact passwords, customer registration, protected navigation, expiry and database role navigation |
+| Discovery | 5 | Real contract fields, all seven search parameters, offset-aware dates, loading/empty/error feedback and server-side 401 |
+| Booking | 8 | Exact paise totals, strict quantities, sold-out/started controls, actual payload, authoritative errors and availability refresh |
+| History and cancellation | 4 | Stored totals, both statuses, eligibility, cancellation refresh and rejected-operation integrity |
+| Administration | 6 | Creation, metadata-only edits, deletion confirmation/204, strict seat additions and server 409/403 |
+| Integration boundaries/routing | 4 | Precise timestamp preservation, background-tab expiry, actual homepage and direct customer admin denial |
+| Backend identity endpoint | 3 PostgreSQL tests | Intended RED 404s; GREEN returns only ID/role, current database role changes, one existing authentication query, cleanup and invalid-auth 401/Bearer |
+
+Complete frontend suite: **36 passed across eight files in 9.41s** after removing
+two unused development helpers. TypeScript, ESLint and
+production build pass. The first full run found a discovery test locator matching
+both the correct per-ticket price and the correct one-ticket total; the assertion
+was narrowed to the intended per-ticket price without changing behavior or
+weakening its expected value. No existing backend tests were modified.
+
+Real Edge browser verification runs the production build through the Vite proxy
+against actual FastAPI and PostgreSQL. It exercises all eleven required endpoints
+and /auth/me, registration/login, customer admin denial plus actual server 403,
+admin create/update/add/delete, every search filter, booking/history/cancellation,
+409 booked-event deletion/rescheduling restrictions, logout/reload and a 390px
+no-horizontal-overflow assertion. Four screenshots come from this run's disposable
+fixtures, not mocked page data. Only the isolated test database is used; original
+migration state and empty row counts are restored, and temporary servers close.
+Playwright is a tool-only optional verification dependency, not an application or
+locked backend dependency. The harness requires installed Microsoft Edge and an
+empty isolated database at base and must not run concurrently with backend database tests.
+
+Real-browser RED caught mobile filter overflow; zero-minimum grid tracks resolved
+it. A separate RED regression caught timestamp truncation during metadata-only
+editing; unchanged timestamps are now preserved exactly. Early verification
+harness issues (import working directory, ambiguous feedback selector and an
+orphaned Node shim process blocking Vite preview) were corrected without claiming
+those attempts succeeded. The final real-browser run passed and cleanup passed.
+
+Current branch hosted CI is unverified. No cross-browser or formal WCAG audit is
+claimed. Database timeouts and complete cross-session AI-history coverage remain
+tracked. Final backend regression: **353 passed, one known warning in 1156.20s**.
+All 350 preexisting tests remain unchanged and passing, including migration
+round-trips and metadata checks. Post-suite inspection confirms base revision and
+only empty Alembic bookkeeping. No test records remain.
