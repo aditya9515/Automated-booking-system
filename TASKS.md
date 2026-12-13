@@ -172,48 +172,50 @@ During RED, application code, existing tests, migrations and dependencies were u
 Exit criteria:
 Administrators manage events and customers discover them.
 
-## Stage 5 — Ticket Booking
+## Stages 5–6 — Booking and Booking Management
 
-Dependencies: Authentication and event management; booking model and migration are included in this stage.
+Dependencies: Authentication and event management. Implementation is on
+feat/booking-management; no frontend work, push or merge is authorized here.
 
-- [ ] Create booking model/migration with required foreign keys, quantity and status constraints
-- [ ] Before enabling bookings, enforce 409 deletion/rescheduling conflicts for any booking history (including cancellations), restrictive event foreign keys and event-row coordination; verify booking/edit/delete races
-- [ ] Verify numeric capacity across additions and outstanding bookings so eligible cancellation restoration remains representable within INTEGER bounds
-- [ ] Finalize booking contract, strict quantity validation and numeric bounds before RED tests
+- [x] Booking model/migration: identity, restrictive foreign keys, quantity/total/status constraints and indexes
+- [x] Authenticated atomic booking, strict quantities, price snapshot, fresh-time eligibility and rollback
+- [x] Owner-filtered history retaining confirmed and cancelled records
+- [x] Owner-only cancellation with event-before-booking locks and exactly-once seat restoration
+- [x] Block deletion/rescheduling for all booking history, including cancellations
+- [x] Bound availability plus outstanding confirmed tickets for cancellation capacity
+- [x] Verify real overselling contention, repeated concurrent cancellation and eligibility after lock waits
+- [x] Verify booking blocked by concurrent rescheduling/deletion and persisted outcomes
+- [x] Define contracts before RED; clients inspect history after uncertain responses rather than blindly retrying
+- [x] Complete final regression and independent migration verification: 350 passed, one known warning; metadata and cleanup checks passed
+- [ ] Extend combined cancellation/booking/addition interleavings if later failures or final review justify additional coverage
 
-- [ ] Successful booking
-- [ ] Quantity validation
-- [ ] Insufficient seat handling
-- [ ] Past event rejection
-- [ ] Server-side price calculation
-- [ ] Atomic seat deduction
-- [ ] Transaction rollback verification
-- [ ] Concurrent booking verification
-- [ ] Verify event-start eligibility after lock waits and rollback between mutations
-- [ ] Verify booking against concurrent additions and event changes
-- [ ] Define uncertain-response handling; avoid blind automatic booking retries
+| Checkpoint | RED / cases | GREEN / focused result |
+|---|---|---|
+| Booking model/migration | a6d2af7 / 6 failures | 5da3b1e / 6 passed |
+| Ticket booking | 50c0c5e / 10 failures | b8f2cbc / 10 passed |
+| Personal history | 6bafd77 / 2 failures | 9b75450 / 2 passed |
+| Cancellation and event guards | cad9dee / 7 failures | 2602574 / 37 passed including existing modification/seat tests |
 
-Exit criteria:
-Bookings are correct and cannot oversell available seats.
+Additional verification af6ccc4 adds two lock-wait event-race tests; both passed
+against the existing GREEN implementation, so no artificial RED was claimed.
+Initial Docker Desktop unavailability caused six setup errors, not a valid RED;
+after starting the existing container, all intended RED failures were verified.
+The application database-timeout follow-up remains open. Hosted CI and complete
+AI-history coverage require later verification. Preserve the latest native Codex
+conversation as a complete export or updated share link before submission; existing
+Stage 4 snapshots do not cover this new work. Existing attribution discrepancy
+in 1adad9b is unchanged as explicitly instructed; no history was rewritten.
 
-## Stage 6 — Booking Management
+Final verification: 350 passed, 1 known Starlette/HTTPX warning in 1073.09s.
+No previous tests changed. Test-target upgrade/check/current and booking
+migration downgrade/re-upgrade/check passed at 93c03a9f2841. Final cleanup
+restored base with only empty alembic_version and no retained data. The three
+booking routes and authentication requirements appear in OpenAPI without database
+configuration. All nine implementation/test commit trailers were verified raw;
+completion documentation uses the same canonical formatting. No push or merge.
 
-Dependencies: Ticket booking.
-
-- [ ] Finalize personal-booking and cancellation contracts before RED tests
-
-- [ ] Retrieve personal bookings
-- [ ] Verify resource ownership
-- [ ] Cancel eligible booking
-- [ ] Restore seats atomically
-- [ ] Prevent repeated cancellation
-- [ ] Verify concurrent cancellation
-- [ ] Verify event-before-booking lock ordering and fresh-time eligibility
-- [ ] Inject failure between cancellation transition and seat restoration
-- [ ] Verify cancellation against concurrent bookings, additions and event changes
-
-Exit criteria:
-Customers can safely manage their own bookings.
+Exit criteria: bookings cannot oversell; users see only their records; eligible
+cancellation restores seats once, atomically with the status transition.
 
 ## Stage 7 — Frontend
 

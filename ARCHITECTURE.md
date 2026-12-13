@@ -283,11 +283,10 @@ events return 404 and invalid inputs return 422. Existing 401/Bearer and 403
 behavior is reused through get_current_user and require_admin.
 
 Seat addition uses bounded atomic database arithmetic, never read-modify-write.
-Stage 5 must enforce the approved prohibition on deleting/rescheduling events
-with any booking history before creating bookings. Use restrictive foreign keys
-for deletion and compatible event-row coordination for rescheduling, following
-the existing lock order. Implement and test booking/edit/delete interleavings
-then; Stage 4 does not query nonexistent booking tables.
+Stages 5–6 enforce the prohibition on deleting/rescheduling events with any
+booking history. Restrictive foreign keys protect deletion; event-row coordination
+protects rescheduling. Booking/edit/delete interleavings are tested using independent
+PostgreSQL connections. The users and events migrations remain unchanged.
 
 Stage 4 implementation is complete. app/api/events.py defines the six required
 routes; app/schemas/events.py owns boundary validation/public serialization;
@@ -532,8 +531,8 @@ Related requirements: FR-09, NFR-03, NFR-04.
 PostgreSQL coordinates conflicting updates. No process-local or distributed
 application lock is required. Read Committed is the initial isolation level.
 
-The precise SQL is refined during booking TDD. Transaction-start time alone
-must not determine eligibility.
+The implementation checks clock_timestamp() after the conditional update obtains
+the event row lock; transaction-start time does not determine eligibility.
 
 ## 10. Cancellation Transaction
 
@@ -551,7 +550,7 @@ Seat additions also use atomic increments rather than read-modify-write logic.
 
 Booking, cancellation and event mutations use compatible event-row coordination.
 Checks affected by concurrent event changes occur while the relevant lock is held.
-Detailed mutation policies and SQL are finalized during the relevant feature's TDD.
+The implemented mutation policies are described below.
 
 ## 11. Error Handling
 
@@ -642,8 +641,33 @@ Production deployment is optional.
 ## 13. Open Architectural Questions
 
 - Frontend access-token storage strategy.
-- Remaining booking/cancellation request and response schemas, finalized before their RED tests.
+- Booking/cancellation contracts are implemented as recorded in SPEC.md; frontend integration remains pending.
 
 Stage 4 approves no initial pagination, INR-only money, NUMERIC(12,2) bounds,
 event contracts and booking-history deletion/rescheduling policies above.
 The database connection/lock/statement-timeout follow-up remains in TASKS.md.
+
+## Implemented Booking Infrastructure — Stages 5–6
+
+Booking uses the shared Base and revision 93c03a9f2841 after events revision
+8603ba82aac8. BIGINT identity, non-null fields, restrictive user/event foreign
+keys, positive ticket counts, finite non-negative NUMERIC(22,2) totals and allowed
+statuses are database-enforced. Both foreign keys are indexed; booked_at is
+database-generated TIMESTAMPTZ. No ORM relationships or custom transaction wrapper
+are needed.
+
+The booking API uses existing current-user and session-factory dependencies.
+Schemas validate requests; services own native sessionmaker.begin() transactions;
+repositories update, query and flush without committing. History joins events in
+one owner-filtered query and returns detached public dictionaries.
+
+Cancellation reads the event ID, locks Event then Booking, and refreshes the
+booking after lock waits before checking confirmed status. Fresh database time,
+status change and bounded atomic seat restoration occur within that transaction.
+Failures roll back both writes. Event additions hold the same event lock and
+check availability plus all confirmed ticket quantities against INTEGER capacity.
+
+Event metadata UPDATE returns the previous starts_at using PostgreSQL 18's native
+RETURNING old.starts_at. A changed start time with any booking history causes
+rollback. Unchanged timestamps remain editable. Restrictive event foreign-key
+violations are mapped specifically to 409; unrelated errors retain safe 500s.

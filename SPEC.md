@@ -67,7 +67,7 @@ Approved Stage 4 contracts:
 - Listing and search return only upcoming events (starts_at strictly after database time), including sold-out events, ordered by starts_at then id. No pagination initially.
 - Search name/venue as case-insensitive literal substrings and category as a case-insensitive exact match. Combine supplied filters with AND; escape literal SQL wildcard characters. Price bounds are inclusive; date_from <= starts_at < date_to. Reject reversed ranges.
 - PUT replaces editable metadata: event_code, name, venue, category, starts_at and ticket_price. Reject seats_available and client-supplied identity fields.
-- Reject physical deletion or a changed start time with 409 once any booking record exists, including cancelled bookings. Enforce and test these booking-dependent rules in Stage 5 before enabling booking; do not introduce booking placeholders in Stage 4.
+- Reject physical deletion or a changed start time with 409 once any booking record exists, including cancelled bookings. These restrictions are now enforced with restrictive foreign keys and event-row coordination in Stages 5–6.
 - Event mutations reuse require_admin; discovery reuses get_current_user. Preserve independent authentication reads and service-owned write transactions.
 
 ### Event Persistence — Checkpoint 4.1
@@ -176,7 +176,7 @@ Related requirements: FR-03, FR-06–08, NFR-02.
 - PUT requires complete editable metadata, applies the same text/price/time validation and rejects identity/availability fields. DELETE returns 204 without a body.
 - Add-seats accepts only a positive integer seats field; capacity overflow returns 409 without changing availability. Missing mutation targets return 404.
 - Only the named event-code uniqueness violation maps to duplicate-code 409. Other persistence failures return safe JSON 500 after rollback and cleanup. Repositories never independently commit.
-- Booking-history deletion/rescheduling restrictions remain Stage 5 prerequisites before booking is enabled.
+- Booking-history deletion/rescheduling restrictions are enforced, including cancelled records.
 
 ### FR-09 — Book Tickets
 
@@ -224,3 +224,13 @@ controlled local CLI command, never through public registration.
 - Distributed infrastructure
 - Ticket resale
 - Recommendation systems
+
+## Implemented Booking Contracts — Stages 5–6
+
+- POST /api/events/{id}/book requires authentication and accepts only a strict integer `tickets` from 1 through 2147483647. Success returns 201 with id, event_id, ticket_count, total_price (two-decimal INR string), booked_at and status.
+- Missing events return 404; insufficient seats or an event at/after its start returns 409. Seats and the backend-calculated purchase total persist together or roll back together.
+- GET /api/bookings/me returns 200 with only the authenticated user's records, newest first, including confirmed/cancelled status and nested public event information. The stored purchase total remains unchanged when event prices change.
+- POST /api/bookings/{id}/cancel returns 200 with the updated booking. Missing bookings return 404, another owner's booking returns 403, and repeated or late cancellation returns 409.
+- Authentication failures retain 401/Bearer; invalid request input returns 422; persistence failures return safe JSON 500 responses without raw database errors.
+- Available seats plus outstanding confirmed tickets must fit PostgreSQL INTEGER capacity. Seat additions reserve room for future cancellation restoration.
+- Clients must not automatically retry booking or cancellation after an uncertain network response; first inspect booking history. No idempotency-key feature is introduced.
