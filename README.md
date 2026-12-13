@@ -16,7 +16,9 @@ model/migration and all six required event endpoints are implemented. The single
 stage-end backend suite reports **323 passed, 1 known warning in 939.96s** against
 isolated PostgreSQL. Separate RED/GREEN commits are retained for every checkpoint.
 The branch has not been pushed or merged; hosted Stage 4 CI is unverified.
-Booking, cancellation and frontend functionality remain unimplemented.
+Stages 5–6 booking and cancellation are implemented on feat/booking-management;
+verification passed: 350 backend tests and isolated Alembic checks. Frontend
+functionality remains unimplemented.
 Foundation CI passed and the foundation was merged into main, as confirmed by
 the user. The existing database-timeout follow-up remains tracked in TASKS.md.
 
@@ -47,7 +49,7 @@ application changes were required.
 Checkpoint 6 migration infrastructure is verified against development and test
 PostgreSQL. It initially introduced only Alembic bookkeeping. Checkpoint 3.1 adds
 User and its migration; Checkpoint 4.1 adds Event and an events-only migration.
-Booking tables remain unimplemented. Verification restores the starting test
+Stages 5–6 add Booking and revision 93c03a9f2841. Verification restores the starting test
 migration state; development is not migrated automatically.
 
 Checkpoint 7 adds a backend GitHub Actions workflow and reproducible setup
@@ -66,7 +68,7 @@ prices, case-sensitive trimmed codes and timezone-aware timestamps. Discovery
 is authenticated, upcoming-only and database-filtered; mutations are admin-only.
 Ordinary PUT cannot replace availability, and seat addition is atomic. Events
 with any booking history cannot be deleted or rescheduled; booking-dependent
-enforcement arrives in Stage 5 before booking is enabled. See SPEC.md and
+enforcement is implemented in Stages 5–6. See SPEC.md and
 ARCHITECTURE.md for the approved contracts and TASKS.md for Checkpoints 4.1–4.7.
 
 Verification notes below retain historical checkpoint results. Earlier statements
@@ -99,8 +101,7 @@ DELETE /api/events/{id} (admin, 204); POST /api/events/{id}/add-seats (admin, 20
 Search supports name, venue, category, date_from, date_to, min_price and max_price.
 Invalid inputs return 422; missing mutation targets return 404; duplicate codes
 and seat-capacity overflow return 409. Persistence failures roll back and return
-safe JSON errors. Booking-dependent restrictions remain Stage 5 prerequisites
-before booking becomes available. See TASKS.md for commit pairs and follow-ups.
+safe JSON errors. Booking-dependent deletion/rescheduling restrictions are now enforced. See TASKS.md for commit pairs and follow-ups.
 
 ## Planned Features
 
@@ -141,7 +142,7 @@ Frontend → API → Services → Repositories → PostgreSQL
 
 The design separates HTTP handling, business rules and database persistence.
 
-PostgreSQL transactions and conditional updates are planned to protect booking consistency.
+PostgreSQL transactions and conditional updates protect booking consistency.
 
 ## Engineering Documentation
 
@@ -584,6 +585,12 @@ Stage 4 usage includes event schema/model/migration and endpoint RED/GREEN work,
 real PostgreSQL concurrency/rollback verification, documentation, raw attribution
 checks and the authorized targeted repair of a malformed local Codex Git reference.
 
+Stages 5–6 AI assistance includes booking/cancellation RED/GREEN development,
+PostgreSQL race and rollback verification, migration checks and completion docs.
+The existing share links cover earlier snapshots; the latest native chat still
+needs a complete export or updated share link before submission. Local native
+conversation records are preserved without rewriting or summarizing them.
+
 Development follows genuine TDD. The user authorized autonomous focused RED/GREEN
 commits within the approved stage, with one complete regression run and documentation
 update at completion. New stages, pushes and merges still require approval.
@@ -607,7 +614,43 @@ Additional infrastructure will be introduced only when justified by the requirem
 
 ## Test Report
 
-Latest backend verification: **323 passed, 1 known Starlette/HTTPX warning in
-939.96s**, using isolated PostgreSQL. Migration consistency and cleanup pass.
+Latest backend verification: **350 passed, 1 known Starlette/HTTPX warning in
+1073.09s (17m 53s)**, using isolated PostgreSQL. All 323 existing tests remain
+passing. Alembic upgrade, downgrade, re-upgrade and metadata checks pass at
+93c03a9f2841; cleanup restores base with empty Alembic bookkeeping and no data.
 No frontend test results are claimed; final submission verification follows
 the remaining stages.
+
+## Booking and Cancellation — Stages 5–6
+
+Implemented on feat/booking-management:
+
+- POST /api/events/{id}/book — authenticated, body `{"tickets": 2}`, 201 with purchase snapshot.
+- GET /api/bookings/me — authenticated, 200 with own confirmed/cancelled bookings and nested event details.
+- POST /api/bookings/{id}/cancel — owner-only, 200 with cancelled booking; restores seats once.
+
+Quantities are strict positive integers. Started events and insufficient seats
+return 409; cancellation by another owner returns 403; missing records return
+404. Invalid input returns 422 and missing/invalid authentication returns 401.
+Database failures roll back all writes and return safe JSON 500 responses.
+Booking totals are two-decimal INR strings. Event deletion/rescheduling is blocked
+for any booking history; capacity checks include outstanding confirmed tickets.
+
+Run the focused PostgreSQL tests from backend/:
+
+```powershell
+uv run --locked --env-file ../.env python -m pytest tests/integration/test_booking_model.py tests/integration/test_booking_creation.py tests/integration/test_booking_history.py tests/integration/test_booking_cancellation.py tests/integration/test_booking_races.py -q
+```
+
+Four real RED/GREEN pairs and a separate passing race-verification commit are
+recorded in TASKS.md. No dependencies, frontend or transaction abstractions were
+added. Current branch hosted CI is unverified; no push or merge was performed.
+Database timeouts and complete cross-session AI-history coverage remain open.
+
+Final combined-stage verification: **350 passed, 1 known warning in 1073.09s**.
+Independent test-target Alembic upgrade/check/current, booking downgrade and
+re-upgrade/check passed. Original base state was restored with only empty
+alembic_version; no user, event or booking records remain. All three booking
+routes expose authentication requirements in OpenAPI without database settings.
+Observed slow checks include the event round-trip (12.47s) and repeated fixture
+setup (~6.3s); existing test infrastructure was preserved.

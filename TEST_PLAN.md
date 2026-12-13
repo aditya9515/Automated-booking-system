@@ -529,6 +529,42 @@ Observed costs: event migration round-trip 12.55s; module/database fixture setup
 about 6.2–6.3s. No database timeout failures occurred. Existing test infrastructure
 was not optimized or refactored. Database-timeout handling remains open.
 
+## Stages 5–6 — Booking Verification
+
+| Checkpoint | Intended RED failures | GREEN focused result |
+|---|---|---|
+| Model/migration | 6 in 19.80s | 6 passed in 26.23s |
+| Booking creation | 10 in 28.29s | 10 passed in 49.04s |
+| Owner-filtered history | 2 in 11.57s | 2 passed in 13.74s |
+| Cancellation and event guards | 7 in 26.33s | 37 passed in 178.52s, including 30 existing event mutation cases |
+
+The added lock-wait rescheduling/deletion verification contributes two passing
+cases in 15.78s against the already implemented behavior, without an artificial
+RED. The 27 new cases leave all existing tests unchanged. Initial PostgreSQL
+setup errors were resolved by starting Docker Desktop and the existing container;
+only subsequent intended missing-functionality failures count as RED evidence.
+
+BOOK-01–08 are covered by persistence, strict quantity boundaries, backend price
+snapshots, insufficient/past rejection, rollback and real overselling contention.
+MYBOOK-01–02 cover owner filtering, both statuses, nested event data and stored
+price independence. Cancellation tests cover ownership, late/repeated rejection,
+rollback, simultaneous requests and fresh-time checks after actual event lock
+waits. Event-history guards and capacity reservation have API checks. Race tests
+assert pg_blocking_pids on independent connections and committed outcomes after
+rescheduling/deletion. Earlier event mutation concurrency tests remain unchanged.
+
+Broader combined booking/cancellation/addition schedules are a targeted follow-up,
+not an exhaustive claim. Application database timeouts remain open. The known
+Starlette/HTTPX warning persists. Current branch hosted CI has not been run.
+Final complete suite: **350 passed, 1 known warning in 1073.09s**. All 323 previous
+tests remain successful. Independent test-target upgrade/check/current,
+downgrade of bookings and re-upgrade/check pass at 93c03a9f2841 with no metadata
+differences. Cleanup restores the starting base state and empty alembic_version;
+no user, event or booking data remains. OpenAPI lists all three authenticated
+booking routes without requiring database settings. The event migration
+round-trip took 12.47s; repeated integration fixture setup took around 6.3s.
+No infrastructure optimization or dependency changes were introduced.
+
 ## 7. Completion Criteria
 
 - All required business rules have corresponding tests.

@@ -313,7 +313,7 @@ across successive lifespans. No custom session or transaction wrapper is introdu
 
 ## ADR-013 — Stage 4 Event Contracts
 
-Status: Approved and implemented through Checkpoints 4.1–4.7. Booking-dependent controls remain Stage 5 prerequisites.
+Status: Implemented through Checkpoints 4.1–4.7; booking-dependent controls implemented in Stages 5–6.
 
 Context: Event discovery and administrator mutations must preserve seat integrity
 and remain compatible with future bookings, using the existing stack and layers.
@@ -336,8 +336,8 @@ history and cancellation eligibility. The existing users migration remains intac
 Trade-offs: Codes differing only in case remain distinct; unpaginated discovery
 is an initial assessment-scale choice. NUMERIC stores two fractional digits,
 so endpoint validation must reject excess precision before storage can round it.
-Booking-dependent restrictions and race tests arrive in Stage 5 before booking
-is enabled; no speculative relationships or booking queries are added now.
+Booking-dependent restrictions and race tests are implemented in Stages 5–6.
+No speculative ORM relationships were introduced.
 Connection, lock and statement timeout handling remains an open follow-up.
 
 The implementation retains the selected stack and layers. Schemas validate
@@ -345,3 +345,31 @@ quantities, decimal limits and explicitly zoned timestamps; repositories perform
 database filters and bounded atomic arithmetic. Services own native transaction
 scopes and map only the named event-code conflict to 409. No generic repository,
 transaction wrapper, permission framework or dependency was added.
+
+## ADR-014 — Booking Integrity and Historical Events
+
+Status: Implemented within the approved Stage 5–6 scope.
+
+Context: Seat changes, purchase snapshots and cancellation must remain consistent
+across independent requests; booked event identity and start time must survive.
+
+Alternatives: process-local locks, separate commits, read/modify/write counters,
+cascading deletes, or an unlocked timestamp pre-read. These do not provide the
+required cross-connection correctness.
+
+Decision: Use native service-owned transactions, conditional seat subtraction,
+event-before-booking locks, refreshed booking state and fresh database time.
+Protect event deletion through restrictive foreign keys and changed start times
+through a history check while the event UPDATE lock is held. Use PostgreSQL 18
+RETURNING old.starts_at to obtain the actual previous timestamp. Bound availability
+plus confirmed reservations so cancellation restoration remains representable.
+
+Justification: These reuse existing PostgreSQL 18 and SQLAlchemy infrastructure,
+serialize conflicting event mutations and preserve all-or-nothing outcomes without
+new dependencies or lock infrastructure.
+
+Trade-offs: OLD/NEW RETURNING depends on the selected PostgreSQL 18 version.
+History is retained indefinitely; totals snapshot purchase cost while nested event
+metadata reflects current values. Uncertain network responses need history
+inspection rather than blind automatic retries. No retry/idempotency platform is
+added. Application database timeouts remain an open follow-up.
