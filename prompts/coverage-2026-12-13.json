@@ -1,0 +1,540 @@
+{
+  "asOfCommit": "4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec",
+  "completeCoverage": false,
+  "sessions": [
+    {
+      "id": "6b1d4646-1da0-83ee-8c96-4a9c75469582",
+      "kind": "chatgpt",
+      "title": "Format Commit Text",
+      "finished": true,
+      "turnCount": 89,
+      "relevance": "User-confirmed assessment session",
+      "pages": [
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-001.json",
+          "originalSha256": "cf127cd704ffb69ff62e7adb17bc9aa94c41bdb590fc2b084d371f80de1c548b",
+          "storedSha256": "3c861776c345a03488ee087dda87a9a1c10d0a2b510e3cd23e9fa46914004799",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 2
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-002.json",
+          "originalSha256": "37d7a1c4cb4c2407d19c6e3e813fa460faaa5047d88bd235783721578ee137fb",
+          "storedSha256": "37d7a1c4cb4c2407d19c6e3e813fa460faaa5047d88bd235783721578ee137fb",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-003.json",
+          "originalSha256": "bbe34ae7e77edab63672c1dd5e180d90da3578fa0b37dafafe99b157af4e2056",
+          "storedSha256": "847ca9aed676817d0bbac91150f732919074a7d9cd2a56ecfdae80655dd69411",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 3,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-004.json",
+          "originalSha256": "0a7ef0fd20ecb158c7c5dadc84f4f7e4af22bc2a53baa3fe7228376857b1e842",
+          "storedSha256": "0a7ef0fd20ecb158c7c5dadc84f4f7e4af22bc2a53baa3fe7228376857b1e842",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-005.json",
+          "originalSha256": "11b63ffd090b71965a161d0f45acea72ed4d8e74f6dce1deda191f124001848c",
+          "storedSha256": "11b63ffd090b71965a161d0f45acea72ed4d8e74f6dce1deda191f124001848c",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-006.json",
+          "originalSha256": "9be2ef365338409208dde874df7e179e75d31aad6cf199b553d7867529177271",
+          "storedSha256": "9be2ef365338409208dde874df7e179e75d31aad6cf199b553d7867529177271",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-007.json",
+          "originalSha256": "1cb6b0e2fdaddad634a48a41453992247d4cb792e8c0276450c18c44e8c9eeac",
+          "storedSha256": "1cb6b0e2fdaddad634a48a41453992247d4cb792e8c0276450c18c44e8c9eeac",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-008.json",
+          "originalSha256": "84a350387043191662db98169801cd9578b4a389b452d8075824a9db6698ba60",
+          "storedSha256": "84a350387043191662db98169801cd9578b4a389b452d8075824a9db6698ba60",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/turns-009.json",
+          "originalSha256": "d21524c660600c20226bdcd4b760504bb4e6cb0ee2943bc7ad94a3e6651cecd1",
+          "storedSha256": "d21524c660600c20226bdcd4b760504bb4e6cb0ee2943bc7ad94a3e6651cecd1",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        }
+      ],
+      "attachments": [
+        {
+          "name": "Pasted text(20261212-165929).txt",
+          "status": "Original bytes preserved",
+          "file": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/attachments/Pasted text(20261212-165929).txt",
+          "originalSha256": "cba9becd2f4079b944811ef3b534266d887eaed75965544c81ae3fb72161b550",
+          "storedSha256": "cba9becd2f4079b944811ef3b534266d887eaed75965544c81ae3fb72161b550"
+        },
+        {
+          "name": "Pasted text(20261212-165539).txt",
+          "status": "Original bytes preserved",
+          "file": "chatgpt/native-2026-12-13/6b1d4646-1da0-83ee-8c96-4a9c75469582/attachments/Pasted text(20261212-165539).txt",
+          "originalSha256": "b380d992c8f4819816843eb0ddb2e03616aedccb9aed7b17bf0c68eab8030a13",
+          "storedSha256": "b380d992c8f4819816843eb0ddb2e03616aedccb9aed7b17bf0c68eab8030a13"
+        }
+      ]
+    },
+    {
+      "id": "6b1d2718-8edc-83ee-9e22-9ed0e2ebe84d",
+      "kind": "chatgpt",
+      "title": "Explain database tests",
+      "finished": true,
+      "turnCount": 10,
+      "relevance": "User-confirmed assessment session",
+      "pages": [
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1d2718-8edc-83ee-9e22-9ed0e2ebe84d/turns-001.json",
+          "originalSha256": "12ed9e3704026821e3da5b07c8a1c42a18c7245bb257ecc1e8c2b08f26d828da",
+          "storedSha256": "b96e6a9146ab61ca3863d2ff0dff51d04f8dc3975df1834d734361d2010ec1bd",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 18
+          },
+          "providerCaps": []
+        }
+      ],
+      "attachments": []
+    },
+    {
+      "id": "6b1a9fe0-52b4-83ee-aac2-239286a47d11",
+      "kind": "chatgpt",
+      "title": "Research Take-Home Tests",
+      "finished": true,
+      "turnCount": 166,
+      "relevance": "User-confirmed assessment session",
+      "pages": [
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-001.json",
+          "originalSha256": "f0976c3a9a75b80200c572a63ef07ba03797f38221c557f7e01278a1e1a446c5",
+          "storedSha256": "25fc822276a5b24c3bb538d362c5de756d538a1fc2e9463796893ed8da31e8c2",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 15
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-002.json",
+          "originalSha256": "2ebf86619c39a57f1f818a49de0ee6b35781ab717dbb52ab164d35451a41d352",
+          "storedSha256": "8382603504fb11d6d85115ed8e6de491e150ee92fdfd8b35f3a64a3f13243135",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 19
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-003.json",
+          "originalSha256": "7baf18664b10951c03c7d18749456b285c3501c8120b9b2bb7f89a137e9624e4",
+          "storedSha256": "27c54abdffe2a22cfdb08853c08c457db9cc55cfa54bcd5b141d2e9fc778f1ba",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 9
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-004.json",
+          "originalSha256": "b5d601fec26b0ffc203a7d6d42938f743997fe0830b97e9cf8191e47822e0c62",
+          "storedSha256": "2d1ac60961649612762df765ac95ad75d884be7e9552289569502a5fa4ce15cf",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 32
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-005.json",
+          "originalSha256": "16a182d6dadc6280d05b7ff6157a6a5277e0293da5a563fa54dd1fd5aa5b77c9",
+          "storedSha256": "d57cbc51e9563c738cf6981fbe0ebd5629a6542445e272e7b1ce40ab45789b1c",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 22
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-006.json",
+          "originalSha256": "3d6a52240acba29a999d0031c0c3af8919e07d047337ee9a2e68b5916cbf08f0",
+          "storedSha256": "65682b34a5aecca03221879a5225a82504a0f4d59a861235e7a081379ec12b88",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 7
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-007.json",
+          "originalSha256": "56aedddd920a3344139dc48cf09c35f9fd219eec640cbc6e92a0dd03de682903",
+          "storedSha256": "cd63093259c4bd64246a1e753ed5c74dbb30bc636d11a13921e2c33b4ade24ea",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 3
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-008.json",
+          "originalSha256": "f18c562fe1cad5295e0c8665e7664a7217b2e46f56017e29ec0d48092b448b26",
+          "storedSha256": "2996dcf540a737adacf79ef22d11eb97bf58732318f8c71eeb843d0d09a92ed7",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 14
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-009.json",
+          "originalSha256": "d8bf175f967f642403fa4be79a54a5f41262b92f989f72a749c97d0df5b2ab5b",
+          "storedSha256": "6f003b0343fe2d01d98b971dc5f65ca096f6a20494acf47820b6021e8447302b",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 1
+          },
+          "providerCaps": [
+            {
+              "path": "turns[9].items[1].text",
+              "length": 20000
+            },
+            {
+              "path": "turns[9].items[1].truncated",
+              "value": true
+            }
+          ]
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-010.json",
+          "originalSha256": "24e7500f75deb58ab68833cf79dc124802b79414681c70327f2dce9fd3b52765",
+          "storedSha256": "24e7500f75deb58ab68833cf79dc124802b79414681c70327f2dce9fd3b52765",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-011.json",
+          "originalSha256": "0eaaebe712ef3b262a5cd831cf283962f693d84e517e8f449b510363294c5326",
+          "storedSha256": "0eaaebe712ef3b262a5cd831cf283962f693d84e517e8f449b510363294c5326",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-012.json",
+          "originalSha256": "907dd16c71e874fd41bb97cb0b80d17297a4570a5c23d02bd5b31a76f9807658",
+          "storedSha256": "907dd16c71e874fd41bb97cb0b80d17297a4570a5c23d02bd5b31a76f9807658",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-013.json",
+          "originalSha256": "370457c16358fa9fe4873ed633faf5b07d9dfd1e4399860b8b036838c126f99d",
+          "storedSha256": "370457c16358fa9fe4873ed633faf5b07d9dfd1e4399860b8b036838c126f99d",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-014.json",
+          "originalSha256": "e329e7b39323c230f9632288c3b81200ac68440cf9ba6721529e12c6319a8613",
+          "storedSha256": "e329e7b39323c230f9632288c3b81200ac68440cf9ba6721529e12c6319a8613",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-015.json",
+          "originalSha256": "d5069cc6c753d68ad6199ad297d34b774c8ef71ec707b7e026947d11583bca84",
+          "storedSha256": "d5069cc6c753d68ad6199ad297d34b774c8ef71ec707b7e026947d11583bca84",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-016.json",
+          "originalSha256": "305de5023cf76e54504588e0aeec2a5c31b2a6574bd5e7904bd8106269ac9355",
+          "storedSha256": "305de5023cf76e54504588e0aeec2a5c31b2a6574bd5e7904bd8106269ac9355",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": []
+        },
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-017.json",
+          "originalSha256": "f669a42f44fd7b9d30d9ef6ea0b17e28ff63915994d82dbc62a62ebf0fe364d5",
+          "storedSha256": "f669a42f44fd7b9d30d9ef6ea0b17e28ff63915994d82dbc62a62ebf0fe364d5",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 0
+          },
+          "providerCaps": [
+            {
+              "path": "turns[5].items[1].text",
+              "length": 20000
+            },
+            {
+              "path": "turns[5].items[1].truncated",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "name": "image(20261213-021704).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(20261213-021704).webp",
+          "sha256": "ed7468d5a4b31432fe2c362c76bbd6926f167050dfecb0587bfb70e21b3d5d9e"
+        },
+        {
+          "name": "image(20261212-192718).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(20261212-192718).webp",
+          "sha256": "ae2bceb1c0a0cb2aeafef4556f222ae07e5703daac0b0119935efb1394bf75cf"
+        },
+        {
+          "name": "Pasted text(20261212-184103).txt",
+          "status": "Original bytes preserved",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/Pasted text(20261212-184103).txt",
+          "originalSha256": "e9bd4d6ae6c885e718280d2c489b68fe7a8bde9fa08eceb99066fa83f260734a",
+          "storedSha256": "e9bd4d6ae6c885e718280d2c489b68fe7a8bde9fa08eceb99066fa83f260734a"
+        },
+        {
+          "name": "image(10).webp",
+          "status": "Withheld: original screenshot includes personal account/host details; original retained privately, not altered"
+        },
+        {
+          "name": "Pasted markdown(20261212-154742).md",
+          "status": "Original bytes preserved",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/Pasted markdown(20261212-154742).md",
+          "originalSha256": "8c1a0322f791aa026cd75dd117a8d50fe761ae4ef746ae0d9c738e434688509c",
+          "storedSha256": "8c1a0322f791aa026cd75dd117a8d50fe761ae4ef746ae0d9c738e434688509c"
+        },
+        {
+          "name": "Pasted markdown(20261212-153003).md",
+          "status": "Original bytes preserved",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/Pasted markdown(20261212-153003).md",
+          "originalSha256": "8c1a0322f791aa026cd75dd117a8d50fe761ae4ef746ae0d9c738e434688509c",
+          "storedSha256": "8c1a0322f791aa026cd75dd117a8d50fe761ae4ef746ae0d9c738e434688509c"
+        },
+        {
+          "name": "image(9).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(9).webp",
+          "sha256": "10a136ed7af584cee274bee68dab2d49e5cdadc1dfc6418dd7682681be5815d7"
+        },
+        {
+          "name": "image(8).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(8).webp",
+          "sha256": "1b44524bc7f0ae8a3dbd855add35ce03049c9f23be61e5cc4d8ac1b561257c20"
+        },
+        {
+          "name": "image(7).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(7).webp",
+          "sha256": "3f877f06ac6c7619785560ba06b6ce13eac6aedbb22554fb39c94bd92ec2fc2d"
+        },
+        {
+          "name": "image(6).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/attachments/image(6).webp",
+          "sha256": "9344e170f6f0ed732388ef9cf6fc29283876b0f862b4018a4e4300825b9a44ce"
+        }
+      ]
+    },
+    {
+      "id": "6b1a9ae9-0990-83ee-b837-c3951783a391",
+      "kind": "chatgpt",
+      "title": "Define Specs First",
+      "finished": true,
+      "turnCount": 1,
+      "relevance": "Adjacent engineering-practice discussion; not established as assessment implementation",
+      "pages": [
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9ae9-0990-83ee-b837-c3951783a391/turns-001.json",
+          "originalSha256": "14fa51118cd1a1eef28435635c66e21c4c5e909e0bebdbc7cde6cf2fc9e328a6",
+          "storedSha256": "3bdabf17d51cd3afa6d82a88e9424c77a3ddb7432447763d9126b142d29bb561",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 1,
+            "personalName": 0
+          },
+          "providerCaps": []
+        }
+      ],
+      "attachments": [
+        {
+          "name": "image(5).webp",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9ae9-0990-83ee-b837-c3951783a391/attachments/image(5).webp",
+          "sha256": "408247f50ce049bead7e3683694bfe99242b7b17d7c5d354fd832d192fdf4363"
+        }
+      ]
+    },
+    {
+      "id": "6b1a9f3b-e354-83ee-a10a-5849549cd47b",
+      "kind": "chatgpt",
+      "title": "Building From Customer To Code",
+      "finished": true,
+      "turnCount": 1,
+      "relevance": "Adjacent engineering-practice discussion; not established as assessment implementation",
+      "pages": [
+        {
+          "relative": "chatgpt/native-2026-12-13/6b1a9f3b-e354-83ee-a10a-5849549cd47b/turns-001.json",
+          "originalSha256": "0e3e4279550246d8dad40964f5e0e00cbd43ba8a3b23149932c0d854bd3d9721",
+          "storedSha256": "060c600139a9ac66d7d6fe1fecb77dbbee0874c69bd63974be453f5483580926",
+          "redactions": {
+            "credentials": 0,
+            "personalEmail": 0,
+            "localUserPath": 1,
+            "personalName": 0
+          },
+          "providerCaps": []
+        }
+      ],
+      "attachments": [
+        {
+          "name": "Screenshot_2026-12-10-18-16-35-834_com.android.chrome.jpg",
+          "status": "Original bytes preserved after visual review",
+          "file": "chatgpt/native-2026-12-13/6b1a9f3b-e354-83ee-a10a-5849549cd47b/attachments/Screenshot_2026-12-10-18-16-35-834_com.android.chrome.jpg",
+          "sha256": "e46539f8992fc6dbb6b646eff28f456726bb75b1506a70032c24e435083ec1d6"
+        }
+      ]
+    }
+  ],
+  "publicShares": [
+    {
+      "url": "https://chatgpt.com/share/6b1e3fa3-5fd4-83e8-be1c-1106b5fdb876",
+      "status": 200,
+      "title": "Format Commit Text",
+      "characters": 32001,
+      "anonymousBrowser": "Fresh unsigned-in Edge context",
+      "visibleTextSha256": "2c9ecdb3203acff8bcbbc3fd2be62efce0cb1faa954383112a1d265a141f5c9f",
+      "verifiedContent": true
+    },
+    {
+      "url": "https://chatgpt.com/share/6b1e3fb0-2700-83e8-981c-a65392c716f9",
+      "status": 200,
+      "title": "Explain database tests",
+      "characters": 40687,
+      "anonymousBrowser": "Fresh unsigned-in Edge context",
+      "visibleTextSha256": "5350995e9e0e5638622bf2cc266a92c6ce5452897db3c59a089bd68e8178c255",
+      "verifiedContent": true
+    },
+    {
+      "url": "https://chatgpt.com/share/6b1e3fb9-905c-83ee-971a-aec37ea72a2f",
+      "status": 503,
+      "title": "Details could not be loaded.",
+      "characters": 6020,
+      "anonymousBrowser": "Fresh unsigned-in Edge context",
+      "visibleTextSha256": "94b36a9c057c0a86b05e411b8ed77a1eed9ba5a349362d442ea157e35561b2d7",
+      "retry": {
+        "url": "https://chatgpt.com/share/6b1e3fb9-905c-83ee-971a-aec37ea72a2f",
+        "status": 503,
+        "finalUrl": "https://chatgpt.com/share/6b1e3fb9-905c-83ee-971a-aec37ea72a2f",
+        "title": "Details could not be loaded.",
+        "characters": 6020,
+        "containsAssessment": false,
+        "containsLatestAudit": false,
+        "containsResearch": false
+      },
+      "verifiedContent": false
+    },
+    {
+      "url": "https://chatgpt.com/s/cx_6b1e3fcb982c8191940d04c7a5702936",
+      "status": 200,
+      "title": "Build the ticket booking system incrementally",
+      "characters": 242020,
+      "anonymousBrowser": "Fresh unsigned-in Edge context",
+      "visibleTextSha256": "93f176c56afb14144f81b848dcd2f9c25a4f1253409d2007db505d458aa95054",
+      "verifiedContent": true,
+      "observedCoverage": "Initial project context through Stages 4–8 completion, final audit and compliance work, ending after the owner asked how to help; later exchanges require a subsequent snapshot."
+    }
+  ]
+}

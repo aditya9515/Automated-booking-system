@@ -6,25 +6,25 @@ The project emphasizes test-driven development, clean architecture, security and
 
 ## Development Status
 
-Stage 3 authentication and authorization, including Checkpoint 3.8 and the
-close-out signing-key response correction, are approved and merged into main at
-80dff45. Registration, login, JWT handling, authorization and the local
-administrator CLI are complete. Hosted [Backend tests run 49010572622](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
-passed on that main commit, including migrations and the complete backend suite.
-Stage 4 event management is complete locally on feat/event-management: the Event
-model/migration and all six required event endpoints are implemented. The single
-stage-end backend suite reports **323 passed, 1 known warning in 939.96s** against
-isolated PostgreSQL. Separate RED/GREEN commits are retained for every checkpoint.
-The branch has not been pushed or merged; hosted Stage 4 CI is unverified.
-Stages 5–6 booking and cancellation are implemented on feat/booking-management;
-verification passed: 350 backend tests and isolated Alembic checks. Stage 7 is
-implemented on feat/frontend: 36 frontend tests, TypeScript, ESLint, production
-build and actual Edge/FastAPI/PostgreSQL journeys pass. The approved /api/auth/me
-endpoint adds database-derived frontend identity without changing JWT claims.
-The complete backend regression passes: **353 tests, one known warning in
-1156.20s (19m 16s)**. All 350 preexisting tests remain unchanged and passing.
-Foundation CI passed and the foundation was merged into main, as confirmed by
-the user. The existing database-timeout follow-up remains tracked in TASKS.md.
+Stages 1–7 are implemented and merged into main at
+`4cfbd6c79ccb7413bba2b42f3409b75efe2a39ec`. Stage 8 verification is on
+`chore/final-verification`. All 11 required endpoints, plus the approved identity
+endpoint, are implemented. A fresh isolated setup verified **353 backend tests**
+and **36 frontend tests**, migrations, TypeScript, lint, production build and
+real Edge/FastAPI/PostgreSQL journeys.
+
+Hosted [Backend tests run 49059823334](https://github.com/aditya9515/Automated-booking-system/actions/runs/49059823334)
+passed at that exact main SHA: 353 tests, one known warning, and no Alembic metadata
+differences. Frontend checks were verified locally; the workflow has no frontend
+job. Earlier checkpoint results below are historical, including statements that
+CI was unverified at those checkpoints; this paragraph supersedes their current
+status. No push or merge of final-verification changes is claimed.
+
+Submission remains blocked by incomplete native AI-history coverage and historical
+attribution formatting. See [conversation coverage](prompts/README.md),
+[commit audit](docs/COMMIT_ATTRIBUTION_AUDIT.md) and
+[submission readiness](docs/SUBMISSION_READINESS.md). Database timeouts remain an
+open follow-up in TASKS.md. No additional functionality was added during the audit.
 
 Checkpoint 1 is complete: the backend uses Python 3.12, a uv-managed virtual
 environment and locked foundational dependencies. Interpreter compatibility,
@@ -267,14 +267,14 @@ Development selects `DATABASE_URL`; test selects `TEST_DATABASE_URL` and require
 development fallback. `alembic.ini` contains no database URL or credentials.
 
 The migration infrastructure includes `migrations/env.py`, the revision template
-and two revisions: `bf9ca0d07a7f_create_users.py`, followed by
-`8603ba82aac8_create_events.py`. The second creates only events and its constraints/
-indexes; downgrading it leaves users and their records intact. Upgrade, downgrade
+and three revisions: `bf9ca0d07a7f_create_users.py`,
+`8603ba82aac8_create_events.py`, and `93c03a9f2841_create_bookings.py`.
+The events revision creates only events and its constraints/indexes; downgrading it leaves users and their records intact. Upgrade, downgrade
 and re-upgrade were verified on the isolated test database. At head, `check`
 reports no differences from registered metadata.
 Offline SQL generation is available with `upgrade head --sql` for an explicit target.
 
-User and Event inherit `app.models.Base` and are registered in `app.models`; future models
+User, Event and Booking inherit `app.models.Base` and are registered in `app.models`; future models
 follow the same approach before migration generation and review. Do not use
 application startup or `Base.metadata.create_all()` to provision application tables.
 Tests temporarily migrate the isolated database and restore its starting revision.
@@ -699,9 +699,12 @@ formatting and setup documentation. No unrelated application source was copied.
 
 Stages 5–6 AI assistance includes booking/cancellation RED/GREEN development,
 PostgreSQL race and rollback verification, migration checks and completion docs.
-The existing share links cover earlier snapshots; the latest native chat still
-needs a complete export or updated share link before submission. Local native
-conversation records are preserved without rewriting or summarizing them.
+The existing share links cover earlier snapshots. Recovered native ChatGPT pages
+and original attachments are preserved with permitted privacy redactions only.
+The new Codex public share verifies Stages 4–8 through its snapshot. Two capped
+ChatGPT messages, one withheld private screenshot and post-snapshot exchanges
+still prevent a claim of complete coverage. The new Research share returned 503
+on two anonymous checks; see prompts/README.md.
 
 Development follows genuine TDD. The user authorized autonomous focused RED/GREEN
 commits within the approved stage, with one complete regression run and documentation
@@ -710,9 +713,11 @@ update at completion. New stages, pushes and merges still require approval.
 The supplied ChatGPT conversation share link is recorded in
 [prompts/chatgpt/share-links.txt](prompts/chatgpt/share-links.txt). This Codex chat's
 immutable public share links, including the Stage 4 snapshot, are recorded in
-[prompts/codex/share-links.txt](prompts/codex/share-links.txt). The ChatGPT link's
-accessibility and complete coverage of all assessment sessions remain pending
-verification in TASKS.md. Later exchanges require an updated history record.
+[prompts/codex/share-links.txt](prompts/codex/share-links.txt). All three existing public links were verified anonymously in Edge. Their snapshot
+coverage is limited. The newly supplied private `/c/` links are provenance, not
+public shares. Dated append-only link files also preserve the owner's four new
+public shares: three open anonymously, while the Research share remains unverified
+after HTTP 503 responses. The coverage inventory identifies exact remaining gaps.
 
 ### Reflection
 
@@ -731,13 +736,15 @@ Additional infrastructure will be introduced only when justified by the requirem
 
 ## Test Report
 
-Latest backend verification: **353 passed, 1 known Starlette/HTTPX warning in
-1156.20s (19m 16s)**, using isolated PostgreSQL. All 350 preexisting tests remain
+Latest isolated backend verification: **353 passed, 1 known Starlette/HTTPX warning
+in 87.17s** (the prior Stage 7 run took 1156.20s), using isolated PostgreSQL. All 350 preexisting tests remain
 unchanged and passing. Alembic upgrade, downgrade, re-upgrade and metadata checks pass at
 93c03a9f2841; cleanup restores base with empty Alembic bookkeeping and no data.
 Frontend verification: **36 passed across eight files**; TypeScript, ESLint and
 production build pass. Real Edge/FastAPI/PostgreSQL integration and the 390px
-layout check pass. Final submission verification remains Stage 8.
+layout check pass. Stage 8 also verified widths 320–1440px, independent PostgreSQL
+contention, an anonymous public clone and hosted backend CI. Remaining compliance
+gaps are documented in docs/SUBMISSION_READINESS.md.
 
 ## Booking and Cancellation — Stages 5–6
 
@@ -762,7 +769,8 @@ uv run --locked --env-file ../.env python -m pytest tests/integration/test_booki
 
 Four real RED/GREEN pairs and a separate passing race-verification commit are
 recorded in TASKS.md. No dependencies, frontend or transaction abstractions were
-added. Current branch hosted CI is unverified; no push or merge was performed.
+added. At that checkpoint hosted CI was unverified; the subsequently merged
+implementation passed the hosted run linked in Development Status.
 Database timeouts and complete cross-session AI-history coverage remain open.
 
 Final combined-stage verification: **350 passed, 1 known warning in 1073.09s**.
@@ -772,3 +780,12 @@ alembic_version; no user, event or booking records remain. All three booking
 routes expose authentication requirements in OpenAPI without database settings.
 Observed slow checks include the event round-trip (12.47s) and repeated fixture
 setup (~6.3s); existing test infrastructure was preserved.
+
+## Submission instructions
+
+The public repository is [Automated-booking-system](https://github.com/aditya9515/Automated-booking-system).
+An anonymous clone matched audited main at `4cfbd6c`. Before submission, resolve
+the remaining evidence gaps in docs/SUBMISSION_READINESS.md, review and explicitly
+authorize any history correction and push, and verify hosted CI for the final
+submitted SHA. Submit the repository URL through the assessment's requested
+channel; no submission or deployment has been performed by the assistant.

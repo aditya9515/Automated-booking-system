@@ -1,1 +1,2 @@
 docker/postgres/*.sh text eol=lf
+prompts/chatgpt/native-2026-12-13/** -text

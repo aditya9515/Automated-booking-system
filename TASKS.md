@@ -256,10 +256,12 @@ Readability/toolchain cleanup is f0cf4fc; engine-range alignment is 428d866.
 Neither changes application behavior. Frontend final verification is 36 passed in
 9.41s, with successful TypeScript, lint and build. Final backend verification is
 353 passed in 1156.20s with the existing warning and verified database cleanup.
-Every new raw commit trailer is verified with two preceding empty lines. No
-historical attribution repair, push, merge or Stage 8 work is authorized here.
+Every new Stage 7 raw commit trailer was verified with two preceding empty lines.
+At Stage 7 completion no historical attribution repair, push, merge or Stage 8
+work was performed; the subsequent Stage 8 authorization is tracked below.
 The existing 1adad9b formatting discrepancy remains unchanged. Backend database
-connection/lock/statement timeouts remain open. Hosted CI is not claimed.
+connection/lock/statement timeouts remain open. Hosted CI was unverified at that
+checkpoint; the merged implementation's backend CI is now verified in Stage 8.
 
 Limitations: memory sessions sign out on reload; backend authorization remains
 current even if role navigation is stale. Admin reload inherits upcoming-only
@@ -274,24 +276,31 @@ against the real backend, with verified production build and responsive layout.
 
 Dependencies: Completed backend and frontend.
 
-- [ ] Run full regression suite
-- [ ] Run concurrency tests
-- [ ] Review security and authorization
-- [ ] Verify clean installation
-- [ ] Verify database migrations
-- [ ] Verify the complete CI suite
-- [ ] Complete README
-- [ ] Review Stage 7 screenshots and confirm final submission selection
-- [ ] Record actual test results
+- [x] Run full regression suite
+- [x] Run concurrency tests
+- [x] Review security and authorization
+- [x] Verify clean installation
+- [x] Verify database migrations
+- [x] Verify existing backend CI (exact main SHA; frontend checks local only)
+- [x] Complete README
+- [x] Review and refresh Stage 7 screenshots from the actual browser
+- [x] Record actual test results
 - [ ] Verify AI attribution in Git history
 - [ ] Verify complete prompt histories
-- [ ] Reconcile README claims with actual implementation, test and AI-history evidence
-- [ ] Verify submission route: public repository or complete, verified Git bundle
+- [x] Reconcile README claims with actual implementation, test and AI-history evidence
+- [x] Verify submission route: public repository anonymously cloneable
 - [ ] Optional deployment
 - [ ] Prepare submission
 
 Exit criteria:
 The project is reproducible, tested and ready for assessment.
+
+Functional verification and compliance evidence: docs/SUBMISSION_READINESS.md.
+Attribution audit completed for 78 commits; correction still requires approval.
+Recovered ChatGPT records and exact remaining history gaps: prompts/README.md.
+Complete histories and attribution compliance remain unchecked above. The
+database-timeout follow-up remains open. Final-verification changes are not pushed;
+the stage exit criterion is not met until submission compliance is resolved.
 
 ## Implementation Rules
 

@@ -1,0 +1,114 @@
+The repository is ready for **Stage 4 planning**. Implementation should begin only after the remaining event contracts are approved.
+
+**Preliminary verification**
+
+- Current branch: `feat/event-management`; working tree clean.
+- Local `main`, remote `main`, authentication branch and current branch all point to `80dff45`. Authentication is integrated through a fast-forward.
+- Hosted CI for this commit on `main` **passed**, including migration checks and the complete backend suite. [Verified workflow run](https://github.com/aditya9515/Automated-booking-system/actions/runs/49010572622)
+- Reviewed the original assessment, all seven requested documents and the reusable authentication/database infrastructure.
+- `TASKS.md` and `README.md` still describe Stage 3 review/CI/merge as pending. Those status statements are outdated; no documentation was changed.
+
+The malformed reference is:
+
+```text
+refs/codex/turn-diffs/captures/1797063595524/dc4fa147-148f-4956-b3a0-004eeca6424c/base
+```
+
+Its file contains **41 NUL bytes**, rather than an object ID. Two other references in that namespace are valid. Traversing project branch history succeeds; traversing all references fails at this file.
+
+This identifies local reference corruption, but does not establish which process or interruption caused it. Fetch normally considers commits reachable from all local references, explaining why this can disrupt `git pull`. [Git fetch documentation](https://git-scm.com/docs/git-fetch)
+
+**Recommended correction, requiring separate approval:** preserve the exact file outside the reference namespace, pause concurrent Git writers, quarantine only this malformed file, then verify reference traversal and unchanged branch heads. Do not substitute an invented object ID or remove the entire Codex namespace. Nothing has been repaired or deleted.
+
+**Shared implementation rules**
+
+All checkpoints reuse the existing declarative base, application-owned engine/pool, native session factory, isolated PostgreSQL fixtures and Alembic configuration.
+
+Routes handle HTTP and permissions; services own write transactions; repositories perform queries and mutations without committing. Authentication reads finish before event operations begin.
+
+For every event endpoint:
+
+- Missing/invalid authentication: existing `401` with Bearer challenge.
+- Authenticated customer attempting mutation: `403`.
+- Invalid input: `422`; missing event: `404`; duplicate code/state conflict: `409`.
+- Unexpected persistence failures: safe server error after rollback and resource cleanup.
+- RED tests run before implementation, followed by review; GREEN and commits require their existing separate approvals.
+
+No additional dependencies or infrastructure are proposed.
+
+**Contracts requiring approval**
+
+These details are unspecified or still open in the documents. My recommendations are:
+
+| Topic | Proposed contract |
+|---|---|
+| Event codes | Trim surrounding whitespace; retain case; uniqueness remains case-sensitive. Reject blank codes. Apply consistently to creation and modification. |
+| Text fields | Required, nonblank name, venue and category. Category remains free text rather than a new enumeration. |
+| Money | Preserve `NUMERIC(12,2)` and Python `Decimal`; serialize prices as decimal strings. Reject negative, nonfinite, excessive-precision and out-of-range inputs rather than silently rounding. Currency remains to be confirmed. |
+| Timestamps | Require an explicit timezone offset; store instants using `TIMESTAMPTZ`. Do not add a future-only restriction to administrator operations: the assessment specifically prohibits **booking** past events. |
+| Discovery | Upcoming events only, ordered by `starts_at`, then ID; include sold-out upcoming events. Start without pagination. |
+| Search | Case-insensitive literal substring matching for name/venue; case-insensitive exact category; combine filters with AND. Inclusive price bounds and a half-open timestamp range: `date_from <= starts_at < date_to`. |
+| Modification | PUT replaces editable metadata, including code, timestamp and price. Reject `seats_available`; availability changes only through dedicated operations. |
+| Booking history | Reject physical deletion and start-time changes once **any booking record** exists, including cancelled bookings. This preserves history and cancellation semantics. |
+
+The booking-history policy should be agreed now. Its database enforcement and concurrent booking/edit/delete tests belong in Stage 5, **before booking becomes available**; Stage 4 should not introduce placeholder booking models or queries.
+
+**4.1 — Event model and migration**
+
+- **Acceptance:** Generated BIGINT identity; all required event fields; named event-code uniqueness; non-null fields; finite, non-negative price; non-negative integer availability; timezone-aware timestamp; existing planned `starts_at` index.
+- **Reuse/files:** Existing `Base`, model registry and Alembic environment. Add `app/models/event.py`, register it in `app/models/__init__.py`, and add one migration descending from the users revision. Add `tests/integration/test_events.py`.
+- **RED:** Persistence through independent sessions, duplicate-code rejection, required fields, numeric constraints, timezone round-trip, upgrade/downgrade/re-upgrade and metadata consistency. Verify users remain intact.
+- **Minimal GREEN:** One native SQLAlchemy model and reversible migration creating only `events`. Restore the test database’s starting migration state.
+- **Dependency:** Approved storage/code contracts and completed foundation.
+
+**4.2 — Administrator event creation — FR-03**
+
+- **Acceptance:** `POST /api/events` returns `201` with persisted public event fields. Zero price and zero initial seats are valid. Duplicate codes return a clear `409`.
+- **Reuse/files:** `require_admin`, `get_session_factory` and the existing transaction/error-handling pattern. Introduce `schemas/events.py`, `repositories/events.py`, `services/events.py`, `api/events.py`; register the router in `main.py`. Add focused creation tests.
+- **RED:** Successful creation; authentication/role matrix; input boundaries; duplicate codes; rollback after a flushed insert; repository non-commit; coordinated duplicate creation through independent PostgreSQL connections.
+- **Minimal GREEN:** Validated schema → authorized route → service-owned transaction → repository insert/flush. Classify only the named event-code uniqueness violation as a duplicate.
+- **Dependency:** 4.1.
+
+**4.3 — Upcoming event listing — FR-04**
+
+- **Acceptance:** Authenticated `GET /api/events` returns `200`, deterministic ordering and an empty list when appropriate. Exclude started/past events; retain sold-out upcoming events.
+- **Reuse/files:** Existing authentication and event modules; add listing tests.
+- **RED:** Customer/admin access, unauthenticated denial, past/future boundaries, equivalent timezone offsets, ordering, empty results and session cleanup.
+- **Minimal GREEN:** A database-filtered SELECT in a short read scope, returning response data before session closure. No write transaction or in-memory filtering.
+- **Dependency:** 4.1–4.2.
+
+**4.4 — Event search — FR-05**
+
+- **Acceptance:** Authenticated `GET /api/events/search` supports name, venue, category, date and price filters individually and together. Missing filters behave like upcoming listing.
+- **Reuse/files:** Extend event schemas, repository, service and router; add search tests.
+- **RED:** Each filter, combined filters, no matches, exact boundaries, reversed ranges, invalid timestamps/prices, literal `%`/`_` searches and authentication.
+- **Minimal GREEN:** Parameterized SQLAlchemy predicates executed by PostgreSQL. Escape wildcard characters for literal substring matching; reuse listing order and upcoming eligibility.
+- **Dependency:** 4.3 and approved query semantics.
+
+**4.5 — Administrator event modification — FR-06**
+
+- **Acceptance:** `PUT /api/events/{id}` returns `200`; missing events return `404`; conflicting codes return `409`. Ordinary updates never replace availability.
+- **Reuse/files:** Extend existing event modules; add modification tests.
+- **RED:** Metadata changes, retaining the same code, duplicate-code changes and concurrent code conflicts; forbidden seat/identity fields; permissions; rollback preserving the original event.
+- **Minimal GREEN:** Update an explicit whitelist of metadata columns within one service-owned transaction. Preserve seats and map only the specific uniqueness violation.
+- **Edge/dependency:** Depends on 4.2. Price changes must not alter future bookings’ stored purchase totals. Booking-aware rescheduling enforcement joins Stage 5.
+
+**4.6 — Administrator event deletion — FR-07**
+
+- **Acceptance:** Eligible deletion returns `204` without a body; missing events return `404`; permissions remain enforced.
+- **Reuse/files:** Extend event repository/service/router; add deletion tests.
+- **RED:** Successful persisted deletion, repeat deletion, customer/anonymous denial and rollback on database failure.
+- **Minimal GREEN:** Native DELETE within the service transaction; no cascading deletion or soft-delete framework.
+- **Edge/dependency:** Depends on 4.2. Stage 5 adds restrictive booking foreign keys, meaningful `409` handling and booking/deletion race tests before enabling bookings.
+
+**4.7 — Atomic seat addition — FR-08**
+
+- **Acceptance:** `POST /api/events/{id}/add-seats` accepts the assessment’s `{"seats": 50}` shape and returns `200` with updated availability. Require a positive integer; reject booleans, fractions, zero and negative values.
+- **Reuse/files:** Extend event schemas/repository/service/router; add seat-addition integration tests.
+- **RED:** Success, missing event, permissions, invalid quantities, integer overflow, rollback, simultaneous additions and addition concurrent with ordinary metadata modification.
+- **Minimal GREEN:** Database-side atomic arithmetic in one service-owned transaction, with a safe integer-bound check. Never read a count and write back a calculated replacement.
+- **Dependencies:** 4.2 and 4.5 for the metadata-update interleaving test. Concurrency tests must coordinate actual overlap on independent connections and assert persisted totals. Booking/cancellation interactions follow in their owning stages.
+
+The existing database connection/lock/statement-timeout follow-up remains open. Approved commits will retain the canonical Codex trailer with exactly two preceding empty lines, using verbatim cleanup and raw-message verification.
+
+All **55 tracked files remain unchanged**, and the working tree is clean. No local tests or migrations were run for this planning task. The next implementation checkpoint is **4.1 RED**, after approval of the relevant contracts.
