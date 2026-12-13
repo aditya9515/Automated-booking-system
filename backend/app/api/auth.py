@@ -7,7 +7,7 @@ from fastapi.routing import APIRoute
 from jwt import InvalidKeyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.dependencies import get_session_factory
+from app.dependencies import get_current_user, get_session_factory
 from app.core.config import load_auth_settings
 from app.core.security import create_access_token
 from app.schemas.auth import (
@@ -85,3 +85,10 @@ def login(
     except (AuthenticationError, ValueError, InvalidKeyError):
         raise HTTPException(status_code=500, detail="Unable to log in.") from None
     return {"access_token": token, "token_type": "bearer"}
+
+
+@router.get("/me")
+def current_user(
+    identity: Annotated[dict[str, int | str], Depends(get_current_user)],
+) -> dict[str, int | str]:
+    return identity
