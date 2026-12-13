@@ -15,3 +15,11 @@ def book(event_id:Annotated[int,Path(gt=0,le=9223372036854775807)],payload:Booki
         raise HTTPException(409,"Event has started or insufficient seats are available.") from None
     except BookingError:
         raise HTTPException(500,"Unable to book tickets.") from None
+
+
+from app.schemas.bookings import BookingHistoryResponse
+from app.services.bookings import my_bookings
+@router.get("/bookings/me",response_model=list[BookingHistoryResponse])
+def mine(identity:Annotated[dict,Depends(get_current_user)],factory:Annotated[object,Depends(get_session_factory)]):
+    try: return my_bookings(factory,identity["id"])
+    except BookingError: raise HTTPException(500,"Unable to retrieve bookings.") from None
