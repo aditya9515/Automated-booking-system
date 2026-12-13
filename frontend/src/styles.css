@@ -622,7 +622,7 @@ input::placeholder {
 }
 .filters-heading > span {
   font-size: 0.65rem;
-  color: #87917e;
+  color: #596650;
 }
 .filter-form {
   display: grid;
@@ -797,7 +797,7 @@ input::placeholder {
   display: flex;
   gap: 9px;
   font-size: 0.74rem;
-  color: #7a8479;
+  color: #596650;
   line-height: 1.55;
   margin-bottom: 8px;
 }
@@ -820,7 +820,7 @@ input::placeholder {
   display: block;
   font-size: 0.5rem;
   letter-spacing: 0.12em;
-  color: #8b9587;
+  color: #596650;
   margin-bottom: 4px;
 }
 .card-price strong {
@@ -830,7 +830,7 @@ input::placeholder {
 }
 .event-code {
   font-size: 0.55rem;
-  color: #929b8c;
+  color: #596650;
   overflow-wrap: anywhere;
   text-align: right;
   max-width: 40%;
