@@ -1,3 +1,4 @@
+from app.repositories.bookings import has_history, reserved_seats
 from datetime import datetime
 from decimal import Decimal
 
@@ -88,9 +89,12 @@ class EventUpdateError(Exception):
 def update_event(session_factory: sessionmaker[Session], event_id: int, **metadata) -> dict:
     try:
         with session_factory.begin() as session:
-            event = replace_event(session, event_id, **metadata)
-            if event is None:
+            row = replace_event(session, event_id, **metadata)
+            if row is None:
                 raise EventNotFoundError
+            event, previous_start = row
+            if previous_start != metadata["starts_at"] and has_history(session,event_id):
+                raise EventHistoryConflict
             result = _event_data(event)
     except IntegrityError as error:
         if (
@@ -113,6 +117,10 @@ def delete_event(session_factory: sessionmaker[Session], event_id: int) -> None:
         with session_factory.begin() as session:
             if remove_event(session, event_id) is None:
                 raise EventNotFoundError
+    except IntegrityError as error:
+        if error.orig.sqlstate in {"23503", "23001"} and error.orig.diag.constraint_name == "bookings_event_id_fkey":
+            raise EventHistoryConflict from None
+        raise EventDeletionError from None
     except SQLAlchemyError:
         raise EventDeletionError from None
 
@@ -133,7 +141,13 @@ def add_seats(session_factory: sessionmaker[Session], event_id: int, *, seats: i
                 if get_event_by_id(session, event_id) is None:
                     raise EventNotFoundError
                 raise SeatCapacityError
+            if event.seats_available + reserved_seats(session,event_id) > 2147483647:
+                raise SeatCapacityError
             result = _event_data(event)
     except SQLAlchemyError:
         raise SeatAdditionError from None
     return result
+
+
+class EventHistoryConflict(Exception):
+    pass

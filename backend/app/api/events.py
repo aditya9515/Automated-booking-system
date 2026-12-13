@@ -1,3 +1,4 @@
+from app.services.events import EventHistoryConflict
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
@@ -72,6 +73,8 @@ def update(
         raise HTTPException(
             status_code=409, detail="An event with this code already exists."
         ) from None
+    except EventHistoryConflict:
+        raise HTTPException(409,"Events with booking history cannot be rescheduled.") from None
     except EventUpdateError:
         raise HTTPException(status_code=500, detail="Unable to update event.") from None
 
@@ -86,6 +89,8 @@ def delete(
         delete_event(session_factory, event_id)
     except EventNotFoundError:
         raise HTTPException(status_code=404, detail="Event not found.") from None
+    except EventHistoryConflict:
+        raise HTTPException(409,"Events with booking history cannot be deleted.") from None
     except EventDeletionError:
         raise HTTPException(status_code=500, detail="Unable to delete event.") from None
     return Response(status_code=204)
