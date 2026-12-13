@@ -1,5 +1,6 @@
 import { Link, NavLink, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
+import BookingsPage from './pages/BookingsPage'
 import EventsPage from './pages/EventsPage'
 import AuthPage from './pages/AuthPage'
 import { Brand } from './components/ui'
@@ -10,5 +11,5 @@ function Protected() {
 }
 function Welcome() { return <main id="main-content" className="container"><h1>Good plans start here.</h1><p>Your next experience is waiting.</p><Link to="/events">Discover events</Link></main> }
 export default function App() {
-  return <Routes><Route path="/login" element={<AuthPage />} /><Route path="/register" element={<AuthPage register />} /><Route element={<Protected />}><Route path="/events" element={<EventsPage />} /><Route path="*" element={<Welcome />} /></Route></Routes>
+  return <Routes><Route path="/login" element={<AuthPage />} /><Route path="/register" element={<AuthPage register />} /><Route element={<Protected />}><Route path="/events" element={<EventsPage />} /><Route path="/bookings" element={<BookingsPage />} /><Route path="*" element={<Welcome />} /></Route></Routes>
 }
