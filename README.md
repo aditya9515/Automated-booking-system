@@ -701,10 +701,13 @@ Stages 5–6 AI assistance includes booking/cancellation RED/GREEN development,
 PostgreSQL race and rollback verification, migration checks and completion docs.
 The existing share links cover earlier snapshots. Recovered native ChatGPT pages
 and original attachments are preserved with permitted privacy redactions only.
-The new Codex public share verifies Stages 4–8 through its snapshot. Two capped
-ChatGPT messages, one withheld private screenshot and post-snapshot exchanges
-still prevent a claim of complete coverage. The new Research share returned 503
-on two anonymous checks; see prompts/README.md.
+The Codex public shares verify Stages 4–8 through their snapshots. Both previously
+capped Research responses are now recovered from owner-supplied originals; five
+newer native Research turns are also preserved. Native user-visible Codex records
+extend into remediation. Complete unmodified internal runtime files are not
+published: internal material is excluded and privacy redactions are disclosed.
+A withheld private screenshot and the active conversation's final tail remain
+explicit limitations; see prompts/README.md.
 
 Development follows genuine TDD. The user authorized autonomous focused RED/GREEN
 commits within the approved stage, with one complete regression run and documentation

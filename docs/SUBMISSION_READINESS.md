@@ -42,27 +42,35 @@ open follow-up; no optimization or timeout changes were introduced.
 
 ## Blocking submission gaps
 
-- [AI-history inventory](../prompts/README.md): recovered 29 native pages from
-  three confirmed ChatGPT sessions plus two adjacent discussions, with original
-  attachments where safe. Two assistant responses remain capped at 20,000
-  characters; one private screenshot is withheld. The owner's new Codex public
-  share is accessible and covers Stages 4–8 through the current compliance
-  snapshot, resolving that development-history gap. Its later exchanges still
-  need a subsequent record. The new Research public share returned HTTP 503 on
-  two anonymous checks, so it does not yet resolve the two capped messages.
-  Private `/c/` links are not public shares.
-  Three additional ChatGPT shares were checked anonymously on December 13:
-  `6b1e41e0` returned HTTP 503 twice, with conversation identity/content unverified;
-  `6b1e41e8` and `6b1e41ef` returned HTTP 200 and match the earlier Explain
-  database tests and Format Commit Text shares' captured visible content exactly.
-  They establish no additional Research coverage. The two capped Research
-  responses, withheld screenshot and post-snapshot Codex exchanges remain open.
-  [Supplemental verification](../prompts/share-verification-2026-12-13-additional.json)
-  records these checks; all prior native records and links were preserved.
+- [AI-history inventory](../prompts/README.md): both previously capped Research
+  responses are now recovered from the owner's original supplied files, preserved
+  byte-for-byte at 41,585 and 45,044 characters. No known text tail of those two
+  messages remains missing. One additional original API page preserves five newer
+  Research turns, bringing known coverage to 171 distinct turns, with no new caps.
+  Prior native exports and share records remain unchanged.
+  The alternative `cx_6b1e43cca200819185aa358fc44351d2` share is accessible but is
+  the Codex conversation, not Research; it ends after the `2c1da0c` completion.
+  Two source runtime files for the same logical Codex session were found. Their
+  full raw snapshots remain private; 1,838 native user-visible message/tool records
+  are preserved under prompts/codex, including an append-only continuation through
+  07:32:20.769 UTC (13:02:20.769 IST), extending beyond that share. Internal
+  instructions/reasoning/runtime bookkeeping and one tool result
+  embedding internal material are excluded; privacy redactions are disclosed.
+  These are not falsely described as complete unmodified internal runtime files.
+  Remaining history actions: capture the ongoing conversation's final tail before
+  submission, confirm no other assessment sessions exist, and review the disclosed
+  withholding of the original private Research screenshot `image(10).webp`.
 - [Full 78-commit audit](COMMIT_ATTRIBUTION_AUDIT.md): 61 compliant; 15 spacing
   deviations, including malformed `6cdd56c`; two missing declarations with
   unconfirmed AI provenance. `1adad9b` remains unchanged as instructed. Repair
   requires explicit history-rewrite authorization; no correction was performed.
+- [Controlled repair preparation](FINAL_GIT_OPERATIONS.md): 11 branch-head backup
+  refs created, recovery bundle verified and mirror-restored. Proposed mappings
+  cover all 81 current commits, preserving every tree/identity/date/description
+  and all 32 RED/GREEN pairs. Exactly 15 messages are proposed for correction;
+  the two uncertain messages receive no declaration. No rewritten objects or
+  branch history were written. Final evidence files remain uncommitted for review;
+  refresh/extend backups and mapping after their eventual commit.
 - Final-verification evidence changes have not been pushed. Hosted verification
   covers the audited main implementation, not an unpublished compliance commit.
 
@@ -82,3 +90,22 @@ verified backend CI, preserves historical results, contains the exact
 `## My AI Usage` heading, and documents setup/screenshots/submission instructions.
 The public repository can be cloned; submit only after the owner resolves the
 remaining evidence/attribution decisions and authorizes publishing.
+
+## Submission-material presence check
+
+This checks the existing package, without rerunning functional audits or tests.
+
+| Mandatory material | Present evidence | Remaining action |
+|---|---|---|
+| Complete application source | Tracked backend and frontend source, three migrations, both dependency lockfiles | Include the final evidence commit when publishing |
+| Reproducible setup | README, compose.yaml, initialization script, backend/frontend environment examples and setup commands | None identified beyond disclosed limitations |
+| My AI Usage | Exact `## My AI Usage` heading with tools, approach, contributions and reflection | Retain current recovery disclosure |
+| Actual test results | Existing 353-backend/36-frontend results and real migration/browser evidence above; no new functional test run claimed | Hosted CI must correspond to the final published SHA |
+| Screenshots | Four tracked, previously verified real-browser PNGs under docs/images, linked by README | None identified |
+| AI histories and share links | Existing records untouched; both full Research response files; five newer Research turns; native user-visible Codex recovery and manifests | Final active-tail snapshot, owner confirmation of other sessions and review of privacy omissions |
+| Limitations | History provenance/cutoffs, private-image withholding, database timeout and administrator/session behavior disclosed | No additional feature work proposed |
+
+The two missing Research text tails are resolved. The remaining actions are
+history finalization, explicit attribution-rewrite approval, then the final Git
+operations in FINAL_GIT_OPERATIONS.md. Do not publish the private raw runtime
+backups or mistake the pre-repair recovery bundle for the final submission bundle.

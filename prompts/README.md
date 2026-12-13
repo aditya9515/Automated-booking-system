@@ -35,26 +35,32 @@ Research Take-Home Tests is withheld because its original screenshot contains
 personal account/host details; it has not been edited or replaced with a
 fabrication. Its private original remains available to the owner.
 
-## Exact unresolved gaps
+## Recovery status
 
-1. Research Take-Home Tests has two assistant messages capped by the native tool
+1. **Resolved:** Research Take-Home Tests has two assistant messages capped by the native tool
    at 20,000 characters: turn `2c0c4a66-d3da-426a-a86b-996aaa940aa2`
    (`turns-009.json`, item 1), and turn
    `5712215a-6384-42f2-85d4-bbed26802f5d` (`turns-017.json`, item 1).
-   Both retain the provider's `truncated: true` marker. Their omitted tails
-   require a complete original export or accessible full-conversation share.
+   Both retain the provider's original `truncated: true` marker. The owner supplied
+   the complete native Copy responses, now preserved byte-for-byte as
+   [Research guide](chatgpt/recovered-2026-12-13/research-guide-full-response.txt)
+   (41,585 characters) and
+   [planning documents](chatgpt/recovered-2026-12-13/planning-documents-full-response.txt)
+   (45,044 characters). Their openings and stable boundary anchors match the
+   original turns and both continue to complete endings. The
+   [recovery manifest](chatgpt/recovered-2026-12-13/manifest.json) records source hashes
+   and representation differences: the guide's UI copy contains the rendered
+   12-hour planner while the API prefix contains an unavailable-selection fallback.
+   Neither version was edited to manufacture byte-identical formatting.
 2. The original screenshot `image(10).webp` is not published for privacy reasons.
    Do not treat its attachment placeholder as complete original visual evidence.
-3. The newly supplied Codex share resolves the earlier Stage 4–8 snapshot gap:
+3. The earlier Codex share resolves the Stage 4–8 snapshot gap:
    anonymous Edge returned HTTP 200 and displayed 242,020 characters, including
    booking completion, frontend completion and final-audit/compliance exchanges
-   through the user's offer to help. Exchanges after that snapshot require a
-   subsequent append-only record or new share before final submission. Two local runtime records for logical Codex
-   session `01a268f2-e4a6-7233-9a8c-46cbef45cca6` were found and left intact
-   outside Git. They contain internal runtime material and cannot simply be
-   published as complete user-facing conversation exports. The native read tool
-   also returns capped tool records; that output has not been represented as
-   complete or committed indiscriminately.
+   through the user's offer to help. The alternative share and native runtime
+   recovery below extend that coverage through later remediation. Original local
+   runtime records remain intact outside Git; the published records are explicitly
+   user-visible extracts, not unmodified complete internal runtime files.
 4. No claim is made that unlisted/deleted/unavailable sessions do not exist.
    Local/native history discovery identified the sessions above, but final
    completeness still requires the owner's confirmation and the missing exports.
@@ -95,8 +101,58 @@ records HTTP attempts, titles, content hashes and comparisons. This metadata is 
 audit record, not a replacement conversation transcript. A successful HTTP status
 alone is not treated as proof of complete native branch or attachment coverage.
 
-**The additional links do not resolve the remaining Research/history gaps.** The
-two capped Research responses, withheld original screenshot and Codex exchanges
-after its verified snapshot remain outstanding as detailed above. The previously
-verified Codex snapshot continues to cover Stages 4–8 through its recorded cutoff.
-All earlier native exports, attachments and share-link files remain unchanged.
+At that check, the additional links did not resolve the Research/history gaps.
+The subsequent owner-supplied full responses now resolve both text-truncation gaps;
+the failed HTTP checks remain accurate historical observations. All earlier native
+exports, attachments and share-link files remain unchanged.
+
+## Final remediation recovery
+
+The [alternative supplied share](https://chatgpt.com/s/cx_6b1e43cca200819185aa358fc44351d2)
+returned HTTP 200 anonymously, titled “Build the ticket booking system incrementally,”
+with 245,806 visible characters. It is the **Codex project conversation**, not
+Research; neither missing Research response opening occurs in its contents.
+It extends the earlier Codex snapshot through the `2c1da0c` completion response.
+Its URL and [verification metadata](codex/alternative-share-verification-2026-12-13.json)
+are appended separately; prior link records are unchanged.
+
+Local discovery found two physical JSONL files for one logical Codex session,
+`01a268f2-e4a6-7233-9a8c-46cbef45cca6`. No additional project-matching session or
+archived-session file was found. The active second file includes implementation,
+verification and remediation after the latest public snapshot. Byte-for-byte raw
+snapshots are retained privately outside Git, including their original internal
+runtime material. Original source files were not edited.
+
+[Native user-visible records](codex/native-visible-20261213T071752Z/manifest.json)
+preserve 1,802 original JSONL message/tool records across both files, in source
+order through **2026-12-13 07:17:51.747 UTC (12:47:51.747 IST)**. Retained records
+receive only privacy redactions. The manifest records original/stored hashes,
+source line numbers, timestamps, record categories and redaction counts. There
+are no invented messages, reconstructed tool outputs or replacement summaries.
+
+An append-only continuation in the same directory adds 36 subsequent original
+records, including recovery and Git-preparation work, for **1,838 total records**
+through **2026-12-13 07:32:20.769 UTC (13:02:20.769 IST)**. Its manifest links the
+original source prefix, tail byte range, timestamps and hashes. The earlier frozen
+JSONL files were not replaced by a later snapshot.
+
+These are **not complete unmodified raw runtime exports**: internal instructions,
+private reasoning, compaction/bookkeeping and one history-inspection tool result
+embedding internal material are excluded. The latter is original line 6670 of the
+second source file, call `call_d16b7199b18146fc9b38e37bc113edfa`. Four embedded
+private-image data occurrences and credential/personal/path values are redacted.
+Tool output already truncated in a native record is retained as captured; absent
+stdout is not fabricated. Raw internal material cannot simply be published as a
+complete user-facing conversation export.
+
+[A new original Research page](chatgpt/native-followup-2026-12-13/manifest.json)
+preserves five additional turns, plus five overlapping prior turns in the original
+newest-first page. Combined known Research coverage is **171 distinct turns**.
+This page introduces no new tool-imposed message caps; its named attachments are
+already represented in the original inventory.
+
+Remaining limits: the original private `image(10).webp` is withheld; internal
+runtime omissions are disclosed above; an active conversation's exchanges after
+the recorded cutoff still require a final append-only snapshot before submission.
+The owner must confirm whether any other assessment sessions exist. Complete
+assessment-wide coverage is therefore not asserted without qualification.

@@ -302,6 +302,15 @@ Complete histories and attribution compliance remain unchecked above. The
 database-timeout follow-up remains open. Final-verification changes are not pushed;
 the stage exit criterion is not met until submission compliance is resolved.
 
+Final remediation: both capped Research responses are recovered from the owner's
+original files; five newer native Research turns and 1,838 user-visible Codex
+records are preserved with explicit provenance, cutoffs and omissions. Controlled
+attribution repair is prepared in docs/FINAL_GIT_OPERATIONS.md, with a verified
+recovery bundle, 11 backup refs and a proposed 81-commit mapping preserving all
+32 RED/GREEN pairs. No history rewrite is authorized or executed. Final evidence
+files remain uncommitted; active-tail capture and owner history/provenance
+confirmation remain pending. The database-timeout follow-up stays open.
+
 ## Implementation Rules
 
 Every business feature follows:

@@ -1,0 +1,960 @@
+# **Research guide: How to rank in the top 1% of software engineering take-home assessments**
+
+**Target: 1,000 applicants → 10 shortlisted candidates → Top 1%.**
+
+For remote software engineering and AI engineering internships, your objective should not simply be to submit a working project. Your submission should demonstrate that you can independently understand a business requirement, design a solution, implement it, test it and deliver it with minimal supervision.
+
+This is particularly important for remote startups, where employers may value ownership, communication and execution as much as programming ability.
+
+I would approach these assessments as a small production software delivery rather than a college assignment or hackathon project.
+
+The research will focus on:
+
+- What engineering teams evaluate in take-home assessments.
+- What distinguishes successful submissions from average submissions.
+- How far you should go with implementation and additional features.
+- Code quality, architecture, testing, deployment and documentation.
+- Effective use of AI-assisted development.
+- How to make your submission competitive against hundreds of other applicants.
+- A reusable execution framework for future internship assessments.
+
+## **1. What companies actually evaluate — research findings**
+
+The most useful sources are published employer assessments and engineering hiring rubrics, rather than generic interview preparation articles.
+
+### **1.1 Remotely — Remote software engineering hiring**
+
+[Original take-home assessment](https://github.com/remotely-works/code-challenge?utm_source=chatgpt.com)
+
+Remotely publishes its engineering evaluation criteria in approximately this order:
+
+| Priority | Evaluation criteria                          |
+| -------- | -------------------------------------------- |
+| 1        | End-to-end functionality on a clean checkout |
+| 2        | Code quality and structure                   |
+| 3        | Appropriate framework and library choices    |
+| 4        | User interface quality                       |
+| 5        | Testing of critical functionality            |
+| 6        | Incremental Git commit history               |
+| 7        | Ability to defend technical decisions        |
+
+It explicitly permits AI-assisted development but evaluates how candidates direct AI, review its output and take ownership of decisions. One-shot AI submissions and code that candidates cannot explain are grounds for failure.
+
+A smaller, reliable implementation is preferred over a larger, buggy implementation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+### **1.2 Jaseci Labs — AI software engineer assessment**
+
+[Original AI engineering assessment](https://github.com/jaseci-labs/take-home-ai-engineer?utm_source=chatgpt.com)
+
+This company separates submissions into three levels:
+
+**Baseline candidate**
+
+Implements the required functionality, handles straightforward inputs and produces valid outputs.
+
+**Strong candidate**
+
+Handles difficult inputs, maintains clean component boundaries and demonstrates deliberate engineering decisions.
+
+**Exceptional candidate**
+
+Builds a trustworthy, extensible solution that handles unexpected scenarios and demonstrates an understanding of future scaling requirements.
+
+The employer also requests architectural documentation, trade-offs, example outputs and AI interaction logs. Its recommended implementation time is only two to four hours.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+### **1.3 Obvious — Published engineering scoring rubric**
+
+[Original hiring playbook](https://github.com/obvious/playbook/blob/master/hiring/hiring-process/engineering-hiring/scoring-a-take-home-exercise.md?utm_source=chatgpt.com)
+
+This is particularly useful because it publishes an actual numerical scoring system.
+
+| Evaluation             | Poor | Average | Excellent |
+| ---------------------- | ---- | ------- | --------- |
+| Application            | 0    | 1       | 2         |
+| Testing                | 0    | 1       | 2         |
+| Separation of concerns | 0    | 1       | 2         |
+| Total                  | 0/6  | 3/6     | 6/6       |
+
+The published qualifying threshold is 3/6. However, in a competitive assessment, your personal target should be 6/6.
+
+The rubric rewards meaningful business logic tests, appropriate architectural separation and thoughtful user experience.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+### **1.4 GitLab — Remote engineering hiring**
+
+[GitLab engineering hiring handbook](https://handbook.gitlab.com/handbook/engineering/workflow/hiring/generalist-hiring/?utm_source=chatgpt.com)
+
+GitLab emphasizes transferable engineering fundamentals rather than simply matching the company's preferred technology stack.
+
+Its interview guidance also emphasizes understanding a candidate's individual contribution, decision-making process, measurement of results and ownership.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://gitlab.com\&sz=32)
+
+GitLab+1
+
+
+
+**Research conclusion:** Across these employers, correctness, engineering judgment, maintainability and ownership are recurring evaluation criteria. The number of technologies used is not a reliable measure of submission quality.
+
+## **2. What types of projects are appearing in actual assessments?**
+
+A public AI engineering field guide analyzed more than 100 candidate submission repositories alongside job descriptions and practitioner reports.
+
+## **Common AI engineering take-home projects**
+
+Reported frequency in the repository analysis
+
+40%+30%+20%+15%10%+RAG systemsAgentic systemsConversational AIDocument processingLLM evaluation
+
+Categories overlap. These are assignment frequencies, not candidate selection rates.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+For your target roles in backend development, SDE and AI engineering, I would prepare for the following project categories.
+
+| Project type                   | What an exceptional submission demonstrates                 |
+| ------------------------------ | ----------------------------------------------------------- |
+| Full-stack application         | Complete user journeys, responsive UI, reliable backend     |
+| REST API service               | Validation, consistent errors, data integrity, API tests    |
+| AI agent                       | Reliable tool execution, failure recovery, evaluation       |
+| RAG application                | Retrieval accuracy, citations, hallucination control        |
+| Data processing pipeline       | Accuracy, runtime, memory efficiency, unseen input handling |
+| Automation system              | Idempotency, retries, logging, failure handling             |
+| Existing codebase modification | Minimal changes, regression tests, compatibility            |
+| System design implementation   | Appropriate architecture and justified trade-offs           |
+
+### **What projects were actually winning?**
+
+There is an important limitation in the available research: public candidate repositories rarely disclose whether the applicant was selected, rejected or ranked first.
+
+Therefore, I cannot reliably claim that particular GitHub submissions were winners. Instead, the standards in this guide are derived from actual employer evaluation rubrics and publicly documented assessment requirements.
+
+That is a more reliable basis for preparing your submissions than copying an impressive-looking repository with an unknown hiring outcome.
+
+## **3. Simulating a competition of 1,000 applicants**
+
+Total applicants
+
+# **1,000**
+
+Shortlisted
+
+# **10**
+
+Selection rate
+
+# **1%**
+
+10 selected
+
+990 not selected
+
+Consider the following hypothetical elimination process. This is a planning model, not measured recruitment statistics.
+
+Initial applicants
+
+### **1000**
+
+Valid and complete submissions
+
+### **600**
+
+Core functionality works
+
+### **300**
+
+Strong implementation quality
+
+### **120**
+
+Well-tested, documented, reliable
+
+### **40**
+
+Exceptional overall candidates
+
+### **10**
+
+Your objective is to eliminate every avoidable reason for rejection before attempting to impress the reviewer with advanced features.
+
+### **Comparison of candidate quality**
+
+| Parameter           | Average candidate        | Top-tier target                      |
+| ------------------- | ------------------------ | ------------------------------------ |
+| Requirements        | Mostly completed         | Every mandatory requirement verified |
+| Code                | Functional               | Readable and maintainable            |
+| Architecture        | AI-generated structure   | Deliberately designed                |
+| UI                  | Happy path works         | Complete user experience             |
+| Testing             | Manual testing           | Automated critical-path tests        |
+| Edge cases          | Basic inputs             | Unexpected inputs and failures       |
+| Documentation       | Installation commands    | Complete reviewer guide              |
+| Performance         | Appears fast             | Measured and documented              |
+| Deployment          | Local execution          | Reproducible, live if appropriate    |
+| Git history         | One large commit         | Meaningful incremental commits       |
+| AI usage            | Generates entire project | Controlled, reviewed implementation  |
+| Interview readiness | Explains features        | Defends implementation decisions     |
+
+The right-hand column should become your default engineering standard.
+
+## **4. Your personal 100-point evaluation system**
+
+Before submitting any assessment, evaluate it using the following rubric.
+
+For comparison, the publicly available TaxStreem internship assessment allocates 30% to problem-solving, 30% to code quality, 20% to design and 20% to communication. This illustrates how much weight employers can place on documentation and engineering decisions.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://ithub.global.ssl.fastly.net\&sz=32)
+
+GitHub
+
+
+
+I have designed a more granular rubric for your personal use.
+
+Interactive submission evaluator
+
+# **0/100**
+
+Below target
+
+Functional correctness
+
+0/25
+
+Code quality and maintainability
+
+0/15
+
+Architecture and technical decisions
+
+0/10
+
+Testing and edge cases
+
+0/15
+
+Product quality and usability
+
+0/10
+
+Performance and security
+
+0/5
+
+README and documentation
+
+0/8
+
+Setup and reproducibility
+
+0/5
+
+Git and development workflow
+
+0/3
+
+Demo and interview readiness
+
+0/4
+
+Reset evaluation
+
+| Score      | Personal standard       |
+| ---------- | ----------------------- |
+| Below 60   | Inadequate              |
+| 60–74      | Functional but ordinary |
+| 75–84      | Good                    |
+| 85–94      | Strong                  |
+| **95–100** | **Your target**         |
+
+This is a proposed self-assessment rubric, not a statistically validated predictor of selection. Missing mandatory requirements or violating assessment rules should override the numerical score.
+
+## **5. How far should you go when completing a project?**
+
+There are five useful levels of implementation maturity.
+
+# **01**
+
+**Proof of concept**\
+
+
+Demonstrates that the idea is technically possible.
+
+# **02**
+
+**Functional MVP**\
+
+
+Implements the essential requirements.
+
+# **03**
+
+**Complete application**\
+
+
+All required workflows and expected behaviours work.
+
+# **04**
+
+**Production-quality prototype**\
+
+
+Your target
+
+
+
+Reliable, tested, maintainable, documented and easy to evaluate.
+
+# **05**
+
+**Enterprise production system**\
+
+
+Full operational infrastructure, high availability, compliance and scaling.
+
+**Aim for Level 4 within the permitted scope and time. Do not automatically attempt Level 5.**
+
+### **5.1 Implementation limits**
+
+| Component        | Recommended standard                    | Avoid unless required             |
+| ---------------- | --------------------------------------- | --------------------------------- |
+| Architecture     | Modular monolith                        | Microservices                     |
+| Database         | Appropriate single database             | Multiple databases                |
+| Backend          | Clear business logic boundaries         | Excessive abstraction             |
+| Frontend         | Polished, responsive UI                 | Complex custom animation systems  |
+| Authentication   | Implement if required                   | Unrequested OAuth and RBAC        |
+| Testing          | Critical business logic and integration | Chasing meaningless 100% coverage |
+| Deployment       | Simple working deployment               | Multi-region infrastructure       |
+| CI/CD            | Build, lint and test checks             | Complex release pipelines         |
+| Logging          | Useful diagnostic information           | Full observability infrastructure |
+| Documentation    | Concise technical explanation           | Huge generated reports            |
+| Performance      | Meet measurable requirements            | Premature optimization            |
+| AI orchestration | Simplest reliable workflow              | Unnecessary multi-agent systems   |
+
+SOLID principles should make the project easier to understand and modify. They should not become an excuse to create unnecessary interfaces, factories and abstraction layers.
+
+### **5.2 Time limits**
+
+Actual published employer assessments demonstrate considerable variation.
+
+| Employer                                                                                                                                                                | Expected effort |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| [Otta](https://github.com/WTTJ/otta-engineering-interview-task?utm_source=chatgpt.com)                                                                                  | 1 hour          |
+| [TechnologyAdvice](https://github.com/TechnologyAdvice/traction-engineering-hiring-assessment-2026-public?utm_source=chatgpt.com)                                       | 1 hour          |
+| [Sourcegraph](https://github.com/sourcegraph/handbook/blob/main/content/departments/engineering/dev/hiring/software-engineer-coding-exercise.md?utm_source=chatgpt.com) | 2–3 hours       |
+| [Welcome](https://github.com/pineapplehq/hiring-exercises?utm_source=chatgpt.com)                                                                                       | Maximum 3 hours |
+| [Spawning](https://github.com/Spawning-Inc/take-home-frontend-challenge?utm_source=chatgpt.com)                                                                         | Maximum 3 hours |
+| [Jaseci Labs](https://github.com/jaseci-labs/take-home-ai-engineer?utm_source=chatgpt.com)                                                                              | 2–4 hours       |
+
+Sourcegraph explicitly explains that time limits are intended to ensure fair comparisons between candidates.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+5
+
+
+
+My suggested effort limits when no explicit working-time cap is provided:
+
+| Assessment type                 | Personal time budget                              |
+| ------------------------------- | ------------------------------------------------- |
+| Small coding problem            | 1–3 hours                                         |
+| Backend service                 | 3–6 hours                                         |
+| Data processing project         | 4–8 hours                                         |
+| Full-stack application          | 6–12 hours                                        |
+| AI engineering application      | 6–12 hours                                        |
+| Complex, high-value opportunity | 12–20 hours, after verifying scope and legitimacy |
+
+These are recommendations, not industry averages. Always respect the employer's explicit limits. A seven-day submission deadline does not necessarily mean seven days of expected work.
+
+# **6. Standard operating procedure for every assessment**
+
+I recommend adopting a **Customer-to-Code engineering workflow**.
+
+## **Phase 1 — Understand the customer and company**
+
+Before coding, understand the company's product, customers, existing technology, engineering culture and why the assigned problem matters.
+
+| Question                        | Expected outcome            |
+| ------------------------------- | --------------------------- |
+| Who is the customer?            | Target user                 |
+| What problem are they facing?   | Business requirement        |
+| Why does the company need this? | Product objective           |
+| What must the application do?   | Functional requirements     |
+| What constraints exist?         | Non-functional requirements |
+| How will success be measured?   | Acceptance criteria         |
+| What is outside the scope?      | Implementation boundaries   |
+
+Do not simply give the assessment PDF to a coding agent and tell it to build everything.
+
+## **Phase 2 — Define specifications first**
+
+Create a short `SPEC.md` or a specification section in your README.
+
+It should contain the problem statement, mandatory requirements, optional requirements, assumptions, constraints, acceptance criteria and out-of-scope functionality.
+
+Example:
+
+| ID     | Requirement       | Acceptance criteria                    |
+| ------ | ----------------- | -------------------------------------- |
+| FR-01  | Upload document   | Valid document is accepted             |
+| FR-02  | Process document  | Content is extracted correctly         |
+| FR-03  | Ask questions     | Relevant answers are returned          |
+| FR-04  | Display citations | Sources correspond to the answer       |
+| NFR-01 | Error handling    | Invalid uploads produce clear errors   |
+| NFR-02 | Reliability       | External API failure is handled        |
+| NFR-03 | Setup             | Project runs using documented commands |
+
+This converts a vague problem into a testable engineering task.
+
+## **Phase 3 — Research existing solutions**
+
+Identify two or three products or open-source projects that solve similar problems.
+
+Study their user experience, architecture, libraries, interaction patterns and known limitations.
+
+Using existing open-source components is professionally acceptable when the assessment permits it. However, check licenses, retain required attribution and avoid copying proprietary frontend code simply because it is visible through browser developer tools.
+
+Use existing solutions to accelerate implementation, not to misrepresent someone else's work as your own.
+
+## **Phase 4 — Design the architecture**
+
+Create one simple architecture diagram before implementation.
+
+Example architecture for a small full-stack assessment.
+
+Use separation of concerns where it provides real value. Business logic should not be unnecessarily coupled to UI components or external API implementations.
+
+## **Phase 5 — Implement in priority order**
+
+| Priority | Work                          |
+| -------- | ----------------------------- |
+| P0       | Mandatory functionality       |
+| P1       | Validation and error handling |
+| P2       | Testing and reproducibility   |
+| P3       | UI and performance refinement |
+| P4       | Documentation and deployment  |
+| P5       | Optional features             |
+
+Do not start P5 while P0–P2 contain significant defects.
+
+# **7. Example assessment — Building an AI creative studio**
+
+Consider a hypothetical assignment similar to the GoStudio assessment you have been working on.
+
+**Problem:** Build a web application where users can describe an image in natural language, generate it through an AI service and refine the result through a conversational interface.
+
+**Competition:** 1,000 applicants, 10 shortlisted.
+
+## **7.1 Average submission**
+
+[AI Image Generator (no credits needed apparently)](https://images.openai.com/static-rsc-4/6GzLCynPPy7y5TiFjGYlcChOf3izfp2VRtvr-nEi65BfyzISJThLsWYtzb8_8LxOPeO3-ViyQ_zVppM1jAoDl-vVScMBjxXcbwAduO5PDAzkxUgs-bmHLYXsZrdhtZYerFjOX8bi0nlE8pQ2m-LaH2zIkR33qm6ZiX8013UcJyA?purpose=inline)
+
+[Building Oryn: A Full-Stack AI Chatbot with React, Node.js, and OpenAI | by Singhalpriyansh | Medium](https://images.openai.com/static-rsc-4/lQcX2Q2NENDOcmYG-sJeIqrfZ_RbxKnSoU1FAdzZg8T50EI-K4BjaJjJUMYHFDro2fW2bd6PmmhQ1vid8Sb7QDuSFq2zBxqSccvAMk-JbycKeR6G8WQATySWn3Rd7iU_o8k0q7p9w_ngZUE0kgtJjAP-RItlGPxjwZKlb5TBzLU?purpose=inline)
+
+[AI for Product Design: A Guide to Image Generation — idai.tools](https://images.openai.com/static-rsc-4/HcaFnN_i0JG9c4D1B25Jg3oN4FK1zR7WatfpII_RTAa3z-7DH3yWbc0XUsI1K0fi9OxFrP7IyJsVvyONAiQhiGq3WcQVQGOleTnxZN_mCHSLjy6MV7rIq1feySO1qSYmOK5gs0jlSvF0GHuwrdRH1uzg92NZVk4ClnpK__Vt5UA?purpose=inline)
+
+12
+
+The average submission might implement a prompt field, generation button, API integration and generated image display.
+
+It technically works, but it provides limited evidence of engineering maturity.
+
+## **7.2 Exceptional submission**
+
+[Ayush Ray | Full Stack Developer & AI Engineer](https://images.openai.com/static-rsc-4/c4pmSQU9hMsogdTn4yCQ3dIEIjMSeuj0asOOfDPLa45GIdnB007y68oKHmXAV8Jj0fM4Y1gbqz9KzhwqxhEuK0StoVJguMxpu5FOaKXMcYX_Fv-edRIh39LzK-prqJheFNumQiJoCcBpJgt1r_JQDfb9QL_hQyQvaGn5GLwo2gw?purpose=inline)
+
+[Uni-1 AI Image Generator & Reference Image Editor](https://images.openai.com/static-rsc-4/PsyFchb1eua1ZC7cyPt3iQJJz7fEKI5fy6mxdlK-q7pfmNg9HmHlWsj-j2ZQ_TC5qbOMdXmkOMyMkdUJRtHJb8h6YLKZwRmz72zXkOXNj0K8W_BtdQorKHSIe07C4DsMO-G6PWDQMuRoWPH2PZpjopl4tL_fzKLjfbL-ifcozuo?purpose=inline)
+
+[Edit with Prompts on Scenario | AI-Powered Image Editing Made Simple | Scenario](https://images.openai.com/static-rsc-4/kHMI8yv-5Jw5IcdqnfGWftGfOwiswwFnm01QV71lOIl7QwfBI7JjGnb-YLrrMTWgnWMr_OxljPjPeqbUH-1SlXnmGuuggKpzA2WVHIjGKDSIb0XnRbj4j8-o0CyzetpoRry0VE2GTVYnwALskWwmfIltS6aujlQB6s-R-5OqY-k?purpose=inline)
+
+20
+
+The exceptional submission delivers the required workflow while demonstrating thoughtful handling of real user behaviour.
+
+| Area          | Exceptional implementation                    |
+| ------------- | --------------------------------------------- |
+| User journey  | Prompt → Generate → View → Refine             |
+| Loading       | Clear generation progress                     |
+| Errors        | Understandable failure messages               |
+| Retry         | Recover from temporary API failures           |
+| Validation    | Empty and invalid prompts handled             |
+| State         | Predictable conversation and generation state |
+| Security      | API keys remain server-side                   |
+| Architecture  | AI provider isolated from UI                  |
+| Testing       | Mocked provider and critical-flow tests       |
+| Setup         | Documented environment configuration          |
+| Deployment    | Working preview, if permitted                 |
+| Documentation | Design decisions and limitations              |
+
+These images are visual references, not verified winning submissions.
+
+## **7.3 Recommended technology stack**
+
+| Layer              | Technology               |
+| ------------------ | ------------------------ |
+| Application        | Next.js + TypeScript     |
+| UI                 | Tailwind CSS + shadcn/ui |
+| AI integration     | Provider SDK             |
+| Validation         | Zod                      |
+| Unit testing       | Vitest                   |
+| End-to-end testing | Playwright               |
+| CI                 | GitHub Actions           |
+| Deployment         | Vercel                   |
+
+Use the employer's required stack where specified. Do not introduce LangGraph, Redis, Kafka or Kubernetes unless the problem actually benefits from them.
+
+## **7.4 Features that differentiate you without overengineering**
+
+| Improvement                       | Value       | Approximate effort |
+| --------------------------------- | ----------- | ------------------ |
+| Useful loading state              | High        | 15 min             |
+| Proper error handling             | High        | 30 min             |
+| Input validation                  | High        | 15 min             |
+| Responsive design                 | High        | 30 min             |
+| Critical business logic tests     | Very high   | 45 min             |
+| Clean installation verification   | Very high   | 15 min             |
+| Mock AI provider for tests        | High        | 30 min             |
+| Architecture diagram              | Medium–high | 15 min             |
+| Short demo video                  | High        | 15 min             |
+| Unrequested payment system        | Low         | Several hours      |
+| Unrequested multi-agent framework | Low         | Several hours      |
+
+The effort estimates are illustrative and depend on your familiarity with the stack.
+
+The goal is to invest in improvements that reduce reviewer uncertainty rather than merely increasing the feature count.
+
+## **8. Example execution schedule**
+
+### **Assessment time planner**
+
+4 hours8 hours12 hours20 hours
+
+Research and requirements
+
+1h 12m
+
+Architecture and setup
+
+1h 12m
+
+Core implementation
+
+4h 12m
+
+Testing and reliability
+
+2h 24m
+
+UI and refinement
+
+1h 12m
+
+Documentation and delivery
+
+1h 12m
+
+Final review
+
+36m
+
+**Total budget**
+
+**12 hours**
+
+Select a budget permitted by the employer's assessment instructions.
+
+# **9. Testing standards for a top-tier submission**
+
+Testing is one of the most effective ways to distinguish your implementation from an ordinary AI-generated project.
+
+## **9.1 Minimum testing requirements**
+
+| Test category       | Example                                 |
+| ------------------- | --------------------------------------- |
+| Happy path          | Valid input produces expected output    |
+| Empty input         | Empty prompt or missing record          |
+| Invalid input       | Unsupported file or malformed JSON      |
+| Boundary conditions | Maximum permitted input size            |
+| External failure    | API unavailable                         |
+| Timeout             | Provider fails to respond               |
+| Duplicate operation | Repeated submission                     |
+| State consistency   | Refresh or retry does not corrupt state |
+| Security            | Secrets not exposed                     |
+| Integration         | Main workflow works across components   |
+
+## **9.2 Testing standards by project**
+
+| Project       | Primary evaluation metrics                           |
+| ------------- | ---------------------------------------------------- |
+| Backend API   | Correctness, response time, status codes             |
+| AI agent      | Task success, tool accuracy, failure recovery        |
+| RAG           | Retrieval relevance, citation accuracy, groundedness |
+| Data matching | Precision, recall, F1, execution time                |
+| Frontend      | User workflows, responsive behaviour, accessibility  |
+| Automation    | Reliability, retries, idempotency                    |
+
+For example, in your Solvendo company-matching assessment, improving matching accuracy and execution time on unseen data would be significantly more valuable than adding a dashboard.
+
+For an AI application, evaluate the model's behaviour rather than simply checking whether an API returns a successful response.
+
+### **Recommended testing targets**
+
+Aim for complete coverage of mandatory acceptance criteria, meaningful tests of high-risk business logic, at least one integration test for the primary workflow and no unexplained failing tests.
+
+A numerical code coverage target of 80–90% for core business logic can be useful where practical, but it is not a universal employer requirement. Test quality is more important than coverage percentage.
+
+# **10. Professional GitHub repository standards**
+
+A reviewer should be able to understand your repository within a few minutes.
+
+### **Example structure**
+
+```
+assessment-project/
+├── README.md
+├── SPEC.md
+├── .env.example
+├── .gitignore
+├── src/
+│   ├── components/
+│   ├── services/
+│   ├── api/
+│   ├── models/
+│   └── utils/
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── docs/
+│   ├── architecture.md
+│   └── decisions.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── package.json
+└── lockfile
+```
+
+This is a reference structure, not a mandatory folder hierarchy. Smaller projects should combine files where appropriate.
+
+### **Git commit history**
+
+Avoid submitting the entire implementation as a single generated commit.
+
+A meaningful development history might look like:
+
+```
+docs: define requirements and acceptance criteria
+chore: initialize project and dependencies
+feat: implement core business logic
+feat: integrate external AI provider
+feat: implement primary user workflow
+fix: handle invalid input and provider failures
+test: cover critical business logic
+test: add end-to-end workflow verification
+docs: document setup and architectural decisions
+```
+
+Do not fabricate or backdate commits. Commit actual progress as you work.
+
+# **11. README — Your most important communication document**
+
+A reviewer may inspect your README before looking at any source code.
+
+Your README should answer three questions immediately:
+
+**What did you build? Does it work? Why did you build it this way?**
+
+Use the following structure.
+
+# Project Name
+
+A concise explanation of the customer problem and the implemented solution.
+
+**Live demo:** [URL, if available]\
+**Video walkthrough:** [URL, if available]
+
+## 1. Problem and Solution
+
+Explain the business requirement and your approach.
+
+## 2. Implemented Requirements
+
+| Requirement          | Status          |
+| -------------------- | --------------- |
+| Core requirement 1   | Complete        |
+| Core requirement 2   | Complete        |
+| Optional requirement | Not implemented |
+
+## 3. Quick Start
+
+Provide prerequisites, installation commands, environment configuration and startup commands.
+
+## 4. Architecture
+
+Include a simple architecture diagram and explain the main component responsibilities.
+
+## 5. Engineering Decisions
+
+Explain important technology choices, alternatives considered and trade-offs.
+
+## 6. Testing
+
+Describe the testing strategy, commands and verified results.
+
+## 7. Performance and Evaluation
+
+Include measured results, test conditions and relevant limitations.
+
+## 8. Security and Reliability
+
+Explain validation, secret management and failure handling.
+
+## 9. Assumptions and Known Limitations
+
+Document incomplete functionality and intentional scope boundaries.
+
+## 10. Future Improvements
+
+Prioritize improvements that would be valuable in a production environment.
+
+## 11. AI Usage and Attribution
+
+Where applicable, disclose AI assistance, external components and relevant licenses.
+
+Only include sections that add value. Never claim benchmark results, test coverage or implemented functionality that you have not verified.
+
+# **12. Using AI professionally during assessments**
+
+AI-assisted development is increasingly part of the evaluation itself.
+
+Remotely, Jaseci Labs and TechnologyAdvice explicitly describe AI-assisted engineering in their public assessment materials. However, policies vary between employers.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+2
+
+
+
+### **The workflow you should follow**
+
+**You define the specification**Requirements, constraints and acceptance criteria
+
+**AI proposes the implementation**Architecture, alternatives and code changes
+
+**You review the diff**Correctness, complexity and maintainability
+
+**You verify the implementation**Tests, execution and failure scenarios
+
+**You approve and commit**Take ownership of the final code
+
+### **AI usage journal**
+
+Where permitted or requested, maintain a short record of significant AI-assisted decisions.
+
+| Task         | AI suggestion               | Your decision                    |
+| ------------ | --------------------------- | -------------------------------- |
+| Architecture | Use multiple microservices  | Rejected; unnecessary complexity |
+| Validation   | Client-side validation only | Added server-side validation     |
+| Testing      | Mock all dependencies       | Added integration tests          |
+| AI workflow  | Multi-agent orchestration   | Replaced with simpler workflow   |
+
+These are illustrative entries. Your actual journal must reflect what happened.
+
+This is particularly important for you because you are already using AI while working with unfamiliar Go codebases and open-source contributions. Apply the same review discipline to internship assessments.
+
+# **13. The reviewer experience**
+
+Imagine a hiring manager has dozens of repositories to review.
+
+Design your submission so that even a short review provides substantial evidence of quality.
+
+| Review duration     | What the reviewer should discover       |
+| ------------------- | --------------------------------------- |
+| First 30 seconds    | Clear project description and demo      |
+| First 2 minutes     | Required functionality works            |
+| First 5 minutes     | Easy setup, organized repository        |
+| First 10 minutes    | Meaningful tests and clean architecture |
+| Technical interview | You understand the implementation       |
+
+This is a proposed reviewer-experience target, not a measured average review time.
+
+## **Deployment standards**
+
+Deploy a full-stack project when it is appropriate and permitted. Verify the public URL in an incognito browser and ensure reviewers do not need your personal credentials.
+
+For projects requiring paid AI APIs, consider a documented mock or demo mode if the assessment permits it. Do not purchase unnecessary API credits just to make a submission appear more impressive.
+
+For CLI, data processing and offline assessments, reproducible local execution is generally more important than a live website.
+
+## **Demo video standards**
+
+A two-to-three-minute walkthrough is usually sufficient as an optional supporting artifact.
+
+| Duration  | Content                          |
+| --------- | -------------------------------- |
+| 0:00–0:20 | Problem and solution             |
+| 0:20–1:20 | Main functionality               |
+| 1:20–1:45 | Error handling or difficult case |
+| 1:45–2:15 | Architecture and tests           |
+| 2:15–2:45 | Trade-offs and limitations       |
+
+Do not spend hours producing a cinematic video. The purpose is to communicate engineering quality.
+
+# **14. Prepare for the technical defence**
+
+Completing the assessment is only the first stage. Many employers follow it with a technical walkthrough.
+
+You should be able to answer the following questions without depending on AI.
+
+| Question                                  | What it evaluates             |
+| ----------------------------------------- | ----------------------------- |
+| Why did you choose this architecture?     | Engineering judgment          |
+| Why this library instead of alternatives? | Technical knowledge           |
+| Trace a request from UI to backend.       | Codebase understanding        |
+| What happens when the API fails?          | Reliability                   |
+| How did you test this feature?            | Verification                  |
+| What is the biggest limitation?           | Self-awareness                |
+| What would break at 100x traffic?         | Systems thinking              |
+| What did AI get wrong?                    | Review ability                |
+| What did you deliberately not implement?  | Prioritization                |
+| Can you modify this feature now?          | Actual implementation ability |
+
+Sourcegraph's published exercises include follow-up discussions, while Remotely explicitly evaluates candidates' ability to explain and defend their own code.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+If you cannot explain a major part of your project, treat that as unfinished work.
+
+# **15. Final pre-submission checklist**
+
+# **0/20 verified**
+
+0%
+
+**Requirements and functionality**
+
+All mandatory requirements implemented or limitations disclosed
+
+Acceptance criteria verified
+
+Employer time and AI policies followed
+
+No broken primary user workflows
+
+**Engineering quality**
+
+Code reviewed and unnecessary abstractions removed
+
+Critical business logic tested
+
+Invalid inputs and failure cases handled
+
+No exposed secrets or credentials
+
+Build, lint and tests pass
+
+**Delivery**
+
+Fresh clone works using README instructions
+
+Dependencies and environment configuration documented
+
+Repository permissions verified
+
+Live deployment verified if applicable
+
+Documentation and benchmark claims are accurate
+
+External code and AI usage attributed where required
+
+**Interview readiness**
+
+Can explain the architecture
+
+Can trace the primary execution flow
+
+Can justify major technology choices
+
+Can modify the implementation independently
+
+Known limitations and future improvements identified
+
+Reset checklist
+
+# **16. Actual company assessments to practise**
+
+These are publicly accessible employer exercises and are more relevant to your goals than generic portfolio project tutorials.
+
+| Company                    | Focus                               | Resource                                                                                                                                                                     |
+| -------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Remotely                   | Full-stack, AI-assisted development | [Assessment](https://github.com/remotely-works/code-challenge?utm_source=chatgpt.com)                                                                                        |
+| Jaseci Labs                | AI agents and tool design           | [Assessment](https://github.com/jaseci-labs/take-home-ai-engineer?utm_source=chatgpt.com)                                                                                    |
+| Sourcegraph                | Go, TypeScript, frontend            | [Assessment guide](https://github.com/sourcegraph/handbook/blob/main/content/departments/engineering/dev/hiring/software-engineer-coding-exercise.md?utm_source=chatgpt.com) |
+| TechnologyAdvice           | Backend and maintainability         | [Assessment](https://github.com/TechnologyAdvice/traction-engineering-hiring-assessment-2026-public?utm_source=chatgpt.com)                                                  |
+| Heimdall                   | Full-stack debugging and security   | [Assessment](https://github.com/heimdallinc/fullstack-assessment?utm_source=chatgpt.com)                                                                                     |
+| JTL Software               | Backend, frontend, DevOps           | [Assessment](https://github.com/jtl-software/take-home-tasks?utm_source=chatgpt.com)                                                                                         |
+| Spawning                   | React frontend                      | [Assessment](https://github.com/Spawning-Inc/take-home-frontend-challenge?utm_source=chatgpt.com)                                                                            |
+| Otta                       | Pragmatic problem-solving           | [Assessment](https://github.com/WTTJ/otta-engineering-interview-task?utm_source=chatgpt.com)                                                                                 |
+| Obvious                    | Engineering scoring standards       | [Evaluation rubric](https://github.com/obvious/playbook/blob/master/hiring/hiring-process/engineering-hiring/scoring-a-take-home-exercise.md?utm_source=chatgpt.com)         |
+| AI Engineering Field Guide | AI assessment examples and research | [Research collection](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/questions/06-home-assignments.md?utm_source=chatgpt.com)              |
+
+These are practice resources, not necessarily currently open internship opportunities.
+
+# **17. My recommended personal engineering standard for you**
+
+Given your goals of securing SDE, backend and AI engineering internships, I would establish the following non-negotiable standards.
+
+Mandatory requirements
+
+# **100%**
+
+Known critical defects
+
+# **0**
+
+Personal quality target
+
+# **95/100**
+
+Code ownership
+
+# **100%**
+
+Unnecessary features
+
+# **0**
+
+Time-limit compliance
+
+# **100%**
+
+Your competitive advantage should come from combining product understanding, engineering fundamentals, AI-assisted execution, testing and professional communication.
+
+In a competition with 1,000 candidates, do not try to build the biggest application. Try to build the application that gives the hiring manager the strongest evidence that you can be trusted with a real engineering task.
+
+**Build from customer to code. Deliver from code to customer. Take ownership of everything in between.**
+
+The research cannot establish a guaranteed top-1% selection formula because employers rarely publish candidate rankings or successful submissions alongside hiring outcomes. The scoring model, time allocations and competitive thresholds above are deliberately demanding personal standards synthesized from public employer rubrics, rather than verified selection statistics.

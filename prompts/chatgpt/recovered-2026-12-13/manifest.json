@@ -1,0 +1,34 @@
+{
+  "researchTextTruncationGapsResolved": true,
+  "records": [
+    {
+      "file": "chatgpt/recovered-2026-12-13/research-guide-full-response.txt",
+      "source": "Owner-supplied original native Copy response saved as pasted UTF-8 text attachment",
+      "turnId": "5712215a-6384-42f2-85d4-bbed26802f5d",
+      "originalNativePage": "turns-017.json",
+      "bytes": 41809,
+      "characters": 41585,
+      "sha256": "1903d7e11a7ee0b16bb755ddb599f4871827721a2483642529a64c0aaf1b5efd",
+      "privacyRedactions": 0,
+      "normalizedOpeningAndBoundaryAnchorMatch": true,
+      "completeEndingPresent": true,
+      "originalNativePageUnchanged": true,
+      "representationNote": "Original supplied UI copy retains Markdown formatting and the rendered 12-hour interactive planner; native API prefix contains an unavailable-selection fallback. Neither record has been edited to make them byte-identical."
+    },
+    {
+      "file": "chatgpt/recovered-2026-12-13/planning-documents-full-response.txt",
+      "source": "Owner-supplied original native Copy response saved as pasted UTF-8 text attachment",
+      "turnId": "2c0c4a66-d3da-426a-a86b-996aaa940aa2",
+      "originalNativePage": "turns-009.json",
+      "bytes": 45458,
+      "characters": 45044,
+      "sha256": "823f2ec45fc6a8a938cf81266896a2b4671fb8463b4cea0617559c0de342e0b9",
+      "privacyRedactions": 0,
+      "normalizedOpeningAndBoundaryAnchorMatch": true,
+      "completeEndingPresent": true,
+      "originalNativePageUnchanged": true,
+      "representationNote": "Original supplied Markdown formatting retained; compared by normalized text only, without modifying either record."
+    }
+  ],
+  "scope": "Supplemental original response files; prior paginated native exports and their truncation markers remain unchanged. Completeness beyond the supplied original response files is not independently inferred."
+}

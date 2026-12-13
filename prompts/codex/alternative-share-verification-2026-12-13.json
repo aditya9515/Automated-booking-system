@@ -1,0 +1,11 @@
+{
+  "url": "https://chatgpt.com/s/cx_6b1e43cca200819185aa358fc44351d2",
+  "httpStatus": 200,
+  "title": "Build the ticket booking system incrementally",
+  "anonymous": true,
+  "characters": 245806,
+  "visibleTextSha256": "5ed2b1db6aa2b71801881fc07c37e55a246374284bdbcbdec1bc2f26625e8404",
+  "conversationIdentity": "Codex project development conversation; not the Research ChatGPT conversation",
+  "containsTheTwoResearchResponses": false,
+  "snapshotCoverage": "Through the 2c1da0c remediation completion response; subsequent native-visible records extend coverage past this snapshot"
+}

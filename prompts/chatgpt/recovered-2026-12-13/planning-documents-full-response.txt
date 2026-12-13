@@ -1,0 +1,1445 @@
+Rather than creating seven Markdown files containing generic descriptions, we should make each file serve a distinct engineering purpose.
+
+These documents should collectively answer **what we are building, how we are building it, why we selected particular approaches, how we verify correctness, and in what order we implement everything.**
+
+## **1. Documentation responsibilities**
+
+| File              | Primary responsibility                      | Question it answers                  |
+| ----------------- | ------------------------------------------- | ------------------------------------ |
+| `SPEC.md`         | Requirements and business rules             | What are we building?                |
+| `ARCHITECTURE.md` | System design and component contracts       | How will it work?                    |
+| `DECISIONS.md`    | Technical decisions and trade-offs          | Why this approach?                   |
+| `TEST_PLAN.md`    | Verification strategy                       | How do we prove it works?            |
+| `TASKS.md`        | Dependencies and implementation sequence    | Where do we start?                   |
+| `AGENTS.md`       | AI development instructions                 | How should Codex work?               |
+| `README.md`       | Project overview and reviewer documentation | How do others understand and run it? |
+
+Avoid duplicating entire sections across files. For example, `SPEC.md` defines the requirement to prevent overselling, while `ARCHITECTURE.md` explains how PostgreSQL prevents it and `TEST_PLAN.md` defines how we verify it.
+
+# **2. SPEC.md — Project specification**
+
+**Purpose:** Establish exactly what the application must do before deciding how to implement it.
+
+This file should be largely independent of the technology stack.
+
+### **Proposed contents**
+
+# Event Ticket Booking System — Specification
+
+## 1. Objective
+
+Develop a full-stack event ticket booking system that enables customers to discover events, book tickets and manage their bookings, while allowing administrators to manage events and seat availability.
+
+The system prioritizes correctness, security, data consistency, maintainability and test-driven development.
+
+## 2. Actors
+
+| Actor         | Responsibilities                                                 |
+| ------------- | ---------------------------------------------------------------- |
+| Customer      | Register, authenticate, discover events, book and cancel tickets |
+| Administrator | Create, modify and delete events; manage available seats         |
+
+## 3. Functional Requirements
+
+| ID    | Feature        | Expected behavior                               |
+| ----- | -------------- | ----------------------------------------------- |
+| FR-01 | Registration   | Create a customer account                       |
+| FR-02 | Login          | Authenticate and issue an access token          |
+| FR-03 | Create event   | Administrator creates an event                  |
+| FR-04 | List events    | Retrieve upcoming events                        |
+| FR-05 | Search events  | Filter by name, venue, category, date and price |
+| FR-06 | Update event   | Administrator modifies event details            |
+| FR-07 | Delete event   | Administrator removes an eligible event         |
+| FR-08 | Add seats      | Administrator increases seat availability       |
+| FR-09 | Book tickets   | Customer reserves available tickets             |
+| FR-10 | My bookings    | Customer retrieves their own bookings           |
+| FR-11 | Cancel booking | Customer cancels an eligible booking            |
+
+## 4. Business Rules
+
+### Authentication
+
+- Email addresses must be unique.
+- Public registration creates customer accounts only.
+- Passwords must never be stored in plaintext.
+- Protected operations require valid authentication.
+
+### Events
+
+- Event codes must be unique.
+- Ticket prices must be non-negative.
+- Available seats must never be negative.
+- Past events cannot be booked.
+
+### Booking
+
+- Ticket quantity must be a positive integer.
+- Requested quantity cannot exceed available seats.
+- Total price is calculated by the backend.
+- Booking records preserve the price at the time of purchase.
+- Booking creation and seat deduction must succeed or fail together.
+
+### Cancellation
+
+- Only the booking owner may cancel.
+- Cancellation must occur before the event starts.
+- A booking cannot be cancelled twice.
+- Successful cancellation restores the booked quantity.
+
+## 5. Non-Functional Requirements
+
+| ID     | Functional dependency | Concern         | Expected guarantee                                 |
+| ------ | --------------------- | --------------- | -------------------------------------------------- |
+| NFR-01 | FR-01, FR-02          | Security        | Credentials are protected                          |
+| NFR-02 | FR-03, FR-06–08       | Authorization   | Only administrators can modify events              |
+| NFR-03 | FR-09                 | Concurrency     | Concurrent bookings cannot oversell                |
+| NFR-04 | FR-09                 | Atomicity       | Failed bookings cannot consume seats               |
+| NFR-05 | FR-10, FR-11          | Privacy         | Customers access only their own bookings           |
+| NFR-06 | FR-11                 | Concurrency     | Concurrent cancellations restore seats only once   |
+| NFR-07 | FR-01, FR-03, FR-06   | Data integrity  | Duplicate identifiers are rejected                 |
+| NFR-08 | FR-04, FR-05          | Performance     | Filtering occurs efficiently at the database level |
+| NFR-09 | All                   | Reliability     | Failures produce controlled responses              |
+| NFR-10 | All                   | Maintainability | Components have clear responsibilities             |
+| NFR-11 | All                   | Testability     | Business rules are independently verifiable        |
+| NFR-12 | All                   | Usability       | Responsive interface with meaningful feedback      |
+
+## 6. Acceptance Criteria
+
+### FR-09 — Book Tickets
+
+Given an upcoming event with five available seats:
+
+- Booking two tickets succeeds.
+- Remaining availability becomes three.
+- A confirmed booking is persisted.
+- The booking belongs to the authenticated customer.
+- Booking six tickets is rejected.
+- Invalid requests leave availability unchanged.
+- Concurrent requests cannot sell more than five tickets.
+
+Equivalent acceptance criteria must be defined for every functional requirement.
+
+## 7. Assessment Constraints
+
+- Persistent database required.
+- React and Tailwind CSS frontend.
+- Genuine Red-Green-Refactor development.
+- Meaningful Git commit history.
+- AI-assisted commits require attribution.
+- Complete AI conversation histories must be preserved.
+- README must contain the My AI Usage section.
+- Screenshots and actual test results are required.
+
+## 8. Proposed Assumptions
+
+- Administrators are provisioned through a controlled seed command.
+- Events with existing booking records cannot be physically deleted.
+- Dates and times are stored using timezone-aware timestamps.
+- Payment processing is not part of booking.
+
+Assumptions require approval and must be checked against the original assessment.
+
+## 9. Out of Scope
+
+- Payment gateways
+- Email notifications
+- Google OAuth
+- Distributed infrastructure
+- Ticket resale
+- Recommendation systems
+
+### **Reasoning behind each section**
+
+| Section                     | Why it exists                                                |
+| --------------------------- | ------------------------------------------------------------ |
+| Actors                      | Establishes who can perform which operations                 |
+| Functional requirements     | Prevents missing features                                    |
+| Business rules              | Defines behavior beyond basic CRUD                           |
+| Non-functional requirements | Identifies engineering concerns associated with each feature |
+| Acceptance criteria         | Establishes when a feature is considered complete            |
+| Assumptions                 | Exposes decisions not explicitly defined by the assessment   |
+| Out of scope                | Prevents unnecessary development                             |
+
+Notice that I have assigned identifiers such as `FR-09` and `NFR-03`. These will be referenced in our architecture, tests and implementation tasks.
+
+This creates **requirements traceability**.
+
+# **3. ARCHITECTURE.md — System design**
+
+**Purpose:** Translate the requirements into technical components, relationships and contracts.
+
+This is the document that gives you the larger picture you were concerned about losing during implementation.
+
+# System Architecture
+
+## 1. Architectural Style
+
+Layered modular monolith.
+
+The application consists of a React frontend, a FastAPI backend and a PostgreSQL database.
+
+The backend contains authentication, event management and booking management modules within a single deployable application.
+
+## 2. Technology Stack
+
+| Component             | Technology              |
+| --------------------- | ----------------------- |
+| Frontend              | React, TypeScript, Vite |
+| Styling               | Tailwind CSS            |
+| Backend               | Python, FastAPI         |
+| Validation            | Pydantic                |
+| Database              | PostgreSQL              |
+| ORM                   | SQLAlchemy              |
+| Migrations            | Alembic                 |
+| Authentication        | JWT, Argon2             |
+| Dependency management | uv                      |
+| Infrastructure        | Docker Compose          |
+| Testing               | Pytest, HTTPX, Vitest   |
+| CI                    | GitHub Actions          |
+
+Detailed justifications are recorded in DECISIONS.md.
+
+## 3. High-Level Architecture
+
+```
+flowchart TD
+    UI[React Frontend]
+    API[FastAPI Routes]
+    AUTH[Authentication Dependencies]
+    SVC[Application Services]
+    REPO[Repositories]
+    DB[(PostgreSQL)]
+
+    UI --> API
+    API --> AUTH
+    API --> SVC
+    AUTH --> REPO
+    SVC --> REPO
+    REPO --> DB
+```
+
+## 4. Component Responsibilities
+
+| Component      | Responsibility                                 |
+| -------------- | ---------------------------------------------- |
+| API            | HTTP handling and response mapping             |
+| Schemas        | Input validation and serialization             |
+| Authentication | Verify identity and permissions                |
+| Services       | Business rules and transaction coordination    |
+| Repositories   | Database queries and persistence               |
+| Models         | Persistent entities and constraints            |
+| Core           | Configuration, database and security utilities |
+
+Dependency direction:
+
+API → Services → Repositories → Database
+
+Services must not depend on HTTP request objects or JWT implementation details.
+
+Repositories must not independently commit transactions coordinated by services.
+
+## 5. Proposed Directory Structure
+
+```
+event-ticket-booking/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── auth.py
+│   │   │   ├── events.py
+│   │   │   └── bookings.py
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   └── security.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── dependencies.py
+│   │   └── main.py
+│   ├── migrations/
+│   ├── tests/
+│   │   ├── unit/
+│   │   └── integration/
+│   └── pyproject.toml
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── pages/
+│   │   └── App.tsx
+│   └── package.json
+├── prompts/
+├── docs/screenshots/
+├── compose.yaml
+├── .env.example
+└── Planning documentation
+```
+
+Create files only when required by an implementation task.
+
+## 6. Database Schema
+
+### Users
+
+| Field         | Type        | Constraint        |
+| ------------- | ----------- | ----------------- |
+| id            | BIGINT      | Primary key       |
+| email         | VARCHAR     | Unique, not null  |
+| password_hash | TEXT        | Not null          |
+| role          | VARCHAR     | Customer or admin |
+| created_at    | TIMESTAMPTZ | Not null          |
+
+### Events
+
+| Field           | Type          | Constraint       |
+| --------------- | ------------- | ---------------- |
+| id              | BIGINT        | Primary key      |
+| event_code      | VARCHAR       | Unique, not null |
+| name            | VARCHAR       | Not null         |
+| venue           | VARCHAR       | Not null         |
+| category        | VARCHAR       | Not null         |
+| starts_at       | TIMESTAMPTZ   | Not null         |
+| ticket_price    | NUMERIC(12,2) | Non-negative     |
+| seats_available | INTEGER       | Non-negative     |
+
+### Bookings
+
+| Field        | Type          | Constraint             |
+| ------------ | ------------- | ---------------------- |
+| id           | BIGINT        | Primary key            |
+| user_id      | BIGINT        | Foreign key            |
+| event_id     | BIGINT        | Foreign key            |
+| ticket_count | INTEGER       | Greater than zero      |
+| total_price  | NUMERIC(22,2) | Non-negative           |
+| booked_at    | TIMESTAMPTZ   | Not null               |
+| status       | VARCHAR       | Confirmed or cancelled |
+
+All required fields are non-null.
+
+### Entity Relationships
+
+```
+erDiagram
+    USERS ||--o{ BOOKINGS : creates
+    EVENTS ||--o{ BOOKINGS : receives
+```
+
+### Initial Indexes
+
+- Unique index on users.email.
+- Unique index on events.event_code.
+- Index on events.starts_at.
+- Index on bookings.user_id.
+- Index on bookings.event_id.
+
+Additional indexes require evidence from query behavior.
+
+## 7. API Contracts
+
+| Method | Endpoint                  | Access        | Success |
+| ------ | ------------------------- | ------------- | ------- |
+| POST   | /api/auth/register        | Public        | 201     |
+| POST   | /api/auth/login           | Public        | 200     |
+| POST   | /api/events               | Admin         | 201     |
+| GET    | /api/events               | Authenticated | 200     |
+| GET    | /api/events/search        | Authenticated | 200     |
+| PUT    | /api/events/:id           | Admin         | 200     |
+| DELETE | /api/events/:id           | Admin         | 204     |
+| POST   | /api/events/:id/add-seats | Admin         | 200     |
+| POST   | /api/events/:id/book      | Authenticated | 201     |
+| GET    | /api/bookings/me          | Authenticated | 200     |
+| POST   | /api/bookings/:id/cancel  | Owner         | 200     |
+
+### Booking Request
+
+```
+{
+  "tickets": 2
+}
+```
+
+### Booking Response
+
+```
+{
+  "id": 501,
+  "event_id": 101,
+  "ticket_count": 2,
+  "total_price": "1000.00",
+  "status": "confirmed"
+}
+```
+
+Define equivalent request and response contracts for all endpoints before implementing them.
+
+## 8. Authentication Flow
+
+```
+sequenceDiagram
+    participant UI as Frontend
+    participant API as FastAPI
+    participant DB as PostgreSQL
+
+    UI->>API: Email and password
+    API->>DB: Retrieve user
+    DB-->>API: User ID and password hash
+    API->>API: Verify password
+    API-->>UI: Signed JWT
+    UI->>API: Protected request with JWT
+    API->>API: Verify signature and expiration
+    API->>DB: Retrieve current user
+    API-->>UI: Authorized response
+```
+
+The backend derives user identity from the verified token.
+
+The frontend never supplies a trusted user ID.
+
+## 9. Booking Transaction
+
+Related requirements: FR-09, NFR-03, NFR-04.
+
+1. Authenticate customer.
+2. Validate ticket quantity.
+3. Begin database transaction.
+4. Atomically deduct available seats.
+5. Calculate total price using the database price.
+6. Insert booking record.
+7. Commit transaction.
+8. Return confirmed booking.
+
+```
+UPDATE events
+SET seats_available = seats_available - :quantity
+WHERE id = :event_id
+  AND seats_available >= :quantity
+  AND starts_at > CURRENT_TIMESTAMP
+RETURNING id, ticket_price;
+```
+
+If no row is updated, determine the appropriate business error.
+
+If booking insertion fails, roll back the entire transaction.
+
+## 10. Cancellation Transaction
+
+Related requirements: FR-11, NFR-05, NFR-06.
+
+1. Identify the authenticated customer.
+2. Begin transaction.
+3. Lock the relevant event and booking records in a consistent order.
+4. Verify ownership, event start time and booking status.
+5. Change status from confirmed to cancelled.
+6. Restore the booked seat quantity.
+7. Commit.
+
+Concurrent cancellation requests must not restore seats twice.
+
+Event updates, deletion and cancellation must use compatible locking and transaction strategies.
+
+## 11. Error Handling
+
+| Status | Meaning                              |
+| ------ | ------------------------------------ |
+| 400    | Invalid business operation           |
+| 401    | Missing or invalid authentication    |
+| 403    | Insufficient permissions             |
+| 404    | Resource not found                   |
+| 409    | Conflict with current resource state |
+| 422    | Request validation failure           |
+| 500    | Unexpected application failure       |
+| 503    | Temporary dependency failure         |
+
+Do not expose database errors, credentials or internal stack traces to clients.
+
+## 12. Infrastructure
+
+Local development:
+
+- PostgreSQL runs through Docker Compose.
+- FastAPI runs through uv.
+- React runs through Vite.
+- Environment variables provide configuration.
+- Alembic manages database migrations.
+
+Production deployment is optional.
+
+## 13. Open Architectural Questions
+
+- Frontend access-token storage strategy.
+- Exact event deletion policy.
+- Administrator provisioning procedure.
+- Whether event updates can directly modify seat availability.
+- Whether event listings require pagination.
+- Final request and response schemas.
+- Currency convention and monetary limits.
+
+### **Reasoning behind each section**
+
+| Section                    | Why it exists                                                    |
+| -------------------------- | ---------------------------------------------------------------- |
+| Architecture diagram       | Shows how components communicate                                 |
+| Component responsibilities | Prevents business logic from spreading across unrelated files    |
+| Directory structure        | Gives you and Codex a common understanding of code organization  |
+| Database schema            | Establishes persistent data contracts                            |
+| API contracts              | Allows frontend and backend development to proceed independently |
+| Authentication flow        | Explains how tokens, user IDs and permissions interact           |
+| Transaction flows          | Addresses the most critical consistency problems                 |
+| Error handling             | Establishes consistent behavior across endpoints                 |
+| Open questions             | Prevents silently making important business decisions            |
+
+### **How the components interact**
+
+**Frontend**
+
+POST /api/events/101/book
+
+**API + Authentication**
+
+Identify user 25, validate quantity 2
+
+**Booking service**
+
+Coordinate business rules and transaction
+
+**Event repository**
+
+Deduct seats
+
+**Booking repository**
+
+Insert booking
+
+**PostgreSQL**
+
+Single transaction — commit or rollback
+
+If you understand this diagram, you can identify where almost every part of the booking feature belongs before seeing its actual code.
+
+# **4. DECISIONS.md — Architectural decision records**
+
+**Purpose:** Document why we selected particular technologies and techniques instead of their alternatives.
+
+This file will be particularly useful during your technical interview.
+
+# Architecture Decision Records
+
+All decisions are initially proposed and become accepted after review.
+
+## ADR-001 — Backend Framework
+
+Context:\
+The application requires REST APIs, validation, authentication and automated testing.
+
+Alternatives:
+
+- Django
+- Express
+- FastAPI
+
+Decision:\
+Use FastAPI.
+
+Reasoning:\
+Built-in request validation, dependency injection and OpenAPI documentation reduce boilerplate. Python familiarity reduces development time.
+
+Trade-off:\
+ORM, migrations and authentication require separate components.
+
+## ADR-002 — Database
+
+Context:\
+Users, events and bookings have relational dependencies and transactional consistency requirements.
+
+Alternatives:
+
+- SQLite
+- MongoDB
+- PostgreSQL
+
+Decision:\
+Use PostgreSQL.
+
+Reasoning:\
+Relational constraints, transactions, row-level locking and conditional updates directly support booking consistency.
+
+Trade-off:\
+Additional infrastructure compared with SQLite.
+
+## ADR-003 — Application Architecture
+
+Alternatives:
+
+- Route-centric monolith
+- Layered modular monolith
+- Microservices
+
+Decision:\
+Use a layered modular monolith.
+
+Reasoning:\
+Separates business logic from HTTP and persistence without distributed-system complexity.
+
+Trade-off:\
+Additional files and some structural boilerplate.
+
+## ADR-004 — Database Access
+
+Alternatives:
+
+- Raw SQL
+- SQLAlchemy
+
+Decision:\
+Use SQLAlchemy.
+
+Reasoning:\
+Provides model mapping, parameterized queries and transaction management while supporting specialized SQL operations.
+
+Trade-off:\
+Requires understanding ORM-generated queries and session behavior.
+
+## ADR-005 — Authentication
+
+Alternatives:
+
+- Server-side sessions
+- JWT
+- External identity provider
+
+Decision:\
+Use short-lived signed JWT access tokens.
+
+Reasoning:\
+Satisfies token-based authentication requirements without introducing a separate session store.
+
+Trade-off:\
+Immediate token revocation is more difficult.
+
+## ADR-006 — Concurrency Control
+
+Related requirement: NFR-03.
+
+Alternatives:
+
+- Python mutex
+- Redis distributed lock
+- Optimistic locking
+- Explicit row locking
+- Atomic conditional update
+
+Decision:\
+Use atomic conditional PostgreSQL updates for ticket booking.
+
+Reasoning:\
+The database is the source of truth and can coordinate concurrent updates across backend processes.
+
+Trade-off:\
+Popular events may experience contention on their database rows.
+
+Use explicit row locking where multi-record business operations require it.
+
+## ADR-007 — Transaction Management
+
+Decision:\
+Coordinate related database operations within service-level transaction boundaries.
+
+Reasoning:\
+Booking creation and seat deduction must succeed or fail together.
+
+Trade-off:\
+Transactions must remain short to minimize lock contention.
+
+## ADR-008 — Local Infrastructure
+
+Alternatives:
+
+- Manual installation
+- Docker Compose
+- Kubernetes
+
+Decision:\
+Use Docker Compose for PostgreSQL.
+
+Reasoning:\
+Provides reproducible development and reviewer environments with minimal operational complexity.
+
+Trade-off:\
+Requires Docker to be available locally.
+
+## ADR-009 — Testing Strategy
+
+Decision:\
+Use TDD with unit tests and real PostgreSQL integration tests.
+
+Reasoning:\
+Unit tests verify business behavior quickly. Integration tests verify database constraints, transactions and concurrency.
+
+Trade-off:\
+Database integration tests require additional setup and execution time.
+
+## ADR-010 — Frontend
+
+Decision:\
+Use React and Tailwind CSS as required by the assessment, with TypeScript and Vite.
+
+Reasoning:\
+TypeScript improves interface contracts, while Vite provides a lightweight development environment.
+
+Trade-off:\
+TypeScript introduces additional type definitions and build-time checks.
+
+## ADR-011 — Scope Control
+
+Decision:\
+Exclude Redis, Kafka, Kubernetes, microservices and payment processing.
+
+Reasoning:\
+No current requirement justifies their additional complexity.
+
+Revisit these decisions only when new requirements or measured bottlenecks justify them.
+
+### **Why this document matters**
+
+Suppose Codex decides to introduce Redis for booking concurrency. It can refer to `ADR-006` and understand that we have already selected PostgreSQL as the coordination mechanism.
+
+This prevents inconsistent architectural decisions throughout development.
+
+It also means that if we change our approach later, we document **why the previous decision is no longer appropriate** rather than changing the architecture arbitrarily.
+
+# **5. TEST_PLAN.md — Verification strategy**
+
+**Purpose:** Determine how we will verify every requirement before implementing it.
+
+Since this is a TDD assessment, this document is especially important.
+
+# Testing Strategy
+
+## 1. Objective
+
+Verify functional correctness, business rules, authorization, database consistency and concurrency through meaningful automated tests.
+
+## 2. Testing Levels
+
+| Level       | Tools                         | Purpose                               |
+| ----------- | ----------------------------- | ------------------------------------- |
+| Unit        | Pytest                        | Verify isolated business logic        |
+| Integration | Pytest, PostgreSQL            | Verify database behavior              |
+| API         | HTTPX                         | Verify HTTP contracts and permissions |
+| Component   | Vitest, React Testing Library | Verify frontend behavior              |
+| End-to-end  | Manual or Playwright          | Verify complete user journeys         |
+
+## 3. Requirements Traceability
+
+| Test ID   | Requirement | Scenario                                         |
+| --------- | ----------- | ------------------------------------------------ |
+| AUTH-01   | FR-01       | Successful registration                          |
+| AUTH-02   | FR-01       | Duplicate email rejected                         |
+| AUTH-03   | NFR-01      | Password stored as hash                          |
+| AUTH-04   | FR-02       | Valid login returns token                        |
+| AUTH-05   | FR-02       | Invalid credentials rejected                     |
+| AUTH-06   | NFR-02      | Customer cannot create event                     |
+| AUTH-07   | NFR-02      | Public registration cannot create admin          |
+| AUTH-08   | NFR-01      | Invalid or expired token rejected                |
+| EVT-01    | FR-03       | Admin creates event                              |
+| EVT-02    | NFR-07      | Duplicate event code rejected                    |
+| EVT-03    | FR-04       | Upcoming events returned                         |
+| EVT-04    | FR-05       | Search and filters work                          |
+| EVT-05    | FR-06       | Admin updates event                              |
+| EVT-06    | FR-07       | Eligible event deleted                           |
+| EVT-07    | FR-08       | Available seats increased                        |
+| EVT-08    | NFR-07      | Duplicate code rejected on update                |
+| BOOK-01   | FR-09       | Successful booking                               |
+| BOOK-02   | FR-09       | Invalid quantity rejected                        |
+| BOOK-03   | FR-09       | Insufficient seats rejected                      |
+| BOOK-04   | FR-09       | Past event rejected                              |
+| BOOK-05   | FR-09       | Correct total price stored                       |
+| BOOK-06   | NFR-04      | Failed insertion rolls back seats                |
+| BOOK-07   | NFR-03      | Concurrent booking prevents overselling          |
+| BOOK-08   | FR-09       | Price remains unchanged after event price update |
+| CANCEL-01 | FR-11       | Successful cancellation                          |
+| CANCEL-02 | NFR-05      | Another user's cancellation rejected             |
+| CANCEL-03 | FR-11       | Past event cancellation rejected                 |
+| CANCEL-04 | FR-11       | Repeated cancellation rejected                   |
+| CANCEL-05 | NFR-06      | Concurrent cancellation restores seats once      |
+| CANCEL-06 | NFR-04      | Failed cancellation rolls back changes           |
+| MYBOOK-01 | FR-10       | Customer sees own bookings                       |
+| MYBOOK-02 | NFR-05      | Other customers' bookings are excluded           |
+
+Expand this initial matrix as acceptance criteria are finalized.
+
+## 4. Concurrency Test Design
+
+### BOOK-07 — Prevent Overselling
+
+Arrange:
+
+- Create an event with five available seats.
+- Create two authenticated customers.
+
+Act:
+
+- Submit two concurrent requests for four tickets each.
+- Use independent PostgreSQL connections.
+- Coordinate execution so the operations genuinely overlap.
+
+Assert:
+
+- Exactly one booking succeeds.
+- The other request is rejected.
+- Remaining availability is one.
+- Exactly four tickets are confirmed.
+
+### CANCEL-05 — Prevent Double Cancellation
+
+Arrange:
+
+- Create a confirmed booking for two tickets.
+
+Act:
+
+- Submit two concurrent cancellation requests.
+
+Assert:
+
+- Only one cancellation succeeds.
+- Exactly two seats are restored.
+- Booking status is cancelled.
+
+## 5. TDD Workflow
+
+RED:
+
+- Write one failing test.
+- Verify the expected failure.
+- Commit the test.
+
+GREEN:
+
+- Implement the minimum behavior.
+- Verify the test passes.
+- Commit the implementation.
+
+REFACTOR:
+
+- Improve code where justified.
+- Run regression tests.
+- Commit meaningful changes.
+
+## 6. Test Environment
+
+- Dedicated PostgreSQL test database.
+- Isolated test data.
+- Repeatable fixtures.
+- Independent connections for concurrency tests.
+- No dependency on production credentials.
+- No SQLite substitution for PostgreSQL-specific behavior.
+
+## 7. Completion Criteria
+
+- All required business rules have corresponding tests.
+- Authorization and ownership are verified.
+- Transaction rollback is verified.
+- Concurrency scenarios are verified.
+- Regression tests pass.
+- Actual test results are recorded in the final test report.
+
+Do not claim tests pass until they have been executed.
+
+### **Why we need different test types**
+
+Conceptual testing pyramid. The proportions are illustrative, not mandatory test-count targets.
+
+Unit tests alone cannot prove that PostgreSQL correctly handles two concurrent bookings. We need integration tests using the actual database engine.
+
+That is why the test strategy must be connected to the architectural decisions.
+
+# **6. TASKS.md — Implementation sequence**
+
+**Purpose:** Eliminate uncertainty about where to start, what to build next and which components depend on each other.
+
+# Implementation Roadmap
+
+## Stage 1 — Planning
+
+Dependencies: Original assessment specification.
+
+- Review SPEC.md
+- Review ARCHITECTURE.md
+- Review DECISIONS.md
+- Review TEST_PLAN.md
+- Review TASKS.md
+- Review AGENTS.md
+- Review README.md
+- Resolve architectural assumptions
+- Preserve initial AI conversations
+- Commit planning baseline
+
+Exit criteria:\
+All requirements, major decisions and implementation dependencies are understood.
+
+## Stage 2 — Foundation
+
+Dependencies: Stage 1.
+
+- Initialize Python environment using uv
+- Configure FastAPI
+- Configure PostgreSQL Docker container
+- Configure SQLAlchemy
+- Configure environment variables
+- Initialize Alembic
+- Create initial database migration
+- Configure Pytest
+- Configure isolated test database
+- Verify application and database connectivity
+
+Exit criteria:\
+The application starts, migrations execute and tests can run.
+
+## Stage 3 — Authentication
+
+Dependencies: Database, user model and testing infrastructure.
+
+- User registration tests and implementation
+- Password hashing
+- Duplicate email handling
+- Login tests and implementation
+- JWT generation and verification
+- Current-user dependency
+- Administrator authorization dependency
+- Controlled administrator provisioning
+
+Exit criteria:\
+Protected endpoints can reliably identify users and enforce roles.
+
+## Stage 4 — Event Management
+
+Dependencies: Authentication, authorization and event model.
+
+- Create event
+- Enforce unique event codes
+- List upcoming events
+- Search and filter events
+- Update event
+- Delete eligible event
+- Add available seats
+- Verify event management permissions
+
+Exit criteria:\
+Administrators manage events and customers discover them.
+
+## Stage 5 — Ticket Booking
+
+Dependencies: Authentication, event management and booking model.
+
+- Successful booking
+- Quantity validation
+- Insufficient seat handling
+- Past event rejection
+- Server-side price calculation
+- Atomic seat deduction
+- Transaction rollback verification
+- Concurrent booking verification
+
+Exit criteria:\
+Bookings are correct and cannot oversell available seats.
+
+## Stage 6 — Booking Management
+
+Dependencies: Ticket booking.
+
+- Retrieve personal bookings
+- Verify resource ownership
+- Cancel eligible booking
+- Restore seats atomically
+- Prevent repeated cancellation
+- Verify concurrent cancellation
+
+Exit criteria:\
+Customers can safely manage their own bookings.
+
+## Stage 7 — Frontend
+
+Dependencies: Stable API contracts.
+
+- Initialize React, TypeScript and Tailwind
+- Configure API client
+- Implement registration and login
+- Implement authentication state
+- Implement event dashboard
+- Implement search and filters
+- Implement booking interface
+- Implement personal bookings
+- Implement cancellation interface
+- Implement administrator interface
+- Add loading, empty and error states
+- Verify responsive layout
+
+Exit criteria:\
+All required user journeys work through the frontend.
+
+## Stage 8 — Final Verification
+
+Dependencies: Completed backend and frontend.
+
+- Run full regression suite
+- Run concurrency tests
+- Review security and authorization
+- Verify clean installation
+- Verify database migrations
+- Configure and verify CI
+- Complete README
+- Capture screenshots
+- Record actual test results
+- Verify AI attribution in Git history
+- Verify complete prompt histories
+- Optional deployment
+- Prepare submission
+
+Exit criteria:\
+The project is reproducible, tested and ready for assessment.
+
+## Implementation Rules
+
+Every business feature follows:
+
+Requirement → Test → Implementation → Refactoring → Review → Commit
+
+Do not mark tasks complete without verification.
+
+Update dependencies and tasks when approved architectural decisions change.
+
+### **Feature dependency graph**
+
+Planning
+
+Infrastructure and database
+
+Authentication and authorization
+
+Event management
+
+Ticket booking
+
+Cancellation and personal bookings
+
+Frontend integration
+
+Final verification and submission
+
+This is our proposed execution order, not an absolute dependency graph. For example, frontend components can be developed earlier against agreed API contracts.
+
+For your learning purposes, however, I recommend completing the backend fundamentals first.
+
+# **7. AGENTS.md — Instructions for Codex**
+
+**Purpose:** Establish persistent rules so that you don't have to repeat your development methodology in every prompt.
+
+# AI Development Instructions
+
+## 1. Sources of Truth
+
+Before implementation, consult:
+
+- Original assessment specification
+- SPEC.md — Requirements
+- ARCHITECTURE.md — Technical design
+- DECISIONS.md — Architectural decisions
+- TEST_PLAN.md — Verification
+- TASKS.md — Implementation sequence
+
+If documents conflict, report the conflict before proceeding.
+
+## 2. Development Principles
+
+- Follow SOLID pragmatically.
+- Maintain separation of concerns.
+- Prefer simple, readable implementations.
+- Avoid speculative abstractions.
+- Do not introduce unnecessary dependencies.
+- Do not modify unrelated components.
+- Follow existing architectural conventions.
+
+## 3. Before Implementation
+
+For the current task, explain:
+
+- Requirement being implemented.
+- Relevant requirement identifiers.
+- Component dependencies.
+- Proposed implementation.
+- Files affected.
+- Security and data-integrity concerns.
+- Relevant failure scenarios.
+- Technical assumptions.
+
+Wait for approval before implementing a new stage or changing architecture.
+
+## 4. TDD Protocol
+
+RED:\
+Write and execute a failing test. Stop for review.
+
+GREEN:\
+Implement the minimum functionality needed to pass the approved test. Stop for review.
+
+REFACTOR:\
+Improve the implementation where justified and verify regression tests.
+
+Do not fabricate failing tests or reconstruct TDD history.
+
+## 5. Architectural Restrictions
+
+- API routes handle HTTP concerns.
+- Services implement business rules.
+- Repositories handle database access.
+- Services coordinate transaction boundaries.
+- Repositories must not independently commit shared transactions.
+- Authentication identity must originate from verified credentials.
+- PostgreSQL remains the source of truth for seat availability.
+
+## 6. Security Requirements
+
+- Never store plaintext passwords.
+- Never trust client-provided identity or roles.
+- Never commit secrets.
+- Use parameterized queries.
+- Validate request data.
+- Enforce resource ownership.
+- Avoid exposing sensitive information in logs.
+
+## 7. Code Review Protocol
+
+After implementation, report:
+
+- Files changed.
+- Purpose of each significant change.
+- How the components interact.
+- Tests executed and actual results.
+- Assumptions and unresolved problems.
+- Recommended next task.
+
+Do not claim completion without evidence.
+
+## 8. Git Workflow
+
+- Use small, descriptive commits.
+- Preserve genuine TDD history.
+- Do not commit or push without user approval.
+- Include required AI attribution on every AI-assisted commit.
+
+Co-authored-by: AI Tool Name [AI@users.noreply.github.com](mailto:AI@users.noreply.github.com)
+
+Follow the exact formatting specified in the assessment.
+
+## 9. AI Conversation Records
+
+Preserve complete AI conversation histories under prompts/ or use assessment-approved share links.
+
+Do not summarize, fabricate or rewrite conversation histories.
+
+Only redact information where permitted.
+
+## 10. Scope Restrictions
+
+Do not introduce:
+
+- Microservices
+- Redis
+- Kafka
+- Kubernetes
+- Payment processing
+- Unrequested product features
+- Unnecessary design patterns
+
+## 11. Documentation Maintenance
+
+Update affected documentation when an approved decision changes.
+
+Mark tasks complete only after verification.
+
+Record new architectural decisions in DECISIONS.md.
+
+## 12. Current Development Stage
+
+Consult TASKS.md for the current stage.
+
+Implement only the approved task.
+
+Stop at the next review checkpoint.
+
+### **Why this matters for you specifically**
+
+Your earlier concern was that an AI coding agent might generate an entire feature without you understanding the code or its impact on other components.
+
+`AGENTS.md` addresses this by establishing a controlled collaboration process.
+
+Codex should explain the requirement, dependencies and intended changes before implementing them. You then review the code and test results before proceeding.
+
+This makes you the person responsible for architectural decisions rather than merely accepting generated code.
+
+# **8. README.md — Project presentation**
+
+**Purpose:** Provide a professional entry point for reviewers, interviewers and developers.
+
+Unlike the other documents, the README is primarily written for someone who has never seen our project before.
+
+# Event Ticket Booking System
+
+A full-stack event ticket booking application developed for the Incubyte software engineering assessment.
+
+The project emphasizes test-driven development, clean architecture, security and transactional consistency.
+
+## Development Status
+
+Currently in the planning stage.
+
+Application functionality has not yet been implemented.
+
+## Planned Features
+
+### Customer
+
+- Registration and login
+- Upcoming event discovery
+- Event search and filtering
+- Ticket booking
+- Personal booking history
+- Booking cancellation
+
+### Administrator
+
+- Event creation
+- Event modification
+- Event deletion
+- Seat availability management
+
+## Technology Stack
+
+| Layer          | Technology                      |
+| -------------- | ------------------------------- |
+| Frontend       | React, TypeScript, Tailwind CSS |
+| Backend        | Python, FastAPI                 |
+| Database       | PostgreSQL                      |
+| ORM            | SQLAlchemy                      |
+| Migrations     | Alembic                         |
+| Authentication | JWT, Argon2                     |
+| Testing        | Pytest, HTTPX, Vitest           |
+| Infrastructure | Docker Compose                  |
+
+## Architecture
+
+The application follows a layered modular monolith architecture.
+
+Frontend → API → Services → Repositories → PostgreSQL
+
+The design separates HTTP handling, business rules and database persistence.
+
+PostgreSQL transactions and conditional updates are planned to protect booking consistency.
+
+## Engineering Documentation
+
+| Document        | Purpose                            |
+| --------------- | ---------------------------------- |
+| SPEC.md         | Requirements and business rules    |
+| ARCHITECTURE.md | System design and API contracts    |
+| DECISIONS.md    | Technical decisions and trade-offs |
+| TEST_PLAN.md    | Testing strategy                   |
+| TASKS.md        | Implementation roadmap             |
+| AGENTS.md       | AI development instructions        |
+
+## Local Setup
+
+Setup instructions will be added and verified after infrastructure implementation.
+
+Planned prerequisites:
+
+- Python
+- uv
+- Node.js
+- Docker
+- Git
+
+## Running Tests
+
+Test execution commands will be added after the testing infrastructure is configured.
+
+No test results are available at the planning stage.
+
+## Screenshots
+
+Application screenshots will be added after frontend implementation.
+
+## My AI Usage
+
+### Tools Used
+
+- ChatGPT — Requirements analysis, architectural planning and technical explanations.
+- Codex — Planned implementation assistance and code review.
+
+### Usage Approach
+
+AI is used as a collaborative engineering tool. Architectural decisions and generated implementations are reviewed before acceptance.
+
+The project follows genuine test-driven development, and AI-assisted commits include the required attribution.
+
+Complete conversation histories are preserved according to the assessment requirements.
+
+### Reflection
+
+To be completed after implementation, based on actual development experience.
+
+## Technical Trade-offs
+
+The project prioritizes correctness, maintainability and reproducibility over distributed scalability.
+
+Additional infrastructure will be introduced only when justified by the requirements.
+
+## Test Report
+
+Actual test results will be documented before submission.
+
+### **Why the README is initially incomplete**
+
+We cannot honestly document installation commands, screenshots, coverage or successful test results before building and verifying the application.
+
+The README will evolve throughout development.
+
+The other documents describe our intended system. The final README describes the system we actually delivered.
+
+# **9. How all seven documents work together**
+
+Consider a single requirement: preventing ticket overselling.
+
+**SPEC.md**
+
+NFR-03
+
+Concurrent bookings must not oversell tickets.
+
+**ARCHITECTURE.md**
+
+Technical design
+
+Use a conditional PostgreSQL update within a transaction.
+
+**DECISIONS.md**
+
+ADR-006
+
+Explain why atomic SQL updates were selected over Redis and mutexes.
+
+**TEST_PLAN.md**
+
+BOOK-07
+
+Two customers attempt to book four tickets from five available seats.
+
+**TASKS.md**
+
+Stage 5
+
+Implement and verify concurrent booking protection.
+
+**AGENTS.md**
+
+Development rules
+
+Write the failing test before implementing the solution.
+
+**README.md**
+
+Reviewer documentation
+
+Describe the implemented concurrency guarantees and verified test results.
+
+This is the larger picture you were looking for.
+
+When implementing a feature, you can trace it from its original requirement through its architecture, technical justification, test cases and implementation task.
+
+You are no longer coding randomly.
+
+# **10. Decisions we should finalize before committing**
+
+**Architecture approval checklist**
+
+0/11
+
+**Backend**
+
+FastAPI + Python
+
+**Database**
+
+PostgreSQL
+
+**Architecture**
+
+Layered modular monolith
+
+**ORM**
+
+SQLAlchemy + Alembic
+
+**Authentication**
+
+JWT + Argon2
+
+**Admin provisioning**
+
+Controlled seed command
+
+**Event deletion**
+
+Reject deletion when booking records exist
+
+**Concurrency**
+
+Atomic updates and selective row locking
+
+**Infrastructure**
+
+PostgreSQL in Docker Compose
+
+**Development**
+
+Genuine TDD
+
+**Frontend**
+
+React + TypeScript + Tailwind
+
+Approve architecture and proceed
+
+## **11. First Git commit**
+
+After reviewing the documents, our first commit should contain only the planning baseline and any required AI conversation records.
+
+```
+git add SPEC.md ARCHITECTURE.md DECISIONS.md \
+TEST_PLAN.md TASKS.md AGENTS.md README.md \
+.gitignore prompts/
+```
+
+```
+git commit -m "docs: establish project requirements and architecture" \
+-m $'\nCo-authored-by: ChatGPT <AI@users.noreply.github.com>'
+```
+
+Verify the commit:
+
+```
+git log -1 --format=%B
+git status
+```
+
+Include Codex attribution as well if Codex assists in preparing these files, following the assessment's exact formatting requirements.
+
+**My assessment of this planning baseline:** It is sufficiently detailed to begin development without designing every implementation detail prematurely.
+
+There are still unresolved decisions around token storage, event deletion, direct seat modification, monetary limits, pagination and the complete API contracts. These drafts should also be checked against the original assessment before approval.
+
+I would not spend days perfecting these documents. Their purpose is to guide implementation, not replace it. Treat them as living documents that evolve alongside the codebase.

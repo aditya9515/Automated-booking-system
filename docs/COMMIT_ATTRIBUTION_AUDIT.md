@@ -19,6 +19,13 @@ After explicit authorization, create a backup ref and inventory each old commit'
 
 Do not add declarations to the two uncertain commits until evidence identifies the actual AI tool. Correcting `1adad9b` requires explicit superseding approval of the instruction to leave it unchanged. Published descendant IDs would change; any force-push needs separate approval. No rewrite or push has been performed.
 
+Preparation is now complete in [Final Git operations](FINAL_GIT_OPERATIONS.md):
+11 backup refs and a verified, mirror-restored bundle are retained privately.
+The proposed [81-commit mapping](ATTRIBUTION_REPAIR_MAP.json) changes only the
+15 selected messages and preserves all trees, identities, dates, descriptions and
+32 RED/GREEN pairs. Candidate IDs are previews, not written Git commit objects;
+the two uncertain messages remain unchanged. Execution still requires approval.
+
 ## Every commit
 
 | SHA | Subject | Existing declaration / spacing | Formatting | AI involvement evidence | Required action |

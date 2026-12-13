@@ -1,0 +1,34 @@
+{
+  "relative": "chatgpt/native-followup-2026-12-13/6b1a9fe0-52b4-83ee-aac2-239286a47d11/turns-001.json",
+  "quarantined": false,
+  "problems": [],
+  "providerCaps": [],
+  "originalSha256": "a45860a2f8e15bcf673cf235d34d4bd07e95fb38c04b56d5400d9cba266d6f83",
+  "storedSha256": "7c6d18db55bb3dd89f28cfc99f50a5ea681b2c84412df50055fab3da601ee34a",
+  "redactions": {
+    "credentials": 0,
+    "personalEmail": 0,
+    "localUserPath": 18,
+    "personalName": 0
+  },
+  "attachmentCount": 10,
+  "newTurnIds": [
+    "fc968983-eb01-42d1-9e7d-2f9c5a3dfa3e",
+    "2c433021-d245-4858-9608-a878c072baf0",
+    "1833a4aa-1e09-49e1-8c2c-13af193f3677",
+    "601a6a86-3ef8-4599-af1b-e823a6a68505",
+    "abe046ff-16bd-41c7-a4d4-e7d85f71ce79"
+  ],
+  "overlapWithPriorNativePageTurnIds": [
+    "41cb4448-7c61-410e-b915-8e7948dd96c3",
+    "56355690-12b1-47a7-bc34-6cb25f612b16",
+    "3a08fad9-f6ad-4fe0-ae9b-b5ccfdf9d23c",
+    "51cf9bbb-84ff-4f24-addc-b7cd413cd8c7",
+    "1de36c3e-99e0-4ab1-ba25-cb81dadd14a0"
+  ],
+  "newTurns": 5,
+  "combinedKnownResearchTurns": 171,
+  "source": "Original native read_thread page; no message reordering or reconstruction",
+  "order": "newest_first",
+  "attachments": "All ten named attachments already recorded in the earlier Research inventory; prior privacy withholding remains unchanged"
+}
